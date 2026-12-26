@@ -1,0 +1,158 @@
+/* ש.ז האחים זוהיר פרוייקטים בע"מ – שכבת עיצוב מקצועית אחידה לכל הכלים
+   משדרגת מראה, קריאות, מספרים ומובייל בלי לפגוע באף חישוב, טבלה או יצוא PDF */
+:root {
+  --zs-navy: #00182B;
+  --zs-navy-2: #092E4A;
+  --zs-turq: #2898B8;
+  --zs-turq-bright: #3EC2E6;
+  --zs-turq-soft: #E6F6FA;
+  --zs-canvas: #F2F6F8;
+  --zs-line: #D4E1E8;
+  --zs-shadow: 0 1px 2px rgba(0, 24, 43, .04), 0 8px 24px rgba(0, 24, 43, .055);
+}
+
+html, body {
+  max-width: 100vw;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  padding-bottom: max(60px, calc(48px + env(safe-area-inset-bottom)));
+}
+
+/* Light-surface tools (7 of 8): enforce crisp, high-contrast executive light theme
+   even when the user's phone/PC is in OS dark mode (prevents dark-on-dark text bugs) */
+html:not([data-zs-dark="1"]) {
+  color-scheme: light;
+}
+
+body:not([data-zs-dark="1"]) {
+  --bg: #F2F6F8 !important;
+  --paper: #F2F6F8 !important;
+  --surface: #FFFFFF !important;
+  --card: #FFFFFF !important;
+  --sunk: #E9F1F5 !important;
+  --ink: #0B2030 !important;
+  --text: #0B2030 !important;
+  --muted: #526A7B !important;
+  --line: #D4E1E8 !important;
+  --border: #D4E1E8 !important;
+  --brand: #2898B8 !important;
+  --teal: #2898B8 !important;
+  --accent: #2898B8 !important;
+  --bar: #00182B !important;
+  background-color: #F2F6F8 !important;
+  color: #0B2030 !important;
+}
+
+/* Signature deep navy header with crisp turquoise bottom accent */
+body:not([data-zs-dark="1"]) header,
+body:not([data-zs-dark="1"]) .topbar,
+body:not([data-zs-dark="1"]) .hdr,
+body:not([data-zs-dark="1"]) .top {
+  background: linear-gradient(135deg, #00182B 0%, #092E4A 100%) !important;
+  color: #FFFFFF !important;
+  border-bottom: 2.5px solid #3EC2E6 !important;
+  box-shadow: 0 6px 20px rgba(0, 24, 43, .16) !important;
+}
+
+/* Elevated clean white cards & panels */
+body:not([data-zs-dark="1"]) .card,
+body:not([data-zs-dark="1"]) .panel,
+body:not([data-zs-dark="1"]) .box,
+body:not([data-zs-dark="1"]) .kpi,
+body:not([data-zs-dark="1"]) .stat,
+body:not([data-zs-dark="1"]) .sec {
+  background-color: #FFFFFF;
+  color: #0B2030;
+  border-radius: 14px;
+  border-color: #D4E1E8;
+  box-shadow: var(--zs-shadow);
+}
+
+/* Precision tabular numerals on all financial tables & KPIs */
+table, td, th, .num, .amt, .kpi, .stat, .sum, .total, [data-num] {
+  font-variant-numeric: tabular-nums;
+}
+
+body:not([data-zs-dark="1"]) table thead th {
+  font-weight: 700;
+  letter-spacing: .01em;
+}
+body:not([data-zs-dark="1"]) table tbody tr {
+  transition: background-color .12s ease;
+}
+body:not([data-zs-dark="1"]) table tbody tr:hover {
+  background-color: rgba(40, 152, 184, .055);
+}
+
+/* Modern tactile inputs & focus states (16px on mobile prevents iOS Safari auto-zoom) */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+select,
+textarea {
+  border-radius: 10px;
+  transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
+}
+body:not([data-zs-dark="1"]) input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+body:not([data-zs-dark="1"]) select,
+body:not([data-zs-dark="1"]) textarea {
+  background-color: #FFFFFF;
+  color: #0B2030;
+}
+body:not([data-zs-dark="1"]) header input,
+body:not([data-zs-dark="1"]) header select,
+body:not([data-zs-dark="1"]) .topbar input,
+body:not([data-zs-dark="1"]) .topbar select {
+  background-color: rgba(255, 255, 255, .12);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, .28);
+}
+body:not([data-zs-dark="1"]) header select option,
+body:not([data-zs-dark="1"]) .topbar select option {
+  background-color: #00182B;
+  color: #FFFFFF;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: none !important;
+  border-color: #2898B8 !important;
+  box-shadow: 0 0 0 3px rgba(40, 152, 184, .2) !important;
+}
+
+button {
+  transition: transform .08s ease, filter .15s ease, box-shadow .15s ease, background-color .15s ease;
+}
+button:not(:disabled):active {
+  transform: scale(.985);
+}
+
+.tbl-wrap, .table-wrap, .scroll-x {
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+@media (max-width: 600px) {
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+/* Auditor dark mode polish */
+body[data-zs-dark="1"] {
+  --bg: #00182B;
+  --p: #072640;
+  --q: #0E3758;
+  --t: #3EC2E6;
+}
+
+/* Keep PDF / Print output 100% pure */
+@media print {
+  body { padding-bottom: 0 !important; background: #fff !important; }
+  .card, .panel, .box { box-shadow: none !important; }
+}

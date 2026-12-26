@@ -177,20 +177,14 @@ details.worker .body{padding:0 16px 14px;display:flex;flex-direction:column;gap:
 }
 
 </style>
-<style id="zs-mobile-guard">
-html,body{max-width:100vw;overflow-x:clip}
-body{padding-bottom:max(56px,calc(46px + env(safe-area-inset-bottom)))}
-@media (max-width:520px){
-  table{max-width:100%}
-}
-</style>
+<link rel="stylesheet" href="../zs-pro-theme.css">
 </head>
 <body>
 <main>
   <header class="top">
     <h1>דפי שעות לחיוב לקוח</h1>
     <p>מעלים דף שעות של עובד, בודקים את השעות ומורידים קובץ אקסל מסודר לחיוב.</p>
-    <span class="chip" id="cloud" role="status">שמירה במחשב</span>
+    <span class="chip" id="cloud" role="status">שמירה בענן</span>
   </header>
 
   <section class="card" aria-labelledby="h-set">
@@ -1143,7 +1137,7 @@ if (typeof module !== "undefined") module.exports = Core;
     saving = (async function () {
       dirty = false;
       var db = await dbPromise;
-      if (!db) { setCloud("bad", "שמירה במחשב לא זמינה כאן"); return; }
+      if (!db) { setCloud("bad", "שמירה בענן לא זמינה כאן"); return; }
       if (!state.docId && !state.workers.length && !state.shuttles.length) return;
       if (!state.docId) { state.docId = (/^\d{4}-\d{2}$/.test(state.period) ? state.period : "0000-00") + "-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); saveLocal(); }
       setCloud("busy", "שומר במחשב…");
@@ -1159,7 +1153,7 @@ if (typeof module !== "undefined") module.exports = Core;
         setCloud("ok", "נשמר במחשב " + new Date().toLocaleTimeString("he-IL", { hour: "2-digit", minute: "2-digit" }));
       } catch (e) {
         var code = e && e.code;
-        setCloud("bad", code === "quota_exceeded" ? "האחסון במחשב מלא" : code === "invalid_argument" ? "הדוח גדול מדי לשמירה במחשב" : "השמירה במחשב נכשלה");
+        setCloud("bad", code === "quota_exceeded" ? "האחסון במחשב מלא" : code === "invalid_argument" ? "הדוח גדול מדי לשמירה בענן" : "השמירה בענן נכשלה");
       }
     })().then(function () { saving = null; }, function () { saving = null; });
     return saving;
@@ -1211,7 +1205,7 @@ if (typeof module !== "undefined") module.exports = Core;
     } catch (e) { showMsg("archMsg", "המחיקה נכשלה. נסה שוב."); }
   }
   dbPromise.then(function (db) {
-    if (!db) { showMsg("archMsg", "הארכיון במחשב לא זמין בתצוגה הזו. פתח את הדף ב-Claude כשאתה מחובר."); setCloud("bad", "שמירה במחשב לא זמינה כאן"); return; }
+    if (!db) { showMsg("archMsg", "הארכיון במחשב לא זמין בתצוגה הזו. פתח את הדף ב-Claude כשאתה מחובר."); setCloud("bad", "שמירה בענן לא זמינה כאן"); return; }
     var timer = setTimeout(function () { showMsg("archMsg", "הארכיון עוד לא נטען. הוא יופיע כשהחיבור יחזור."); }, 10000);
     db.collection("months").limit(1000).onSnapshot(function (snap) {
       if (!snap.metadata.fromCache) { clearTimeout(timer); showMsg("archMsg", ""); }

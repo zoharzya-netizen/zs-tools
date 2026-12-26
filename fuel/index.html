@@ -30,13 +30,7 @@ button,input,select{font:inherit;color:inherit}
 .wrap{max-width:1160px;margin:0 auto;padding:0 16px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<style id="zs-mobile-guard">
-html,body{max-width:100vw;overflow-x:clip}
-body{padding-bottom:max(56px,calc(46px + env(safe-area-inset-bottom)))}
-@media (max-width:520px){
-  table{max-width:100%}
-}
-</style>
+<link rel="stylesheet" href="../zs-pro-theme.css">
 </head>
 <body>
 
@@ -463,7 +457,7 @@ const LS = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) || d; 
 const keyOf = d => { const m = String(d.meta.month || '').split('/'); return m.length === 2 ? m[1] + '-' + m[0] : 'unknown'; };
 const labelOf = k => k.split('-').reverse().join('/');
 let saveT = 0, saving = Promise.resolve();
-function cloudFail() { $('sync').textContent = 'השמירה במחשב נכשלה. הנתונים נשמרו רק בדפדפן הזה.'; }
+function cloudFail() { $('sync').textContent = 'השמירה בענן נכשלה. הנתונים נשמרו רק בדפדפן הזה.'; }
 function saveNames() { LS.set('ten-names', names); if (!db) return; clearTimeout(saveT); saveT = setTimeout(() => { saving = saving.then(() => db.doc('settings/cards').set({ c: names.c, pc: names.pc, pn: names.pn })).catch(cloudFail); }, 700); }
 function saveSendlog() { LS.set('ten-sendlog', sendlog); if (db) saving = saving.then(() => db.doc('settings/sendlog').set(sendlog)).catch(cloudFail); }
 function saveMonth(k) { LS.set('ten-months', months); if (db) saving = saving.then(() => db.doc('invoices/' + k).set(months[k])).catch(cloudFail); }

@@ -10,7 +10,7 @@
   var scriptEl = document.currentScript;
   var TOOL = (scriptEl && scriptEl.getAttribute('data-tool')) || 'tool';
   var TITLE = (scriptEl && scriptEl.getAttribute('data-title')) || document.title || TOOL;
-  var DEFAULT_API = (scriptEl && scriptEl.getAttribute('data-api')) || '';
+  var DEFAULT_API = (scriptEl && scriptEl.getAttribute('data-api')) || 'https://script.google.com/macros/s/AKfycbx4nmyTxEF_csPbtWgSfrEFK44EfY1pUafxjJYDlcbNrse9xVLH9E0PPweN0RU8vtHZ/exec';
 
   // Parse #k=<key>&api=<url> (also supports ?k= for fallback)
   function parseParams(str) {

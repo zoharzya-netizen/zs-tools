@@ -462,13 +462,7 @@ dialog[open]::backdrop{opacity:1;transition:opacity 220ms ease,overlay 220ms all
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<style id="zs-mobile-guard">
-html,body{max-width:100vw;overflow-x:clip}
-body{padding-bottom:max(56px,calc(46px + env(safe-area-inset-bottom)))}
-@media (max-width:520px){
-  table{max-width:100%}
-}
-</style>
+<link rel="stylesheet" href="../zs-pro-theme.css">
 </head>
 <body>
 <header class="cmd">
@@ -2173,7 +2167,7 @@ const Hours = (() => {
     renderRoster();
     [caps.db, caps.mcp, caps.dl, caps.assets] = await Promise.all([useCap("db"), useCap("mcp"), useCap("downloads"), useCap("assets")]);
     caps.ready = true;
-    $("conn").replaceChildren(...[["שמירה במחשב", !!(caps.db && caps.assets)], ["וואטסאפ ומייל", !!caps.mcp]].map(([t, ok]) => el("span", { class: "cchip " + (ok ? "ok" : "no"), title: ok ? "זמין" : "לא זמין בתצוגה הזו. פתח את הדף מתוך Claude." }, t + (ok ? "" : " – לא זמין"))));
+    $("conn").replaceChildren(...[["שמירה בענן", !!(caps.db && caps.assets)], ["וואטסאפ ומייל", !!caps.mcp]].map(([t, ok]) => el("span", { class: "cchip " + (ok ? "ok" : "no"), title: ok ? "זמין" : "לא זמין בתצוגה הזו. פתח את הדף מתוך Claude." }, t + (ok ? "" : " – לא זמין"))));
     await loadRoster(); await loadFiles(); await loadCheque(); await loadBankLinks(); await loadNets();
     if (!caps.mcp) say($("rosterMsg"), "warn", "החיבור לג'ימייל לא זמין בתצוגה הזו. פתח את הדף מתוך Claude כדי למשוך את טופסי ה-101 ולשלוח מיילים. את הטלפונים אפשר להזין ידנית בטבלה.");
     renderSlips(); renderFiles();

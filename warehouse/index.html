@@ -207,13 +207,7 @@
     .card>table td.n{white-space:nowrap}
   }
 </style>
-<style id="zs-mobile-guard">
-html,body{max-width:100vw;overflow-x:clip}
-body{padding-bottom:max(56px,calc(46px + env(safe-area-inset-bottom)))}
-@media (max-width:520px){
-  table{max-width:100%}
-}
-</style>
+<link rel="stylesheet" href="../zs-pro-theme.css">
 </head>
 <body>
 <header class="top">
@@ -1097,7 +1091,7 @@ renderAll();
   try{ db=window.claude?await window.claude.use("db"):null; }catch(e){db=null;}
   if(!db){
     local=true; lsLoad(); renderAll();
-    setStatus("הנתונים נשמרים רק בדפדפן הזה (אין חיבור לשמירה במחשב).",true);
+    setStatus("הנתונים נשמרים רק בדפדפן הזה (אין חיבור לשמירה בענן).",true);
     return;
   }
   let gotCfg=false,gotDays=false;
@@ -1111,7 +1105,7 @@ renderAll();
     renderAll();
   },e=>{});
   const timer=setTimeout(()=>setStatus("לא מצליח להגיע לנתונים כרגע. ממשיך לנסות…",true),10000);
-  const done=()=>{if(gotCfg&&gotDays){clearTimeout(timer);setStatus("נשמר במחשב · רק במחשב הזה");}};
+  const done=()=>{if(gotCfg&&gotDays){clearTimeout(timer);setStatus("מסונכרן בענן · משותף בין כל המכשירים");}};
   db.doc("config/main").onSnapshot(s=>{
     if(s.exists){const d=s.data();config={workers:Array.isArray(d.workers)?d.workers.map(w=>({...w})):[],price:d.price??1,vat:d.vat??18};}
     if(!s.metadata.fromCache){gotCfg=true;done();}
