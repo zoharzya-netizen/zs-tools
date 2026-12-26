@@ -1,0 +1,2216 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#00182B">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="תלושים">
+<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
+<link rel="manifest" href="./manifest.json">
+<script src="../zs-cloud-bridge.js" data-tool="payslips" data-title="שליחת תלושים"></script>
+<meta charset="utf-8"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="תלושים">
+<title>שליחת תלושים לעובדים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* פריסה: כותרת צרה, שלושה שלבים ממוספרים (קובץ, התאמה, שליחה), טבלת אישור רחבה במרכז */
+:root{
+  --bg:#edf1f5; --surface:#ffffff; --ink:#0b1a27; --muted:#56687a; --line:#d7dfe8;
+  --accent:#0b7285; --accent-ink:#ffffff; --accent-soft:#e0f2f5; --glow:#22c7dd;
+  --good:#127a41; --good-soft:#e0f4e8; --warn:#8f5c06; --warn-soft:#fbf0d6; --crit:#a52f28; --crit-soft:#fbe5e2;
+  --bar:#06161f; --bar-2:#0c3540; --bar-ink:#e8f4f7; --plate:#ffd21f; --wa:#128c4a;
+  --shadow:0 1px 0 rgba(11,26,39,.04),0 1px 2px rgba(11,26,39,.05),0 10px 28px -12px rgba(11,26,39,.18);
+  --font-display:"IBM Plex Sans Hebrew","Heebo",system-ui,sans-serif; --font-body:"IBM Plex Sans Hebrew","Heebo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark; --bar:#040e14; --bar-2:#0a2a33; --bar-ink:#e4eff1; --wa:#2aa866; --shadow:0 0 0 1px rgba(255,255,255,.02);
+    --bg:#081116; --surface:#0f1c22; --ink:#e6f0f3; --muted:#8da2ab; --line:#213339;
+    --accent:#41bccb; --accent-ink:#04222a; --accent-soft:#11343b; --glow:#41d6e8;
+    --good:#6fd39a; --good-soft:#12301f; --warn:#f0c264; --warn-soft:#352a0e; --crit:#f29a92; --crit-soft:#3d1a17;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark; --bar:#040e14; --bar-2:#0a2a33; --bar-ink:#e4eff1; --wa:#2aa866; --shadow:0 0 0 1px rgba(255,255,255,.02);
+  --bg:#081116; --surface:#0f1c22; --ink:#e6f0f3; --muted:#8da2ab; --line:#213339;
+  --accent:#41bccb; --accent-ink:#04222a; --accent-soft:#11343b; --glow:#41d6e8;
+  --good:#6fd39a; --good-soft:#12301f; --warn:#f0c264; --warn-soft:#352a0e; --crit:#f29a92; --crit-soft:#3d1a17;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.55}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 16px 64px;display:flex;flex-direction:column;gap:20px}
+.cmd{background:var(--bar);color:var(--bar-ink)}
+.cmd .in{max-width:1180px;margin:0 auto;padding:14px 16px;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}
+.brand{display:flex;gap:12px;align-items:center;margin-inline-end:auto;min-width:0}
+.brand img{width:46px;height:46px;border-radius:50%;background:#fff;flex:none}
+h1{font-family:var(--font-display);font-size:22px;font-weight:800;line-height:1.1;margin:0;text-wrap:balance}
+.brand p{margin:2px 0 0;font-size:13px;opacity:.8}
+.cmd label.f{flex-direction:row;align-items:center;gap:8px;color:var(--bar-ink);font-size:13px}
+.cmd input[type=month]{background:transparent;border:1px solid rgba(255,255,255,.3);color:var(--bar-ink);border-radius:9px;padding:8px 12px;font-weight:500;color-scheme:dark}
+.cmd input:focus-visible{outline-color:var(--plate)}
+.sub{color:var(--muted);margin:0;max-width:72ch}
+h2{font-family:var(--font-display);font-size:18px;margin:0;display:flex;gap:10px;align-items:center}
+.num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--bar);color:var(--plate);font-size:15px;font-weight:700;flex:none}
+section{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px;box-shadow:var(--shadow)}
+.row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.grow{flex:1 1 240px;min-width:0}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
+input[type=text],input[type=month],input[type=tel],input[type=email],textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 8px;min-width:0}
+textarea{width:100%;min-height:64px;resize:vertical}
+input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible,.drop:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button,.btn{font:inherit;font-weight:500;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:9px;padding:8px 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;transition:border-color .15s,background .15s}
+button:hover:not(:disabled),.btn:hover{border-color:var(--accent);background:var(--accent-soft)}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+button.primary:hover:not(:disabled){background:var(--accent);filter:brightness(1.08)}
+#waBtn{background:var(--wa);border-color:var(--wa);color:#fff}
+button.sendone{background:var(--wa);border-color:var(--wa);color:#fff;font-weight:700}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+button:disabled,.btn[aria-disabled=true]{opacity:.45;cursor:not-allowed;pointer-events:none}
+button.small,.btn.small{padding:4px 8px;font-size:13px}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:30px 16px;text-align:center;cursor:pointer;background:var(--bg);transition:border-color .15s,background .15s}
+.drop:hover{border-color:var(--accent);background:var(--accent-soft)}
+.drop.over{border-color:var(--accent);background:var(--accent-soft)}
+.drop strong{display:block;font-size:16px}
+.note{color:var(--muted);font-size:13px;margin:0}
+.msg{border-radius:9px;padding:10px 14px;font-size:14px;margin:0}
+.msg.warn{background:var(--warn-soft);color:var(--warn)}
+.msg.crit{background:var(--crit-soft);color:var(--crit)}
+.msg.good{background:var(--good-soft);color:var(--good)}
+.msg.info{background:var(--accent-soft);color:var(--ink)}
+.tiles{display:flex;flex-wrap:wrap;gap:10px}
+.tile{flex:1 1 130px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg)}
+#tiles .tile:nth-child(2) b{color:var(--good)} #tiles .tile:nth-child(3) b{color:var(--warn)} #bankTiles .tile:nth-child(1) b{color:var(--good)} #bankTiles .tile:nth-child(2) b{color:var(--warn)} #bankTiles .tile:nth-child(3) b{color:var(--crit)}
+.tile b{display:block;font-family:var(--font-display);font-size:28px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.tile span{font-size:13px;color:var(--muted)}
+.tablebox{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+tbody tr:hover td{background:color-mix(in srgb,var(--accent-soft) 45%,transparent)}
+table{border-collapse:collapse;width:100%;min-width:900px;font-size:14px}
+th,td{padding:8px 10px;text-align:start;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:12px;color:var(--muted);font-weight:500;background:var(--bg);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+td input[type=tel]{width:124px;direction:ltr;text-align:end}
+td input[type=email]{width:170px;direction:ltr;text-align:end}
+tr.off td:not(.keep){opacity:.55}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:500;white-space:nowrap}
+.pill.good{background:var(--good-soft);color:var(--good)}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pill.crit{background:var(--crit-soft);color:var(--crit)}
+.pill.info{background:var(--accent-soft);color:var(--accent)}
+.sm{font-size:12.5px;color:var(--muted);display:block}
+.acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chk{display:inline-flex;gap:5px;align-items:center;font-size:13px;white-space:nowrap}
+input[type=checkbox]{width:17px;height:17px;accent-color:var(--accent)}
+details summary{cursor:pointer;color:var(--accent);font-weight:500}
+dialog{border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);padding:20px;max-width:min(520px,92vw)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog h3{margin:0 0 8px;font-family:var(--font-display)}
+dialog ul{margin:8px 0;padding-inline-start:18px;max-height:40vh;overflow:auto}
+dialog li span{direction:ltr;unicode-bidi:embed;color:var(--muted)}
+[hidden]{display:none!important}
+/* ---- מראה: קונסולת עבודה. סרגל כהה עם רשת, מד שלבים, כרטיסים נקיים, מספרים בגופן קבוע-רוחב ---- */
+body{background:
+  radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--ink) 9%,transparent) 1px,transparent 0) 0 0/22px 22px,var(--bg);
+  -webkit-font-smoothing:antialiased}
+::selection{background:var(--accent);color:var(--accent-ink)}
+.cmd{position:relative;background:
+  linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/100% 26px,
+  linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/26px 100%,
+  radial-gradient(600px 220px at 12% 0,color-mix(in srgb,var(--glow) 26%,transparent),transparent 70%),
+  linear-gradient(120deg,var(--bar),var(--bar-2))}
+.cmd::after{content:"";position:absolute;inset:auto 0 0 0;height:2px;background:linear-gradient(90deg,var(--plate),var(--glow) 45%,transparent)}
+.cmd .in{padding:16px 16px 0;gap:12px 20px}
+.brand img{box-shadow:0 0 0 2px rgba(255,255,255,.14),0 0 0 6px rgba(255,255,255,.05)}
+h1{font-weight:700;letter-spacing:-.01em}
+.brand p{font-size:12.5px;opacity:.7;letter-spacing:.01em}
+.cmd label.f{font-size:12px;letter-spacing:.02em;opacity:.95}
+.cmd input[type=month]{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18);font-family:var(--font-mono);font-size:14px;backdrop-filter:blur(6px)}
+.steps{flex:1 1 100%;display:flex;gap:4px;margin-top:2px;overflow-x:auto;scrollbar-width:none}
+.steps::-webkit-scrollbar{display:none}
+.steps button{flex:1 1 0;min-width:0;min-height:0;justify-content:flex-start;gap:9px;background:transparent;border:0;border-bottom:2px solid transparent;border-radius:8px 8px 0 0;color:var(--bar-ink);opacity:.62;padding:10px 12px 11px;font-size:13.5px;font-weight:500;box-shadow:none}
+.steps button:hover:not(:disabled){background:rgba(255,255,255,.06);border-color:transparent;border-bottom-color:rgba(255,255,255,.3);opacity:1}
+.steps button i{font:600 11.5px/1 var(--font-mono);font-style:normal;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;border:1px solid rgba(255,255,255,.28);flex:none}
+.steps button span{overflow:hidden;text-overflow:ellipsis}
+.steps button.done{opacity:.95}
+.steps button.done i{background:var(--good);border-color:transparent;color:#fff;font-size:0}
+.steps button.done i::before{content:"";width:9px;height:5px;border:solid #fff;border-width:0 0 2px 2px;transform:rotate(-45deg) translate(1px,-1px)}
+.steps button.on{opacity:1;border-bottom-color:var(--plate)}
+.steps button.on i{background:var(--plate);border-color:transparent;color:#1b1a05}
+.steps button.wait{opacity:.36}
+.sub{font-size:14.5px}
+section{border-radius:16px;padding:22px;gap:16px;position:relative;scroll-margin-top:12px}
+h2{font-size:17px;font-weight:700;letter-spacing:-.005em;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.num{width:auto;height:26px;padding:0 9px;border-radius:7px;background:var(--bar);color:var(--plate);font:600 12.5px/1 var(--font-mono);letter-spacing:.04em;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+input[type=text],input[type=month],input[type=tel],input[type=email],textarea{border-radius:9px;padding:8px 10px;background:var(--surface);transition:border-color .15s,box-shadow .15s}
+input:focus-visible,textarea:focus-visible{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+td input[type=tel],td input[type=email]{font-family:var(--font-mono);font-size:13px}
+button,.btn{border-radius:10px;font-weight:600;box-shadow:0 1px 0 rgba(11,26,39,.04);transition:border-color .15s,background .15s,transform .08s,box-shadow .15s}
+button:active:not(:disabled){transform:translateY(1px)}
+button.primary{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 88%,#fff),var(--accent));box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 6px 14px -8px var(--accent)}
+#waBtn,button.sendone{background:linear-gradient(180deg,color-mix(in srgb,var(--wa) 86%,#fff),var(--wa));box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 6px 14px -8px var(--wa)}
+#waBtn:hover:not(:disabled),button.sendone:hover:not(:disabled){background:var(--wa);border-color:var(--wa);filter:brightness(1.07)}
+.drop{border:1.5px dashed color-mix(in srgb,var(--accent) 45%,var(--line));border-radius:14px;padding:26px 16px;display:flex;flex-direction:column;align-items:center;gap:6px;background:
+  radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--accent) 16%,transparent) 1px,transparent 0) 0 0/16px 16px,var(--bg)}
+.drops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.drops .drop{padding:18px 12px;gap:4px;position:relative}
+.drops .drop strong{font-size:15px}
+.drops .drop .note{font-size:12.5px}
+.drop.has{border-style:solid;border-color:var(--good)}
+.drop.has::after{content:"";position:absolute;top:10px;inset-inline-end:10px;width:20px;height:20px;border-radius:50%;background:var(--good) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain}
+.drop svg{width:38px;height:38px;padding:8px;border-radius:11px;background:var(--surface);border:1px solid var(--line);color:var(--accent);box-shadow:var(--shadow)}
+.drop:hover,.drop.over{border-style:solid;border-color:var(--accent);background:var(--accent-soft)}
+.msg{border-radius:10px;border:1px solid transparent;border-inline-start-width:3px;padding:10px 14px}
+.msg.warn{border-color:color-mix(in srgb,var(--warn) 35%,transparent)} .msg.crit{border-color:color-mix(in srgb,var(--crit) 35%,transparent)}
+.msg.good{border-color:color-mix(in srgb,var(--good) 35%,transparent)} .msg.info{border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
+.tiles{gap:12px}
+.tile{position:relative;overflow:hidden;border-radius:14px;padding:14px 16px;background:var(--surface);box-shadow:var(--shadow);display:flex;flex-direction:column-reverse;gap:4px}
+.tile::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:currentColor;opacity:.9;color:var(--accent)}
+#tiles .tile:nth-child(2)::before,#bankTiles .tile:nth-child(1)::before{color:var(--good)}
+#tiles .tile:nth-child(3)::before,#bankTiles .tile:nth-child(2)::before{color:var(--warn)}
+#bankTiles .tile:nth-child(3)::before{color:var(--crit)}
+.tile b{font-family:var(--font-mono);font-weight:600;font-size:30px;letter-spacing:-.02em}
+.tile span{font-size:12.5px;letter-spacing:.01em}
+.tablebox{border-radius:14px;background:var(--surface)}
+th{font-size:11.5px;font-weight:600;letter-spacing:.03em;padding:10px 12px;background:color-mix(in srgb,var(--bg) 70%,var(--surface));border-bottom:1px solid var(--line)}
+td{padding:10px 12px}
+td.n{font-family:var(--font-mono);font-size:13px}
+td.name{font-weight:600}
+tbody tr{transition:background .12s}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 9px;font-weight:600;font-size:12px;border:1px solid color-mix(in srgb,currentColor 22%,transparent)}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+details summary{font-weight:600}
+dialog{border-radius:16px;padding:22px;box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
+dialog::backdrop{background:rgba(4,14,20,.6);backdrop-filter:blur(3px)}
+#slipTable{min-width:0}
+#slipTable td{white-space:normal;vertical-align:top}
+#slipTable .sm{overflow-wrap:anywhere}
+.pair{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+#slipTable td .pair input[type=tel]{width:112px} #slipTable td .pair input[type=email]{width:160px}
+#slipTable td{vertical-align:middle;padding:5px 10px}
+#slipTable th{padding:7px 10px}
+#slipTable td input[type=tel],#slipTable td input[type=email],#slipTable select{padding:4px 8px;border-radius:7px}
+#slipTable button.small{padding:3px 9px}
+#slipTable .pill{padding:2px 9px 2px 8px}
+#slipTable{font-size:13.5px}
+#slipTable td{padding:3px 10px;height:38px}
+#slipTable th{padding:6px 10px}
+#slipTable td:first-child,#slipTable th:first-child{width:52px;text-align:center}
+#slipTable td:nth-child(2){width:36%}
+#slipTable td:last-child{width:150px}
+#slipTable td input[type=tel],#slipTable td input[type=email],#slipTable select{padding:3px 8px;font-size:12.5px;height:28px}
+#slipTable button.small{padding:2px 10px;font-size:12.5px;height:26px}
+#slipTable .pill{font-size:11.5px;padding:1px 8px 1px 7px}
+#slipTable .sm{font-size:12px}
+#slipTable .who>span:first-child{font-weight:600}
+#slipTable .who .sm{font-family:var(--font-mono);font-size:11.5px;opacity:.85}
+#slipTable td:nth-child(5) .pill.good+.sm,#slipTable td:nth-child(5) .pill.crit+.sm{display:none}
+#slipTable .who .sm.txt{font-family:var(--font-body);font-size:12px;flex:1 1 120px;min-width:0}
+#slipTable .who{align-items:center}
+#slipTable .pill.bk{margin-inline-start:5px}
+#slipTable td:nth-child(5){white-space:nowrap}
+#slipTable td:nth-child(5) .sm{white-space:normal}
+#bankBox .who{align-items:center} #bankBox .who>span:first-child{font-weight:500}
+#bankBox select,#bankExtraBox select{padding:4px 8px;font-size:13px;max-width:260px}
+#bankBox button.small{padding:2px 10px;font-size:12.5px}
+#slipTable tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--bg) 55%,transparent)}
+#slipTable tbody tr:hover td{background:color-mix(in srgb,var(--accent-soft) 60%,transparent)}
+#slipTable .chk{font-size:12px;gap:4px} #slipTable input[type=checkbox]{width:15px;height:15px}
+#slipTable .stack{gap:3px}
+#slipTable .acts{gap:5px}
+.who{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;min-width:0}
+.who .sm{display:inline}
+button.link{border:0;background:none;box-shadow:none;color:var(--accent);padding:2px 4px;font-size:12.5px;font-weight:500;min-height:0}
+button.link:hover:not(:disabled){background:none;text-decoration:underline}
+#slipTable .pair{flex-wrap:nowrap;align-items:center}
+.stack{display:flex;flex-direction:column;gap:5px;align-items:flex-start;min-width:0}
+#slipTable td input[type=tel],#slipTable td input[type=email]{width:150px;max-width:100%}
+#slipTable select{width:140px;max-width:100%}
+select{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:8px 10px;max-width:220px;min-width:0}
+select:focus-visible{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+#pv{width:96vw;max-width:min(960px,96vw);padding:14px}
+.pvh{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.pvh h3{margin:0;font-size:15px;overflow-wrap:anywhere}
+#pvBody{max-height:80vh;overflow:auto;display:flex;flex-direction:column;gap:10px;background:var(--bg);border-radius:10px;padding:8px}
+#pvBody canvas{width:100%;height:auto;background:#fff;border-radius:6px;box-shadow:var(--shadow)}
+button.pill{cursor:pointer;box-shadow:none;min-height:0;font-family:inherit}
+#slipTable button.pill{height:auto;min-height:0;border-radius:999px;text-decoration:underline dotted;text-underline-offset:3px}
+button.pill.good:hover:not(:disabled){background:var(--good-soft);border-color:var(--good)} button.pill.info:hover:not(:disabled){background:var(--accent-soft);border-color:var(--accent)} button.pill.warn:hover:not(:disabled){background:var(--warn-soft);border-color:var(--warn)}
+.paybox{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:color-mix(in srgb,var(--bg) 60%,var(--surface));display:flex;flex-direction:column;gap:10px}
+.paybox h3{margin:0;font-size:14.5px;font-weight:700}
+.tiles.pay .tile{flex:1 1 180px;padding:12px 14px}
+.tiles.pay .tile b{font-size:22px;white-space:nowrap}
+.tiles.pay .tile em{font-style:normal;font-size:12px;color:var(--muted)}
+.tiles.pay .tile::before{color:var(--muted)} .tiles.pay .tile.good::before{color:var(--good)} .tiles.pay .tile.crit::before{color:var(--crit)} .tiles.pay .tile.info::before{color:var(--accent)}
+.tiles.pay .tile.good b{color:var(--good)} .tiles.pay .tile.crit b{color:var(--crit)}
+.tbar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.tbar input[type=search]{font:inherit;font-size:14px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:7px 12px;flex:1 1 220px;max-width:320px;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+button.chip{border-radius:999px;padding:4px 12px;font-size:13px;font-weight:500;gap:7px;box-shadow:none}
+button.chip b{font:600 12px var(--font-mono);color:var(--muted)}
+button.chip.on{background:var(--bar);border-color:var(--bar);color:var(--bar-ink)} button.chip.on b{color:var(--plate)}
+button.chip.warn:not(.on) b{color:var(--warn)}
+.prog{margin-inline-start:auto;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);white-space:nowrap}
+.prog i{display:block;width:120px;height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.prog b{display:block;height:100%;width:0;background:var(--good);border-radius:99px;transition:width .3s}
+.conn{display:flex;gap:6px;flex-wrap:wrap}
+.cchip{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:3px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:var(--bar-ink)}
+.cchip::before{content:"";width:7px;height:7px;border-radius:50%;background:#49d18a;box-shadow:0 0 0 3px rgba(73,209,138,.18)}
+.cchip.no::before{background:#f0876f;box-shadow:0 0 0 3px rgba(240,135,111,.18)}
+.sendrow{padding-top:2px}
+.tablebox:not(:has(#slipTable)) td{padding:7px 12px} .tablebox:not(:has(#slipTable)) th{padding:7px 12px}
+.foot{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:space-between;color:var(--muted);font-size:12px;padding:4px 4px 0}
+.foot b{font:500 11.5px var(--font-mono);letter-spacing:.03em;font-weight:500}
+@media (max-width:760px){
+  h1{font-size:19px} .brand img{width:40px;height:40px} section{padding:14px} .wrap{padding:16px 12px 48px}
+  button,.btn{min-height:44px;padding:9px 14px} button.small,.btn.small{min-height:40px;padding:7px 12px;font-size:14px}
+  input[type=text],input[type=month],input[type=tel],input[type=email],textarea{font-size:16px;padding:9px 10px}
+  input[type=checkbox]{width:22px;height:22px}
+  .tablebox{border:0;overflow:visible;border-radius:0}
+  .tablebox table{display:block;min-width:0!important;width:100%}
+  .tablebox thead{display:none}
+  .tablebox tbody{display:flex;flex-direction:column;gap:10px}
+  .tablebox tr{display:block;border:1px solid var(--line);border-radius:10px;padding:6px 12px;background:var(--bg)}
+  .tablebox td{display:flex;justify-content:space-between;align-items:center;gap:12px;border:0;border-bottom:1px solid var(--line);padding:8px 0;white-space:normal;text-align:end}
+  .tablebox td:last-child{border-bottom:0}
+  .tablebox td::before{content:attr(data-l);color:var(--muted);font-size:13px;flex:none;text-align:start}
+  .tablebox td input[type=tel],.tablebox td input[type=email]{width:auto;flex:1 1 auto;min-width:0;max-width:62%}
+  .tablebox td .sm{display:inline}
+  .tablebox td.name{font-weight:700;font-size:16px}
+  .tablebox td .pair{flex-direction:column;align-items:flex-end;max-width:70%;flex:1 1 auto} .tablebox td .pair input{width:100%!important;max-width:100%}
+  #slipTable{font-size:14px} #slipTable td{padding:8px 0;height:auto;width:auto!important;text-align:end} #slipTable tbody tr:nth-child(even) td{background:none} #slipTable input[type=checkbox]{width:22px;height:22px} #slipTable td input[type=tel],#slipTable td input[type=email],#slipTable select{height:auto;font-size:16px;padding:8px 10px} #slipTable button.small{height:auto;padding:7px 12px;font-size:14px} #slipTable .pair{flex-wrap:wrap} .who{justify-content:flex-end} button.link{min-height:32px}
+  .tablebox td .stack{align-items:flex-end;max-width:70%} .tablebox td .stack input,.tablebox td .stack select{width:100%;max-width:100%}
+  .acts{justify-content:flex-end}
+  .tiles .tile{flex:1 1 30%;padding:8px 10px} .tile b{font-size:20px}
+  .row > button{flex:1 1 100%;justify-content:center}
+  .drop{padding:22px 12px} .drops{gap:8px} .drops .drop{padding:12px 6px} .drops .drop strong{font-size:13.5px} .drops .drop .note{display:none} .drops .drop svg{width:32px;height:32px;padding:6px}
+  html{-webkit-text-size-adjust:100%} body{overflow-x:hidden}
+  .cmd .in{padding:10px 12px;gap:8px 12px} .brand p{display:none}
+  .cmd label.f{flex:1 1 100%;justify-content:space-between} .cmd input[type=month]{font-size:16px;min-height:44px;flex:1 1 auto;max-width:60%}
+  .sub{font-size:14px}
+  .wrap{padding-bottom:calc(32px + env(safe-area-inset-bottom,0px))}
+  textarea{min-height:92px}
+  /* the send buttons stay at hand while scrolling the list */
+  #matchSec>.row:has(#waBtn){position:sticky;bottom:0;z-index:5;background:var(--surface);margin:0 -14px;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);border-radius:0;box-shadow:0 -6px 16px rgba(0,0,0,.08)}
+  #matchSec>.row:has(#waBtn) .grow{display:none}
+  #matchSec>.row:has(#waBtn) #zipBtn,#matchSec>.row:has(#waBtn) #resetBtn{flex:1 1 40%;font-size:13.5px;white-space:normal;text-align:center}
+  dialog{width:92vw;padding:16px} dialog .row button{flex:1 1 40%}
+  .tiles.pay .tile{flex:1 1 44%} .tiles.pay .tile b{font-size:18px}
+  .tbar input[type=search]{max-width:none;flex:1 1 100%;font-size:16px;padding:10px 12px} .prog{margin-inline-start:0;flex:1 1 100%} .prog i{flex:1 1 auto} button.chip{min-height:36px;padding:6px 12px} .conn{flex:1 1 100%} .sendrow>button{flex:1 1 0!important;min-width:0;white-space:normal;font-size:13.5px;line-height:1.25;padding:8px 8px}
+  select{font-size:16px;min-height:44px;max-width:62%} #hrBox .row>button{flex:1 1 40%}
+  .cmd .in{padding:12px 12px 0} .steps{margin-inline:-4px} .steps button{flex-direction:column;gap:5px;padding:8px 4px 9px;font-size:12px;min-height:0;align-items:center;justify-content:center}
+  section{padding:16px 14px;border-radius:14px} h2{font-size:16px;padding-bottom:12px} .tile b{font-size:24px} .tiles{gap:8px}
+  .tablebox{background:transparent} .tablebox tr{background:var(--surface);box-shadow:var(--shadow);border-radius:12px}
+}
+/* חלון ההצצה: הגדלה, מעבר לעובד הבא בלי לסגור, ומסך מלא בטלפון */
+.pvtools{display:flex;gap:6px;align-items:center;flex:none}
+.pvtools button{min-width:42px;justify-content:center;padding:6px 10px}
+#pvBody{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#pvBody canvas{width:calc(100% * var(--pz,1));max-width:none;flex:none;align-self:flex-start}
+#pv[open]{display:flex;flex-direction:column;max-height:94vh}
+#pv #pvBody{flex:1 1 auto;min-height:0;max-height:none}
+.pvnav{display:flex;gap:8px;align-items:center;margin-top:10px}
+.pvnav button{flex:1 1 0;justify-content:center}
+.pvnav span{flex:none;font:600 13px var(--font-mono);color:var(--muted);min-width:64px;text-align:center}
+@media (max-width:760px){
+  #pv{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border:0;border-radius:0;padding:0}
+  #pv[open]{display:flex;flex-direction:column;max-height:100dvh}
+  #pv .pvh{margin:0;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--surface);gap:8px}
+  #pv .pvh h3{font-size:14px;line-height:1.3}
+  #pvBody{flex:1 1 auto;max-height:none;border-radius:0;padding:6px}
+  .pvnav{margin:0;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--surface)}
+  .pvnav button{min-height:48px;font-size:15px}
+  .tablebox td button.pill{min-height:40px;padding:8px 14px;font-size:14px}
+  /* הסיכומים מעל הטבלה תופסים פחות מקום, כדי להגיע מהר לרשימת העובדים */
+  #tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  #tiles .tile{padding:7px 9px;gap:2px}
+  #tiles .tile b{font-size:20px}
+  #tiles .tile span{font-size:11.5px;line-height:1.25}
+  .paybox{padding:10px 12px;gap:8px}
+  .paybox h3{font-size:13.5px}
+  .tiles.pay{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .tiles.pay .tile{padding:7px 10px;gap:1px}
+  .tiles.pay .tile b{font-size:16px}
+  .tiles.pay .tile span,.tiles.pay .tile em{font-size:11.5px}
+  #payNote{font-size:12px;line-height:1.4}
+  #matchSec .msg{padding:8px 12px;font-size:13px}
+}
+/* רשימת הקבצים השמורים: שורות צפופות במחשב, כרטיס קטן בטלפון */
+#savedBox table{font-size:13px}
+#savedBox th{padding:5px 10px}
+#savedBox td{padding:3px 10px}
+#savedBox td.name{font-weight:500}
+#savedBox button.small{padding:2px 9px;font-size:12.5px}
+#savedBox .pill{font-size:11.5px;padding:1px 8px 1px 7px}
+#savedBox .acts{gap:5px;flex-wrap:nowrap}
+@media (max-width:760px){
+  #savedBox .tablebox tbody{gap:6px}
+  #savedBox .tablebox tr{display:grid;grid-template-columns:auto auto auto 1fr;align-items:center;gap:4px 10px;padding:8px 10px;border-radius:10px}
+  #savedBox .tablebox td{display:block;border:0;padding:0;text-align:start;font-size:12px;color:var(--muted)}
+  #savedBox .tablebox td::before{content:none}
+  #savedBox .tablebox td.name{grid-column:1/-1;font-size:14px;font-weight:600;color:var(--ink);overflow-wrap:anywhere;line-height:1.3}
+  #savedBox .tablebox td:nth-child(4):not(:empty)::before{content:"כמות ";display:inline;font-size:12px}
+  #savedBox .tablebox td:last-child{grid-column:1/-1;margin-top:2px}
+  #savedBox .acts{justify-content:flex-start}
+  #savedBox button.small{min-height:34px;height:auto;padding:4px 14px;font-size:13px}
+  #savedTitle{font-size:12.5px}
+}
+/* הקבצים השמורים כריבועים קטנים: סוג, כמות ותאריך. שם הקובץ מופיע רק במעבר עכבר */
+#savedTitle{display:none}
+#savedBox .tablebox{border:0;background:transparent;overflow:visible;border-radius:0}
+#savedBox .tablebox table{display:block;min-width:0!important;width:100%}
+#savedBox .tablebox thead{display:none}
+#savedBox .tablebox tbody{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+#savedBox .tablebox tr{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 6px;border:1px solid var(--line);border-radius:12px;background:var(--surface);box-shadow:none}
+#savedBox .tablebox td{display:block;border:0;padding:0;font-size:11.5px;color:var(--muted);background:none!important;text-align:center;white-space:nowrap}
+#savedBox .tablebox td::before,#savedBox .tablebox td:nth-child(4):not(:empty)::before{content:none}
+#savedBox .tablebox td.name,#savedBox .tablebox td:nth-child(3){display:none}
+#savedBox .tablebox td:nth-child(4){font:600 20px/1.1 var(--font-mono);color:var(--ink)}
+#savedBox .tablebox td:last-child{width:100%;margin-top:3px}
+#savedBox .acts{justify-content:center;gap:4px;flex-wrap:nowrap}
+#savedBox button.small{min-height:28px;height:28px;padding:0 8px;font-size:12px;flex:1 1 auto;justify-content:center}
+#savedBox .acts button:nth-child(n+2){flex:0 0 28px;padding:0;font-size:0}
+#savedBox .acts button:nth-child(2)::before{content:"\2193";font-size:14px}
+#savedBox .acts button:nth-child(3)::before{content:"\2715";font-size:12px}
+/* ---- תנועה: כניסה חד-פעמית של הדף, תגובה ללחיצה, חלונות שנפתחים ברכות. מה שלוחצים עליו עשרות פעמים (שורות הטבלה, הסינון) נשאר מיידי ---- */
+:root{--ease-out:cubic-bezier(.23,1,.32,1);--ease-in-out:cubic-bezier(.77,0,.175,1)}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
+@keyframes fade{from{opacity:0}}
+@keyframes pop{from{opacity:0;transform:scale(.6)}}
+@keyframes line{from{transform:scaleX(0)}}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(73,209,138,.45)}100%{box-shadow:0 0 0 7px rgba(73,209,138,0)}}
+@keyframes msgIn{from{opacity:0;transform:translateY(-4px)}}
+.brand img{animation:pop 520ms var(--ease-out) backwards}
+.brand>div{animation:up 480ms var(--ease-out) 60ms backwards}
+.cmd label.f,.cmd .conn{animation:fade 500ms ease 160ms backwards}
+.steps{animation:up 480ms var(--ease-out) 140ms backwards}
+.cmd::after{transform-origin:right;animation:line 900ms var(--ease-in-out) 220ms backwards}
+.wrap>.sub{animation:up 500ms var(--ease-out) 120ms backwards}
+.wrap>section{animation:up 520ms var(--ease-out) backwards}
+.wrap>section:nth-of-type(1){animation-delay:160ms}
+.wrap>section:nth-of-type(2){animation-delay:220ms}
+.wrap>section:nth-of-type(3){animation-delay:60ms}
+.wrap>section:nth-of-type(4){animation-delay:270ms}
+.cchip.ok::before{animation:ping 2.4s ease-out 1s infinite}
+.msg{animation:msgIn 260ms var(--ease-out)}
+button,.btn{transition:border-color .15s,background .15s,transform 140ms var(--ease-out),box-shadow .15s,filter .15s}
+button:active:not(:disabled){transform:scale(.97)}
+input[type=checkbox]{transition:transform 120ms var(--ease-out)}
+input[type=checkbox]:active{transform:scale(.88)}
+.steps button{transition:opacity 200ms ease,border-color 200ms ease,background 150ms ease}
+.steps button i{transition:background 200ms ease,color 200ms ease,border-color 200ms ease}
+.steps button.done i{animation:pop 360ms var(--ease-out)}
+.drop{transition:border-color .15s,background .15s,transform 200ms var(--ease-out),box-shadow 200ms var(--ease-out)}
+.drop svg{transition:transform 260ms var(--ease-out)}
+.drop:active{transform:scale(.985)}
+.drop.over svg{transform:translateY(-4px) scale(1.06)}
+.drop.has::after{animation:pop 360ms var(--ease-out)}
+.prog b{transition:width 500ms var(--ease-out)}
+#pvBody canvas{animation:fade 220ms ease}
+@media (hover:hover) and (pointer:fine){
+  .drops .drop:hover{transform:translateY(-3px);box-shadow:0 14px 28px -16px var(--accent)}
+  .drop:hover svg{transform:translateY(-3px)}
+}
+/* חלונות: נפתחים מ-96% ולא מאפס, ונסגרים מהר יותר משנפתחו */
+dialog{opacity:0;transform:scale(.96);transition:opacity 150ms ease,transform 150ms ease,overlay 150ms allow-discrete,display 150ms allow-discrete}
+dialog[open]{opacity:1;transform:none;transition:opacity 200ms var(--ease-out),transform 240ms var(--ease-out),overlay 240ms allow-discrete,display 240ms allow-discrete}
+@starting-style{dialog[open]{opacity:0;transform:scale(.96)}}
+dialog::backdrop{opacity:0;transition:opacity 150ms ease,overlay 150ms allow-discrete,display 150ms allow-discrete}
+dialog[open]::backdrop{opacity:1;transition:opacity 220ms ease,overlay 220ms allow-discrete,display 220ms allow-discrete}
+@starting-style{dialog[open]::backdrop{opacity:0}}
+@media (max-width:760px){
+  #pv{transform:translateY(28px)}
+  #pv[open]{transform:none}
+  @starting-style{#pv[open]{opacity:0;transform:translateY(28px)}}
+}
+/* לשוניות: כל כותרת בחלון משלה, בלי גלילה ביניהן */
+.wrap>section.tabhide,.wrap>.sub.tabhide{display:none!important}
+.steps button.cur{opacity:1;border-bottom-color:var(--plate);background:rgba(255,255,255,.07)}
+.steps button.cur span{font-weight:700}
+/* חלון "כל העובדים": כל התקופה, מכל החודשים */
+.steps button.allbtn{opacity:.95}
+.steps button.allbtn i{border-color:var(--plate);color:var(--plate)}
+#allW{width:min(1000px,96vw);max-width:96vw;max-height:92vh;padding:0;overflow:hidden}
+#allW[open]{display:flex;flex-direction:column}
+#allW .awh{display:flex;align-items:center;gap:10px;padding:16px 20px 12px;border-bottom:1px solid var(--line)}
+#allW .awh h3{margin:0;flex:1 1 auto;font-size:19px}
+#allW .awb{padding:14px 20px 20px;overflow:auto;display:flex;flex-direction:column;gap:12px}
+#allW .tiles .tile{flex:1 1 110px;padding:10px 14px}
+#allW .tiles .tile b{font-size:24px}
+#awList{display:flex;flex-direction:column;gap:8px}
+.aw{display:grid;grid-template-columns:minmax(150px,1.5fr) minmax(150px,1.2fr) minmax(120px,.9fr) auto;gap:8px 14px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--bg)}
+.aw .nm{font-weight:600;line-height:1.25}
+.aw .nm small{display:block;font:400 12px/1.3 var(--font-mono);color:var(--muted)}
+.aw .per{font-variant-numeric:tabular-nums;font-size:14px}
+.aw .per small{display:block;color:var(--muted);font-size:12.5px}
+.aw input[type=tel]{width:100%;max-width:150px}
+.aw .acts{justify-content:flex-end}
+.aw .snt{font-size:12px;color:var(--good);flex:1 1 100%;text-align:end}
+@media (max-width:760px){
+  #allW{width:100vw;max-width:100vw;max-height:100dvh;height:100dvh;border-radius:0;border:0}
+  #allW .awh{padding:12px 14px 10px} #allW .awb{padding:12px 12px 20px}
+  .aw{grid-template-columns:1fr 1fr;padding:10px 12px}
+  .aw .acts{grid-column:1/-1;justify-content:stretch} .aw .acts button{flex:1 1 40%}
+  .aw input[type=tel]{max-width:none}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style id="zs-mobile-guard">
+html,body{max-width:100vw;overflow-x:clip}
+body{padding-bottom:max(56px,calc(46px + env(safe-area-inset-bottom)))}
+@media (max-width:520px){
+  table{max-width:100%}
+}
+</style>
+</head>
+<body>
+<header class="cmd">
+  <div class="in">
+    <div class="brand"><img src="logo.jpg" alt=""><div><h1>שליחת תלושים לעובדים</h1><p>ש.ז האחים זוהיר פרוייקטים בע"מ</p></div></div>
+    <label class="f" for="month">חודש עבודה
+      <input type="month" id="month">
+    </label>
+    <div class="conn" id="conn" aria-live="polite"></div>
+    <nav class="steps" id="steps" aria-label="שלבי העבודה">
+      <button type="button" data-go="h-file" data-tab="file"><i>01</i><span>קבצים</span></button>
+      <button type="button" data-go="h-roster" data-tab="roster"><i>02</i><span>עובדים</span></button>
+      <button type="button" data-go="matchSec" data-tab="match"><i>03</i><span>שליחה</span></button>
+      <button type="button" data-go="bankSec" data-tab="bank"><i>04</i><span>בנק</span></button>
+      <button type="button" data-go="chqSec" data-tab="chq"><i>05</i><span>צ'ק</span></button>
+      <button type="button" id="allBtn" class="allbtn"><i>06</i><span>כל העובדים</span></button>
+    </nav>
+  </div>
+</header>
+<div class="wrap">
+  <p class="sub">מעלים את קובץ התלושים, את דוח המוטבים מהבנק ואת דוחות השעות. המערכת מפצלת לכל עובד את שלו, מזהה אותו לפי תעודת זהות או שם, ושולחת בוואטסאפ רק אחרי האישור שלך.</p>
+
+  <section aria-labelledby="h-file" data-tab="file">
+    <h2 id="h-file"><span class="num">01</span>העלאת קבצים</h2>
+    <div class="drops">
+      <div class="drop" id="drop" tabindex="0" role="button" aria-label="בחירת קובץ תלושים"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"></path><path d="m7 9 5-5 5 5"></path><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"></path></svg>
+        <strong>תלושי שכר</strong><span class="note">קובץ PDF מרואה החשבון</span></div>
+      <div class="drop" id="bankDrop" tabindex="0" role="button" aria-label="בחירת דוח מוטבים"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"></path><path d="m7 9 5-5 5 5"></path><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"></path></svg>
+        <strong>דוח מוטבים</strong><span class="note">מהבנק: PDF, אקסל או CSV</span></div>
+      <div class="drop" id="hrDrop" tabindex="0" role="button" aria-label="בחירת דוחות שעות"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"></path><path d="m7 9 5-5 5 5"></path><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"></path></svg>
+        <strong>דוחות שעות</strong><span class="note">PDF אחד או כמה קבצים</span></div>
+    </div>
+    <p class="note">גוררים קובץ לחלון המתאים, או לוחצים עליו לבחירה. כל קובץ שעולה נשמר במחשב ומופיע ברשימה למטה.</p>
+    <input type="file" id="file" accept="application/pdf,.pdf" hidden>
+    <input type="file" id="hrFile" multiple hidden>
+    <p class="msg" id="fileMsg" hidden></p>
+    <div id="savedBox" hidden>
+      <p class="note" style="margin:4px 0 8px" id="savedTitle">קבצים שמורים</p>
+      <div class="tablebox"><table style="min-width:520px"><thead><tr><th>קובץ</th><th>סוג</th><th>חודש</th><th>כמות</th><th>הועלה</th><th>פעולות</th></tr></thead><tbody id="savedBody"></tbody></table></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-roster" data-tab="roster">
+    <h2 id="h-roster"><span class="num">02</span>רשימת העובדים</h2>
+    <div class="row">
+      <p class="grow note" id="rosterInfo">טוען את רשימת העובדים…</p>
+      <button id="syncBtn" type="button">רענן מטופסי 101 במייל</button>
+    </div>
+    <p class="msg" id="rosterMsg" hidden></p>
+    <details id="rosterBox" hidden>
+      <summary id="rosterSum">הצג את רשימת העובדים</summary>
+      <div class="tablebox" style="margin-top:10px"><table style="min-width:520px"><thead><tr><th>שם</th><th>ת"ז</th><th>טלפון</th><th>מייל</th><th>מקור</th><th>פעולה</th></tr></thead><tbody id="rosterBody"></tbody></table></div>
+    </details>
+  </section>
+
+  <p class="msg info" id="tabEmpty" hidden></p>
+  <section aria-labelledby="h-match" id="matchSec" data-tab="match" hidden>
+    <h2 id="h-match"><span class="num">03</span>אישור ושליחה</h2>
+    <div class="tiles" id="tiles"></div>
+    <div class="paybox" id="payBox" hidden>
+      <h3 id="payTitle">תשלום שכר</h3>
+      <div class="tiles pay" id="payTiles"></div>
+      <p class="note" id="payNote" hidden></p>
+    </div>
+    <p class="msg" id="hrMsg" hidden></p>
+    <div class="tbar">
+      <input type="search" id="q" placeholder="חיפוש לפי שם, ת&quot;ז או טלפון" aria-label="חיפוש בטבלה">
+      <div class="chips" id="chips" role="group" aria-label="סינון הטבלה"></div>
+      <div class="prog" id="prog"><span id="progTxt"></span><i><b id="progBar"></b></i></div>
+    </div>
+    <div class="tablebox"><table id="slipTable">
+      <thead><tr><th>מאושר</th><th>עובד</th><th>טלפון ומייל</th><th>מה נשלח</th><th>מצב</th><th>שליחה</th></tr></thead>
+      <tbody id="slipBody"></tbody>
+    </table></div>
+    <p class="note" id="noRows" hidden>אין שורות שמתאימות לחיפוש או לסינון הזה.</p>
+    <div class="row sendrow">
+      <button class="primary" id="waBtn" type="button" disabled>שלח בוואטסאפ למאושרים</button>
+      <button id="mailBtn" type="button" disabled>שלח במייל למאושרים</button>
+    </div>
+    <div class="row">
+      <button id="zipBtn" type="button">הורד את כל התלושים (ZIP)</button>
+      <span class="grow"></span>
+      <button id="hrBack" type="button" hidden>החזר דוחות שהסרתי</button>
+      <button id="hrReset" type="button">נקה דוחות שעות</button>
+      <button id="resetBtn" type="button">נקה תלושים</button>
+    </div>
+    <p class="msg" id="sendMsg" hidden></p>
+    <p class="msg" id="hrSendMsg" hidden></p>
+    <details>
+      <summary>נוסח ההודעות לעובדים</summary>
+      <p class="note" style="margin:10px 0 6px">{שם} ו-{חודש} מתחלפים אוטומטית. מי שיש לו גם תלוש וגם דוח שעות מקבל קובץ אחד עם ההודעה הראשונה.</p>
+      <label class="f" for="tmpl">הודעה עם תלוש
+        <textarea id="tmpl">שלום {שם}, מצורף תלוש השכר שלך לחודש {חודש}.
+ש.ז האחים זוהיר פרוייקטים בע"מ</textarea>
+      </label>
+      <label class="f" for="hrTmpl" style="margin-top:10px">הודעה עם דוח שעות בלבד
+        <textarea id="hrTmpl">שלום {שם}, מצורף דוח השעות שלך לחודש {חודש}.
+ש.ז האחים זוהיר פרוייקטים בע"מ</textarea>
+      </label>
+    </details>
+    <span id="hrBox" hidden></span>
+  </section>
+
+  <section aria-labelledby="h-bank" id="bankSec" data-tab="bank">
+    <h2 id="h-bank"><span class="num">04</span>בדיקת העברות (דוח מוטבים)</h2>
+    <p class="note">מעלים את דוח המוטבים מהבנק, בכל סוג קובץ שהבנק נותן (PDF, אקסל, CSV או טקסט). הכלי משווה אותו לתלושים: למי הועבר, אם הסכום שווה לנטו בתלוש, ולמי לא הועבר. עובד שמקבל בצ'ק מסמנים בעמודה "צ'ק" והסימון נשמר לחודשים הבאים.</p>
+    <div class="row"><button type="button" id="bankUp">העלאת דוח מוטבים</button></div>
+    <input type="file" id="bankFile" multiple hidden>
+    <p class="msg" id="bankMsg" hidden></p>
+    <div class="row" id="bankBar" hidden><span class="note grow" id="bankFiles"></span><button id="bankReset" type="button" class="small">נקה דוחות מוטבים מהמסך</button></div>
+    <div class="tiles" id="bankTiles"></div>
+    <div class="tablebox" id="bankBox" hidden><table style="min-width:640px">
+      <thead><tr><th>שם בתלוש</th><th>שם בדוח הבנק</th><th>ת"ז</th><th>נטו בתלוש</th><th>הועבר בבנק</th><th>מצב</th><th>צ'ק</th></tr></thead>
+      <tbody id="bankBody"></tbody>
+    </table></div>
+    <div id="bankExtraBox" hidden>
+      <p class="note" style="margin:4px 0 8px">הועבר בבנק, אבל אין תלוש מתאים בקובץ:</p>
+      <div class="tablebox"><table style="min-width:420px"><thead><tr><th>שם בדוח</th><th>ת"ז</th><th>סכום</th><th>של מי ההעברה</th></tr></thead><tbody id="bankExtra"></tbody></table></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-chq" id="chqSec" data-tab="chq">
+    <h2 id="h-chq"><span class="num">05</span>מקבלי צ'קים</h2>
+    <p class="note">כאן רואים את מי שמסומן כמקבל צ'ק ויש לו תלוש בחודש שנבחר, ושולחים לכולם תזכורת בוואטסאפ לבוא לקחת את הצ'ק. את הסימון "צ'ק" עושים בלשונית הבנק.</p>
+    <div class="row"><button type="button" class="primary" id="chqRemind">שלח תזכורת למקבלי הצ'קים</button></div>
+    <p class="msg" id="chqMsg" hidden></p>
+    <div class="tablebox" id="chqBox" hidden><table style="min-width:420px">
+      <thead><tr><th>עובד</th><th>טלפון</th><th>תזכורת</th></tr></thead>
+      <tbody id="chqBody"></tbody>
+    </table></div>
+    <p class="note" id="chqText" style="white-space:pre-wrap;overflow-wrap:anywhere;margin-top:14px" hidden></p>
+  </section>
+  <footer class="foot"><span>ש.ז האחים זוהיר פרוייקטים בע"מ · כלי פנימי</span><b>ח.פ 516981099 · גרסה 10.12 13:10</b></footer>
+</div>
+
+<dialog id="pv" aria-labelledby="pvTitle">
+  <div class="pvh"><h3 id="pvTitle"></h3><div class="pvtools"><button type="button" id="pvOut" aria-label="הקטנה">−</button><button type="button" id="pvIn" aria-label="הגדלה">+</button><button type="button" id="pvX">סגור</button></div></div>
+  <div id="pvBody"></div>
+  <div class="pvnav" id="pvNav"><button type="button" id="pvPrev">הקודם</button><span id="pvPos"></span><button type="button" id="pvNext">הבא</button></div>
+</dialog>
+
+<dialog id="allW" aria-labelledby="awTitle">
+  <div class="awh"><h3 id="awTitle">כל העובדים – כל התקופה</h3><button type="button" class="small" id="awRe">סנכרן מחדש</button><button type="button" id="awX">סגור</button></div>
+  <div class="awb">
+    <p class="note">כל מי שיש לו תלוש באחד החודשים השמורים במחשב: מאיזה חודש עד איזה חודש עבד, וכמה תלושים יש לו. אפשר לשלוח לעובד בוואטסאפ את כל התלושים שלו בקובץ אחד מסודר לפי חודשים.</p>
+    <p class="msg" id="awMsg" hidden></p>
+    <div class="tiles" id="awTiles"></div>
+    <input type="search" id="awQ" placeholder="חיפוש לפי שם, ת&quot;ז או טלפון" aria-label="חיפוש עובד">
+    <div id="awList"></div>
+  </div>
+</dialog>
+
+<dialog id="dlg">
+  <h3 id="dlgTitle"></h3>
+  <p id="dlgText" class="note"></p>
+  <ul id="dlgList"></ul>
+  <div class="row" style="justify-content:flex-end">
+    <button type="button" id="dlgNo">ביטול</button>
+    <button type="button" class="primary" id="dlgYes">שלח</button>
+  </div>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+// ---- לוגיקה טהורה: זיהוי תלושים, טלפונים, שמות ----
+const Logic = (() => {
+  const BIDI = /[‎‏‪-‮⁦-⁩]/g;
+  const clean = s => String(s == null ? "" : s).replace(BIDI, "").trim();
+
+  function validTz(tz) {
+    if (!/^\d{9}$/.test(tz)) return false;
+    let sum = 0;
+    for (let i = 0; i < 9; i++) {
+      let d = +tz[i] * ((i % 2) + 1);
+      if (d > 9) d -= 9;
+      sum += d;
+    }
+    return sum % 10 === 0;
+  }
+
+  // items: [{str,x,y}] מעמוד אחד
+  function parsePage(items) {
+    const its = items.map(i => ({ str: clean(i.str), x: i.x, y: i.y })).filter(i => i.str);
+    const sameLine = (a, b) => Math.abs(a.y - b.y) <= 3;
+    const out = { tz: null, name: "", pageNo: 1, pageTotal: 1, month: null };
+
+    const tzLabel = its.find(i => i.str.includes("זהות"));
+    if (tzLabel) {
+      const inl = tzLabel.str.match(/\d{7,9}/);
+      if (inl) out.tz = inl[0].padStart(9, "0");
+      else {
+        const c = its.filter(i => /^\d{7,9}$/.test(i.str) && sameLine(i, tzLabel))
+          .sort((a, b) => Math.abs(a.x - tzLabel.x) - Math.abs(b.x - tzLabel.x));
+        if (c[0]) out.tz = c[0].str.padStart(9, "0");
+      }
+    }
+
+    const to = its.find(i => i.str.includes("לכבוד"));
+    if (to) {
+      const below = its.filter(i => i.y < to.y - 5 && i.y > to.y - 32 && i.x > to.x - 130);
+      if (below.length) {
+        const top = Math.max(...below.map(i => i.y));
+        out.name = below.filter(i => Math.abs(i.y - top) <= 3)
+          .sort((a, b) => b.x - a.x).map(i => i.str).join(" ")
+          .replace(/\s+/g, " ").trim();
+      }
+    }
+
+    const of = its.find(i => i.str === "מתוך");
+    if (of) {
+      const nums = its.filter(i => /^\d{1,2}$/.test(i.str) && sameLine(i, of) && Math.abs(i.x - of.x) < 40);
+      const right = nums.filter(i => i.x > of.x).sort((a, b) => a.x - b.x)[0];
+      const left = nums.filter(i => i.x < of.x).sort((a, b) => b.x - a.x)[0];
+      if (right) out.pageNo = +right.str;
+      if (left) out.pageTotal = +left.str;
+    }
+
+    const all = its.map(i => i.str).join(" ");
+    const m = all.match(/\b(0?[1-9]|1[0-2])\/(20\d{2})\b/);
+    if (m && /תלוש/.test(all)) out.month = m[2] + "-" + String(+m[1]).padStart(2, "0");
+    return out;
+  }
+
+  // pages: [{tz,name,pageNo}] → slips: [{tz,name,pages:[index...]}]
+  function groupSlips(pages) {
+    const slips = [];
+    let cur = null;
+    pages.forEach((p, idx) => {
+      const cont = cur && p.pageNo > 1 && (!p.tz || p.tz === cur.tz);
+      if (cont) { cur.pages.push(idx); if (!cur.name && p.name) cur.name = p.name; }
+      else { cur = { tz: p.tz, name: p.name, pages: [idx] }; slips.push(cur); }
+    });
+    return slips;
+  }
+
+  function normPhone(raw) {
+    let d = String(raw || "").replace(/\D/g, "");
+    if (d.startsWith("00972")) d = d.slice(2);
+    if (d.startsWith("972")) d = d.slice(3);
+    if (d.startsWith("0")) d = d.slice(1);
+    if (!/^5\d{8}$/.test(d)) return null;
+    return "972" + d;
+  }
+  const showPhone = intl => intl ? "0" + intl.slice(3, 5) + "-" + intl.slice(5) : "";
+
+  const letters = s => clean(s).replace(/[^א-ת؀-ۿA-Za-z ]/g, " ").replace(/\s+/g, " ").trim();
+  // "match" | "partial" | "differ"
+  function nameCheck(a, b) {
+    const A = letters(a), B = letters(b);
+    if (!A || !B) return "partial";
+    const key = s => s.replace(/ /g, "").split("").sort().join("");
+    if (key(A) === key(B)) return "match";
+    const ta = A.split(" "), tb = new Set(B.split(" "));
+    if (ta.some(t => t.length > 1 && tb.has(t))) return "partial";
+    const ja = A.replace(/ /g, ""), jb = B.replace(/ /g, "");
+    if (ta.some(t => t.length > 2 && jb.includes(t)) || [...tb].some(t => t.length > 2 && ja.includes(t))) return "partial";
+    return "differ";
+  }
+
+  // נושא ומלל של מייל טופס 101 → {tz,name,phone}
+  function parse101(subject, body) {
+    const s = clean(subject).match(/טופס 101\s*-\s*(.+?)\s*-\s*(\d{7,9})\s*$/);
+    if (!s) return null;
+    const p = clean(body).match(/טלפון\s*:?\s*([+\d][\d\- ]{8,16})/);
+    const e = clean(body).match(/אימייל\s*:?\s*([^\s@<>]+@[^\s@<>]+\.[A-Za-z]{2,})/);
+    return { name: s[1].trim(), tz: s[2].padStart(9, "0"), phone: p ? normPhone(p[1]) : null, email: e ? e[1] : null, fwd: /^(fwd?|העברה)\s*:/i.test(clean(subject)) };
+  }
+
+  const validEmail = e => /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(String(e || "").trim());
+
+  return { clean, validTz, parsePage, groupSlips, normPhone, showPhone, nameCheck, parse101, validEmail };
+})();
+
+
+</script>
+<script>
+// ---- דוח מוטבים: קריאה והשוואה לתלושים (לוגיקה טהורה) ----
+const Bank = (() => {
+  const BIDI = /[‎‏‪-‮⁦-⁩]/g;
+  const clean = s => String(s == null ? "" : s).replace(BIDI, "").trim();
+  const MONEY = /^-?\d{1,3}(?:,\d{3})*\.\d{2}$|^-?\d+\.\d{2}$/;
+  const toNum = s => parseFloat(String(s).replace(/,/g, ""));
+  // items of one payslip page -> the net pay written next to "נטו לתשלום"
+  function netOf(items) {
+    const its = items.map(i => ({ str: clean(i.str), x: i.x, y: i.y })).filter(i => i.str);
+    for (const label of ["נטו לתשלום", "סה\"כ לתשלום", "=לתשלום", "שכר נטו", "לתשלום"]) {
+      const hits = label[0] === "=" ? its.filter(i => i.str.replace(/[:\s]/g, "") === label.slice(1)) : its.filter(i => i.str.includes(label));
+      for (const h of hits) {
+        const inl = h.str.match(/-?\d[\d,]*\.\d{2}/);
+        if (inl) return toNum(inl[0]);
+        const c = its.filter(i => MONEY.test(i.str) && Math.abs(i.y - h.y) <= 4).sort((a, b) => Math.abs(a.x - h.x) - Math.abs(b.x - h.x));
+        if (c[0]) return toNum(c[0].str);
+      }
+    }
+    return null;
+  }
+  const validTz = tz => { if (!/^\d{9}$/.test(tz)) return false; let s = 0; for (let i = 0; i < 9; i++) { let d = +tz[i] * ((i % 2) + 1); if (d > 9) d -= 9; s += d; } return s % 10 === 0; };
+  const letters = s => clean(s).replace(/[^א-ת؀-ۿA-Za-z ]/g, " ").replace(/\s+/g, " ").trim();
+  const nameKey = s => letters(s).replace(/ /g, "").split("").sort().join("");
+  // one text line (or one spreadsheet row joined by spaces) -> {tz,name,amt} or null
+  function parseLine(text) {
+    const t = clean(text); if (!t) return null;
+    const toks = t.split(/[\s|]+/).filter(Boolean);
+    let tz = null; const amts = [];
+    for (const k of toks) {
+      const d = k.replace(/[^\d]/g, "");
+      if (!tz && /^\d{8,9}$/.test(k.replace(/[-\/]/g, "")) && validTz(d.padStart(9, "0"))) { tz = d.padStart(9, "0"); continue; }
+      if (MONEY.test(k)) amts.push(toNum(k));
+    }
+    if (!tz && TOTAL.test(t)) return null; // a summary row, not a worker
+    const amt = amts.length ? amts[amts.length - 1] : null;
+    const name = letters(t).split(" ").filter(w => w.length > 1 && !/^(בע|מ|ש.?ח|סה|כ)$/.test(w)).join(" ");
+    if (amt == null || amt <= 0 || (!tz && !name)) return null;
+    return { tz, name, amt };
+  }
+  const TOTAL = /סה["״'׳]{0,2}\s?כ|סך\s?הכל|סך\s|סיכום|מספר (ה)?מוטבים|total/i;
+  // drop a row whose amount is the sum of all the others: that is the report's total line
+  function dropTotals(list) {
+    let out = list.slice();
+    for (let pass = 0; pass < 3 && out.length > 2; pass++) {
+      const sum = out.reduce((a, e) => a + e.amt, 0);
+      const i = out.findIndex(e => !e.tz && Math.abs(sum - 2 * e.amt) < 1);
+      if (i < 0) break; out.splice(i, 1);
+    }
+    return out;
+  }
+  // rows: array of arrays (spreadsheet). uses a header row when there is one.
+  function parseRows(rows) {
+    const out = []; let cAmt = -1, cTz = -1, cName = -1, start = 0;
+    for (let r = 0; r < Math.min(rows.length, 15); r++) {
+      const cells = (rows[r] || []).map(c => clean(c));
+      const a = cells.findIndex(c => /סכום|נטו|לתשלום/.test(c));
+      if (a >= 0) { cAmt = a; cTz = cells.findIndex(c => /זהות|ת\.?ז|ת״ז|ת"ז/.test(c)); cName = cells.findIndex(c => /שם/.test(c)); start = r + 1; break; }
+    }
+    for (let r = start; r < rows.length; r++) {
+      const row = rows[r] || []; if (!row.length) continue;
+      if (cAmt >= 0) {
+        const amt = typeof row[cAmt] === "number" ? row[cAmt] : toNum(clean(row[cAmt]));
+        if (!isFinite(amt) || amt <= 0) continue;
+        let tz = cTz >= 0 ? String(row[cTz] == null ? "" : row[cTz]).replace(/\D/g, "") : "";
+        tz = tz && tz.length <= 9 && validTz(tz.padStart(9, "0")) ? tz.padStart(9, "0") : null;
+        if (!tz) for (const c of row) { const d = String(c == null ? "" : c).replace(/\D/g, ""); if (/^\d{8,9}$/.test(d) && String(c).replace(/[\d\s-]/g, "") === "" && validTz(d.padStart(9, "0"))) { tz = d.padStart(9, "0"); break; } }
+        const name = cName >= 0 ? letters(row[cName]) : letters(row.filter(c => typeof c === "string").join(" "));
+        if (!tz && !name) continue;
+        if (!tz && TOTAL.test(row.map(c => String(c == null ? "" : c)).join(" "))) continue;
+        out.push({ tz, name, amt: Math.round(amt * 100) / 100 });
+      } else {
+        const e = parseLine(row.map(c => typeof c === "number" ? (Number.isInteger(c) ? String(c) : c.toFixed(2)) : String(c == null ? "" : c)).join(" "));
+        if (e) out.push(e);
+      }
+    }
+    return out;
+  }
+  // pdf text items of one page -> lines of text
+  function linesOf(items) {
+    const its = items.map(i => ({ str: clean(i.str), x: i.x, y: i.y })).filter(i => i.str).sort((a, b) => b.y - a.y || b.x - a.x);
+    const lines = []; let cur = null;
+    for (const i of its) { if (!cur || Math.abs(cur.y - i.y) > 3) { cur = { y: i.y, parts: [] }; lines.push(cur); } cur.parts.push(i); }
+    return lines.map(l => l.parts.sort((a, b) => b.x - a.x).map(p => p.str).join(" "));
+  }
+  // name matching that survives a different word order and small spelling differences (מוחמד / מחמד, אלטורי / אל טורי)
+  const rawTok = t => t.replace(/[ךםןףץ]/g, c => ({ "ך": "כ", "ם": "מ", "ן": "נ", "ף": "פ", "ץ": "צ" }[c])).replace(/^אל(?=.{3,})/, "");
+  // loose form: inner vowel letters dropped, so עיד / עאיד and מוחמד / מחמד read the same
+  const loose = t => { const x = t[0] + t.slice(1, -1).replace(/[ויא]/g, "") + (t.length > 1 ? t[t.length - 1] : ""); return x.length >= 2 ? x : t; };
+  const toks = s => letters(s).split(" ").filter(w => w && w !== "אל").map(rawTok).filter(Boolean);
+  function lev1(a, b) { if (a === b) return true; if (Math.abs(a.length - b.length) !== 1 || Math.min(a.length, b.length) < 3) return false;
+    const [l, sh] = a.length > b.length ? [a, b] : [b, a]; for (let i = 0; i < l.length; i++) if (l.slice(0, i) + l.slice(i + 1) === sh) return true; return false; }
+  // 0..1: how sure we are that two written names are the same person
+  function nameScore(a, b) { const A = toks(a), B = toks(b); if (!A.length || !B.length) return 0;
+    const used = new Set(); let exact = 0, near = 0;
+    for (const t of A) { let k = B.findIndex((x, i) => !used.has(i) && x === t); if (k >= 0) { used.add(k); exact++; continue; }
+      k = B.findIndex((x, i) => !used.has(i) && (loose(x) === loose(t) || lev1(loose(x), loose(t)))); if (k >= 0) { used.add(k); near++; } }
+    const m = exact + near, short = Math.min(A.length, B.length), long = Math.max(A.length, B.length);
+    if (m < short || m < 2) return 0; // every word of the shorter name must be found, and at least two words
+    return (exact + near * 0.8) / m * (0.85 + 0.15 * short / long); }
+  // slips: [{key,tz,name,altName,net,cheque}], entries: [{tz,name,amt}] -> {rows:[...], extra:[entries with no slip]}
+  function compare(slips, entries) {
+    const used = new Set(), got = new Map();
+    slips.forEach(s => { if (!s.tz) return; const i = entries.findIndex((e, k) => !used.has(k) && e.tz && e.tz === s.tz); if (i >= 0) { used.add(i); got.set(s.key, { e: entries[i], by: "tz" }); } });
+    // by name: best pairs first; a pair is taken only when it is clearly better than the next candidate on both sides
+    const cand = [];
+    slips.forEach(s => { if (got.has(s.key)) return; entries.forEach((e, k) => { if (used.has(k) || e.tz) return; const sc = Math.max(nameScore(s.name, e.name), s.altName ? nameScore(s.altName, e.name) : 0);
+      if (sc < 0.7) return; if (sc < 0.99 && s.net != null && Math.abs(e.amt - s.net) >= 1) return; // a similar (not identical) name counts only when the amount agrees too
+      cand.push({ s, k, sc }); }); });
+    cand.sort((x, y) => y.sc - x.sc);
+    for (const c of cand) { if (got.has(c.s.key) || used.has(c.k)) continue;
+      const rival = cand.some(o => o !== c && !got.has(o.s.key) && !used.has(o.k) && (o.s === c.s || o.k === c.k) && Math.abs(o.sc - c.sc) < 0.05);
+      if (rival) continue; used.add(c.k); got.set(c.s.key, { e: entries[c.k], by: c.sc >= 0.99 ? "name" : "near" }); }
+    const rows = slips.map(s => { const g = got.get(s.key), e = g ? g.e : null; let st;
+      if (e && s.net != null) st = Math.abs(e.amt - s.net) < 1 ? "ok" : "diff"; else if (e) st = "sent"; else st = s.cheque ? "cheque" : "missing";
+      return { key: s.key, tz: s.tz, name: s.name, net: s.net, amt: e ? e.amt : null, bankName: e ? e.name : "", by: g ? g.by : "", st, cheque: !!s.cheque, both: !!(e && s.cheque), ek: e ? e.k : null, linked: !!(e && e.linked) }; });
+    return { rows, extra: entries.filter((e, i) => !used.has(i)) };
+  }
+  return { netOf, parseLine, parseRows, linesOf, compare, validTz, nameKey, dropTotals, nameScore, toks, near: (a, b) => loose(a) === loose(b) || lev1(loose(a), loose(b)) };
+})();
+</script>
+<script>
+// ---------- דוחות שעות: זיהוי העובד בכל עמוד, גם כשהשם כתוב אחרת מהתלוש ----------
+const Hours = (() => {
+  // how many words of a worker's name appear in one line of the report
+  // some reports store one Hebrew letter in an old encoding, so it is read as a stray foreign letter standing apart from its word ("קרי ð אוי" for קרינאוי): put the real letter back, and try it inside the word, at the end of the word before, and at the start of the word after
+  const fixHeb = s => s.replace(/[à-ú]/g, c => String.fromCharCode(c.charCodeAt(0) + 0x4F0));
+  const variants = l => /[à-ú]/.test(l) ? [...new Set([l.replace(/\s*([à-ú])\s*/g, "$1"), l.replace(/\s+([à-ú])/g, "$1"), l.replace(/([à-ú])\s+/g, "$1")].map(fixHeb))] : [l];
+  // the same word written with or without its vowel letters (היתם / הייתם, מוחמד / מחמד) is the same word
+  const loose = t => { const x = t[0] + t.slice(1, -1).replace(/[ויא]/g, "") + (t.length > 1 ? t[t.length - 1] : ""); return x.length >= 2 ? x : t; };
+  // a geresh inside a name (ג'לאוי, אלחג'וג') must not cut the word in two
+  const noG = s => String(s == null ? "" : s).replace(/([א-ת])['׳’`]/g, "$1");
+  function hit(nameT, lineT) {
+    if (nameT.length < 2) return null;
+    const used = new Set(); let ex = 0, sf = 0, nr = 0;
+    for (const t of nameT) {
+      let k = lineT.findIndex((x, i) => !used.has(i) && x === t); if (k >= 0) { used.add(k); ex++; continue; }
+      k = lineT.findIndex((x, i) => !used.has(i) && loose(x) === loose(t)); if (k >= 0) { used.add(k); sf++; continue; }
+      k = lineT.findIndex((x, i) => !used.has(i) && Bank.near(x, t)); if (k >= 0) { used.add(k); nr++; }
+    }
+    const m = ex + sf + nr; if (m < 2) return null;
+    const full = m === nameT.length;
+    return { m, sure: full && nr === 0, score: (ex + sf * 0.95 + nr * 0.8) / nameT.length * (full ? 1 : 0.8) };
+  }
+  const lineKey = l => Bank.toks(l).join(" ");
+  // lines: text lines of the report (top first). people: [{tz, names:[..]}]. alias: {lineKey: tz}
+  function match(lines, fileName, people, alias) {
+    const byTz = new Map(people.map(p => [p.tz, p]));
+    for (const id of (lines.join(" ").match(/(?<!\d)\d{9}(?!\d)/g) || [])) if (Bank.validTz(id) && byTz.has(id)) return { tz: id, how: "tz", found: "ת\"ז " + id };
+    const cand = lines.slice(0, 80).concat([String(fileName || "").replace(/\.[A-Za-z0-9]{2,5}$/, "")]);
+    if (alias) { const got = new Set(); let line = ""; for (const l of cand) { const t = alias[lineKey(l)]; if (t && byTz.has(t)) { got.add(t); line = l; } }
+      if (got.size === 1) return { tz: [...got][0], how: "alias", found: line.slice(0, 60) }; }
+    let best = null, tie = false; const hits = [];
+    for (const l0 of cand) for (const l of variants(l0)) { const lt = Bank.toks(noG(l)); if (lt.length < 2 || lt.length > 12) continue;
+      for (const p of people) for (const n of p.names) { const h = hit(Bank.toks(noG(n)), lt); if (!h) continue; hits.push({ tz: p.tz, line: l0, m: h.m });
+        if (!best || h.score > best.score + 1e-9 || (Math.abs(h.score - best.score) < 1e-9 && h.m > best.m)) { best = Object.assign({ tz: p.tz, line: l, src: l0 }, h); tie = false; }
+        else if (Math.abs(h.score - best.score) < 1e-9 && h.m === best.m && p.tz !== best.tz) tie = true; } }
+    if (!best) return { tz: null, how: null, found: "" };
+    if (tie) return { tz: null, how: "ambig", found: best.line.slice(0, 60) };
+    // another worker fits the same words just as well (two relatives with close names): never decide alone
+    const rival = hits.some(h => h.tz !== best.tz && h.line === best.src && h.m >= best.m);
+    return { tz: best.tz, how: best.sure && !rival ? "name" : "near", found: best.line.slice(0, 60) };
+  }
+  // short word-only lines that appear in one report only: these are what tells one report from another (usually the name)
+  function uniqueLines(docs) {
+    const count = new Map(), keys = docs.map(ls => { const set = new Set(); for (const l of ls.slice(0, 40)) { if (/\d/.test(l)) continue; const t = Bank.toks(l); if (t.length >= 2 && t.length <= 4) set.add(t.join(" ")); } return set; });
+    keys.forEach(set => set.forEach(k => count.set(k, (count.get(k) || 0) + 1)));
+    return keys.map(set => [...set].filter(k => count.get(k) === 1));
+  }
+  // rows of one file that follow each other and belong to the same worker become one report
+  function regroup(rows) {
+    const out = [];
+    for (const r of rows) { const last = out[out.length - 1];
+      if (last && r.tz && last.tz === r.tz && last.file === r.file && last.pages && r.pages && last.pages[last.pages.length - 1] + 1 === r.pages[0]) { last.pages = last.pages.concat(r.pages); if (r.how === "manual") last.how = "manual"; }
+      else out.push(r); }
+    return out;
+  }
+  // what identifies a report page from month to month: its heading lines, with the dates taken out
+  function pageKey(lines, fileName) {
+    const strip = t => String(t || "").replace(/\d{1,2}[\/.\-]\d{1,2}[\/.\-]\d{2,4}|\d{1,2}[\/.\-]\d{2,4}/g, " ").replace(/[^א-תA-Za-z0-9]+/g, " ").trim();
+    const k = lines.length ? lines.slice(0, 4).map(strip).filter(Boolean).join("|") : (fileName ? "file:" + strip(String(fileName).replace(/\.[A-Za-z0-9]{2,5}$/, "")) : "");
+    return k.slice(0, 240);
+  }
+  return { match, uniqueLines, regroup, lineKey, pageKey };
+})();
+</script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const el = (tag, props, ...kids) => {
+    const n = document.createElement(tag);
+    for (const k in (props || {})) {
+      const v = props[k];
+      if (k === "class") n.className = v;
+      else if (k === "text") n.textContent = v;
+      else if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+      else if (v === true) n.setAttribute(k, "");
+      else if (v !== false && v != null) n.setAttribute(k, v);
+    }
+    kids.flat().forEach(c => c != null && n.append(c));
+    return n;
+  };
+  const lab = (tr, labels) => { [...tr.children].forEach((td, i) => td.setAttribute("data-l", labels[i] || "")); return tr; };
+  const SLIP_L = ["מאושר לשליחה", "עובד", "טלפון ומייל", "מה נשלח", "מצב", "שליחה"];
+  const SAVED_L = ["קובץ", "סוג", "חודש", "כמות", "הועלה", ""];
+  const KIND = { slips: "תלושים", bank: "דוח מוטבים", hours: "דוח שעות" };
+  const ROSTER_L = ["שם", "ת\"ז", "טלפון", "מייל", "מקור", ""];
+  const say = (node, kind, text) => { node.className = "msg " + kind; node.textContent = text; node.hidden = !text; };
+
+  const caps = { db: null, mcp: null, dl: null, assets: null };
+  const S = { roster: new Map(), slips: [], src: null, fileName: "", sent: new Map(), files: new Map(), syncedAt: null, syncing: false, sending: false };
+
+  // ---------- חודש ----------
+  const monthIn = $("month");
+  (() => { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - 1);
+    monthIn.value = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0"); })();
+  const monthLabel = () => { const [y, m] = (monthIn.value || "").split("-"); return y ? (+m) + "/" + y : ""; };
+  // כל חודש בחודשו: החלפת החודש מנקה את המסך וטוענת מהענן רק את מה ששייך לחודש שנבחר
+  S.viewMonth = monthIn.value;
+  const clearKinds = keep => {
+    if (keep !== "slips") { S.slips = []; S.src = null; S.srcDoc = null; S.hash = ""; $("matchSec").hidden = true; say($("fileMsg"), "", ""); say($("sendMsg"), "", ""); }
+    if (keep !== "bank") { S.bank = null; say($("bankMsg"), "", ""); }
+    if (keep !== "hours") { S.hrs = []; S.hrFiles = []; say($("hrMsg"), "", ""); say($("hrSendMsg"), "", ""); }
+  };
+  async function autoLoad(kinds) {
+    const m = monthIn.value, list = [...S.files.values()].filter(f => f.month === m).sort((x, y) => (y.uploadedAt || 0) - (x.uploadedAt || 0));
+    const get = async f => { const r = await fetch("/_blob/" + encodeURIComponent(f.assetId)); if (!r.ok) throw 0; return new Uint8Array(await r.arrayBuffer()); };
+    S.quiet = true;
+    try {
+      if (kinds.includes("slips") && !S.slips.length) await loadMonthSlips(m);
+      if (kinds.includes("bank") && !S.bank) { for (const f of list.filter(x => x.kind === "bank").reverse()) { const fl = new File([await get(f)], f.name); fl.fromCloud = true; if (monthIn.value === m) await readBank(fl); } }
+      if (kinds.includes("hours") && !S.hrs.length) { const fs = []; for (const f of list.filter(x => x.kind === "hours")) { const fl = new File([await get(f)], f.name); fl.fromCloud = true; fs.push(fl); } if (fs.length && monthIn.value === m) await readHours(fs); }
+    } catch (e) {}
+    S.quiet = false;
+  }
+  // a month can have several payslip files (the full file, plus single corrected payslips that came later): they are read together, and for each worker the payslip from the newest file is the one shown
+  async function loadMonthSlips(m) {
+    const fs = [...S.files.values()].filter(f => f.month === m && (!f.kind || f.kind === "slips")).sort((x, y) => (x.uploadedAt || 0) - (y.uploadedAt || 0));
+    if (!fs.length) return;
+    const get = async f => { const r = await fetch("/_blob/" + encodeURIComponent(f.assetId)); if (!r.ok) throw 0; return new Uint8Array(await r.arrayBuffer()); };
+    if (fs.length === 1) { const u = await get(fs[0]); if (monthIn.value === m) await readBytes(u, fs[0].name, false, m); return; }
+    const parts = [], last = new Map();
+    for (let k = 0; k < fs.length; k++) {
+      const bytes = await get(fs[k]), doc = await pdfjsLib.getDocument({ data: bytes.slice() }).promise, pages = [];
+      for (let n = 1; n <= doc.numPages; n++) { const tc = await (await doc.getPage(n)).getTextContent(); pages.push(Logic.parsePage(tc.items.map(i => ({ str: i.str, x: i.transform[4], y: i.transform[5] })))); }
+      const slips = Logic.groupSlips(pages); slips.forEach(s => { if (s.tz) last.set(s.tz, k); });
+      parts.push({ bytes, slips });
+    }
+    const out = await PDFLib.PDFDocument.create(); let dropped = 0;
+    for (let k = 0; k < parts.length; k++) {
+      const keep = []; parts[k].slips.forEach(s => { if (!s.tz || last.get(s.tz) === k) keep.push(...s.pages); else dropped++; });
+      if (!keep.length) continue;
+      const d = await PDFLib.PDFDocument.load(parts[k].bytes); (await out.copyPages(d, keep)).forEach(p => out.addPage(p));
+    }
+    const u = await out.save(); if (monthIn.value !== m) return;
+    await readBytes(u, fs.length + " קובצי תלושים יחד", false, m);
+    if (S.slips.length) $("fileMsg").textContent += " נקראו יחד: " + fs.map(f => f.name).join(", ") + "." + (dropped ? " ל-" + dropped + " עובדים יש תלוש מעודכן בקובץ חדש יותר, והוא זה שמוצג." : "");
+  }
+  async function switchMonth() {
+    S.viewMonth = monthIn.value; clearKinds(null);
+    await loadSent(); await loadNets(); renderFiles(); renderSlips(); renderBank(); renderHours();
+    await autoLoad(["slips", "bank", "hours"]);
+  }
+  monthIn.addEventListener("change", switchMonth);
+
+  // ---------- רשימת עובדים ----------
+  const useCap = async name => { try { return (window.claude && await window.claude.use(name)) || null; } catch (e) { return null; } };
+
+  async function loadRoster() {
+    if (!caps.db) { renderRoster(); return; }
+    try {
+      const snap = await caps.db.collection("workers").limit(1000).get();
+      snap.docs.forEach(d => { const w = d.data(); if (w) S.roster.set(d.id, Object.assign({}, w)); });
+      const meta = await caps.db.doc("meta/roster").get();
+      if (meta.exists) S.syncedAt = (meta.data() || {}).syncedAt || null;
+    } catch (e) { say($("rosterMsg"), "warn", "לא הצלחתי לטעון את רשימת העובדים השמורה. אפשר לרענן מהמייל."); }
+    renderRoster();
+  }
+  async function saveWorker(tz, w) {
+    S.roster.set(tz, w);
+    if (!caps.db) return;
+    try { await caps.db.doc("workers/" + tz).set(w); }
+    catch (e) { say($("rosterMsg"), "warn", "השינוי לא נשמר לפעם הבאה (" + (e && e.code || "שגיאה") + "). הוא תקף רק עד שסוגרים את הדף."); }
+  }
+  function renderRoster() {
+    if (S.hrsRe) S.hrsRe();
+    const n = [...S.roster.values()].filter(w => !w.removed).length, gone = S.roster.size - n;
+    const when = S.syncedAt ? new Date(S.syncedAt).toLocaleDateString("he-IL") : null;
+    $("rosterInfo").textContent = n
+      ? n + " עובדים ברשימה" + (gone ? " · " + gone + " הוסרו" : "") + (when ? " · עודכן מטופסי 101 בתאריך " + when : "")
+      : S.roster.size ? "אין עובדים פעילים ברשימה. אפשר להחזיר עובדים שהוסרו מהרשימה למטה."
+      : "הרשימה ריקה. לחץ על הרענון כדי למשוך את העובדים מטופסי ה-101 שבמייל.";
+    $("syncBtn").disabled = S.syncing || !caps.mcp;
+    if (!caps.mcp && caps.ready) $("syncBtn").title = "החיבור לג'ימייל לא זמין בתצוגה הזו";
+    $("rosterBox").hidden = !S.roster.size;
+    const body = $("rosterBody"); body.replaceChildren();
+    [...S.roster.entries()].sort((a, b) => (!!a[1].removed - !!b[1].removed) || (a[1].name || "").localeCompare(b[1].name || "", "he")).forEach(([tz, w]) => {
+      const btn = el("button", { type: "button", class: "small", text: w.removed ? "החזר לרשימה" : "מחק מהרשימה", "aria-label": (w.removed ? "החזר לרשימה את " : "מחק מהרשימה את ") + (w.name || tz) });
+      btn.addEventListener("click", async () => { btn.disabled = true; await saveWorker(tz, Object.assign({}, w, { removed: !w.removed })); renderRoster(); renderSlips(); });
+      const pin = el("input", { type: "tel", id: "rp" + tz, inputmode: "tel", placeholder: "05X-XXXXXXX", "aria-label": "טלפון של " + (w.name || tz) });
+      pin.value = Logic.showPhone(w.phone);
+      pin.addEventListener("change", async () => {
+        const v = pin.value.trim(), norm = Logic.normPhone(v);
+        if (v && !norm) { pin.setCustomValidity("מספר נייד לא תקין"); pin.reportValidity(); return; }
+        pin.setCustomValidity("");
+        await saveWorker(tz, Object.assign({}, w, { phone: norm, phoneEdited: true }));
+        renderRoster(); renderSlips();
+      });
+      body.append(lab(el("tr", { class: w.removed ? "off" : "" },
+        el("td", { class: "name", text: w.name || "" }), el("td", { class: "n", text: tz }),
+        el("td", { class: "keep" }, pin), el("td", { text: w.email || "" }),
+        el("td", { text: w.removed ? "הוסר" : w.source === "101" ? "טופס 101" : "הוזן ידנית" }),
+        el("td", { class: "keep" }, btn)), ROSTER_L));
+    });
+  }
+
+  const MCP_TEXT = {
+    needs_reauth: "החיבור לג'ימייל פג. חבר מחדש את Gmail בהגדרות שרת הכלים ונסה שוב.",
+    server_not_connected: "Gmail לא מחובר לחשבון הזה. הוסף את המחבר Gmail בהגדרות שרת הכלים.",
+    selection_required: "יש יותר ממחבר Gmail אחד. בחר באיזה להשתמש בחלון שנפתח ונסה שוב.",
+    not_in_manifest: "הגישה לג'ימייל לא אושרה לדף הזה, ולכן אי אפשר לקרוא או לשלוח ממנו.",
+    approval_required: "הפעולה מחכה לאישור שלך. לחץ שוב ואשר בחלון שנפתח.",
+    blocked_by_policy: "הארגון חוסם את הפעולה הזו בג'ימייל.",
+    server_unavailable: "ג'ימייל לא ענה כרגע. נסה שוב בעוד רגע.",
+    not_granted: "החיבור לג'ימייל לא זמין בתצוגה הזו.", capability_disabled: "החיבור לג'ימייל לא זמין בתצוגה הזו."
+  };
+  const mcpText = e => MCP_TEXT[e && e.code] || ("ג'ימייל החזיר שגיאה: " + ((e && e.message) || "לא ידועה"));
+  const payload = r => { let p = r && r.payload; if (typeof p === "string") { try { p = JSON.parse(p); } catch (e) { p = {}; } } return p || {}; };
+
+  async function syncRoster() {
+    if (!caps.mcp || S.syncing) return;
+    S.syncing = true; renderRoster();
+    await loadRoster();
+    say($("rosterMsg"), "info", "קורא את טופסי ה-101 מהמייל…");
+    try {
+      const threads = []; let token = null, guard = 0;
+      do {
+        const p = payload(await caps.mcp.callTool("Gmail", "search_threads",
+          Object.assign({ query: 'subject:"טופס 101"', pageSize: 50 }, token ? { pageToken: token } : {})));
+        threads.push(...(p.threads || [])); token = p.nextPageToken || null;
+      } while (token && ++guard < 10);
+
+      const found = new Map(); let read = 0, failed = 0;
+      const todo = threads.map(t => ({ id: t.id, subject: ((t.messages || [])[0] || {}).subject || "" }))
+        .filter(t => Logic.parse101(t.subject, ""));
+      for (const t of todo) {
+        const pre = Logic.parse101(t.subject, "");
+        const old = S.roster.get(pre.tz);
+        let rec;
+        if (old && old.threadId === t.id) rec = Object.assign({}, old, { tz: pre.tz, cached: true });
+        else {
+          try {
+            const p = payload(await caps.mcp.callTool("Gmail", "get_thread", { threadId: t.id, messageFormat: "PLAIN_TEXT" }));
+            const msgs = p.messages || [];
+            const body = msgs.map(m => (m.plaintextBody || "") + "\n" + (m.snippet || "")).join("\n");
+            const r = Logic.parse101(t.subject, body);
+            rec = { tz: r.tz, name: r.name, phone: r.phone, email: r.email, threadId: t.id, date: (msgs[0] || {}).date || "", fwd: r.fwd };
+            read++; say($("rosterMsg"), "info", "קורא את טופסי ה-101 מהמייל… " + read + " מתוך " + todo.length);
+          } catch (e) {
+            if (["needs_reauth", "server_not_connected", "not_in_manifest", "selection_required", "blocked_by_policy"].includes(e && e.code)) throw e;
+            failed++; continue;
+          }
+        }
+        const prev = found.get(rec.tz);
+        if (!prev) found.set(rec.tz, rec);
+        else {
+          const differ = Logic.nameCheck(prev.name, rec.name) === "differ";
+          const newer = (rec.date || "") > (prev.date || "") || (!rec.phone ? false : !prev.phone);
+          const keep = newer ? rec : prev, other = newer ? prev : rec;
+          if (!keep.phone && other.phone) keep.phone = other.phone;
+          if (!keep.email && other.email) keep.email = other.email;
+          if (differ) keep.conflict = [...new Set([...(prev.conflict || [prev.name]), rec.name])];
+          found.set(rec.tz, keep);
+        }
+      }
+      let added = 0; const newNames = [];
+      for (const [tz, rec] of found) {
+        const old = S.roster.get(tz) || {};
+        const w = {
+          name: rec.name, phone: (old.source === "manual" || old.phoneEdited) && old.phone ? old.phone : (rec.phone || old.phone || null),
+          email: old.email || rec.email || null, source: "101", threadId: rec.threadId, date: rec.date || old.date || "",
+          phoneEdited: !!old.phoneEdited, conflict: rec.conflict || null, removed: !!old.removed
+        };
+        if (JSON.stringify(w) !== JSON.stringify(old)) { if (!S.roster.has(tz)) { added++; newNames.push(w.name); } await saveWorker(tz, w); }
+      }
+      S.syncedAt = Date.now();
+      if (caps.db) { try { await caps.db.doc("meta/roster").set({ syncedAt: S.syncedAt }); } catch (e) {} }
+      say($("rosterMsg"), failed ? "warn" : "good",
+        "נבדקו " + found.size + " טופסי 101 במייל. " + (added ? "נוספו " + added + " עובדים חדשים: " + newNames.join(", ") : "אין טפסים חדשים מאז הרענון הקודם") +
+        (failed ? ". " + failed + " טפסים לא נקראו, נסה לרענן שוב." : "."));
+    } catch (e) { say($("rosterMsg"), "crit", mcpText(e)); }
+    S.syncing = false; renderRoster(); renderSlips();
+  }
+  $("syncBtn").addEventListener("click", syncRoster);
+
+  // ---------- קריאת הקובץ ----------
+  const drop = $("drop"), fileIn = $("file");
+  drop.addEventListener("click", () => fileIn.click());
+  drop.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fileIn.click(); } });
+  ["dragenter", "dragover"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add("over"); }));
+  ["dragleave", "drop"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove("over"); }));
+  drop.addEventListener("drop", e => { const f = e.dataTransfer && e.dataTransfer.files[0]; if (f) readFile(f); });
+  fileIn.addEventListener("change", () => { if (fileIn.files[0]) readFile(fileIn.files[0]); fileIn.value = ""; });
+  $("resetBtn").addEventListener("click", () => { S.slips = []; S.src = null; S.bank = null; renderSlips(); renderBank(); say($("fileMsg"), "", ""); });
+
+  async function readFile(file) {
+    const msg = $("fileMsg");
+    if (!/\.pdf$/i.test(file.name) && file.type !== "application/pdf") { say(msg, "crit", "זה לא קובץ PDF. בחר את קובץ התלושים שקיבלת מרואה החשבון."); return; }
+    if (!window.pdfjsLib || !window.PDFLib) { say(msg, "crit", "רכיבי קריאת ה-PDF לא נטענו. בדוק את החיבור לאינטרנט ורענן את הדף."); return; }
+    say(msg, "info", "קורא את הקובץ…");
+    let bytes;
+    try { bytes = new Uint8Array(await file.arrayBuffer()); } catch (e) { say(msg, "crit", "לא הצלחתי לקרוא את הקובץ מהמכשיר. נסה לבחור אותו שוב."); return; }
+    await readBytes(bytes, file.name, true);
+  }
+
+  async function readBytes(bytes, fileName, isNew, savedMonth) {
+    const msg = $("fileMsg"), file = { name: fileName };
+    try {
+      const doc = await pdfjsLib.getDocument({ data: bytes.slice() }).promise;
+      const pages = [];
+      for (let n = 1; n <= doc.numPages; n++) {
+        const tc = await (await doc.getPage(n)).getTextContent();
+        const its = tc.items.map(i => ({ str: i.str, x: i.transform[4], y: i.transform[5] }));
+        const pg = Logic.parsePage(its); pg.net = Bank.netOf(its); pages.push(pg);
+      }
+      const slips = Logic.groupSlips(pages);
+      if (!slips.some(s => s.tz)) {
+        say(msg, "crit", "לא מצאתי מספרי זהות בקובץ. כנראה שזה קובץ סרוק (תמונה) ולא PDF מקורי מתוכנת השכר. בקש מרואה החשבון את הקובץ המקורי.");
+        return;
+      }
+      let m = pages.map(p => p.month).find(Boolean);
+      if (!m) { const f = file.name.match(/(?:^|\D)(0?[1-9]|1[0-2])[.\-_ ](20\d{2}|\d{2})(?:\D|$)/); if (f) m = (f[2].length === 2 ? "20" + f[2] : f[2]) + "-" + String(+f[1]).padStart(2, "0"); }
+      if (savedMonth) m = savedMonth;
+      if (m) monthIn.value = m;
+      const jumped = monthIn.value !== S.viewMonth; if (jumped) { S.viewMonth = monthIn.value; clearKinds("slips"); }
+      S.monthSure = !!m;
+      S.src = bytes; S.fileName = file.name; S.srcDoc = null; S.pageCount = doc.numPages;
+      try { S.hash = [...new Uint8Array(await crypto.subtle.digest("SHA-256", bytes))].map(b => b.toString(16).padStart(2, "0")).join(""); } catch (e) { S.hash = ""; }
+      S.slips = slips.map((s, i) => ({ i, tz: s.tz, name: s.name, pages: s.pages, net: (s.pages.map(k => pages[k].net).find(v => v != null)), approved: null, mail: null, tmpPhone: "", tmpEmail: "" }));
+      renderBank();
+      say(msg, S.monthSure ? "good" : "warn", file.name + ": " + doc.numPages + " עמודים, " + slips.length + " תלושים. " +
+        (S.monthSure ? "חודש השכר: " + monthLabel() + "." : "לא זיהיתי את חודש השכר. ודא שהחודש שלמעלה (" + monthLabel() + ") נכון לפני השליחה."));
+      $("matchSec").hidden = false;
+      await loadRoster(); await loadSent(); await loadNets(); renderSlips(); renderBank();
+      renderFiles(); renderHours();
+      if (!S.quiet && window.goTab) window.goTab("match");
+      if (isNew) { await saveFile(bytes, file.name, slips.length); const mm = monthIn.value; // a new file joins the month's other payslip files instead of replacing them
+        if ([...S.files.values()].filter(f => f.month === mm && (!f.kind || f.kind === "slips")).length > 1) { const q0 = S.quiet; S.quiet = true; try { await loadMonthSlips(mm); } catch (e) {} S.quiet = q0; } }
+      if (jumped && !S.quiet) autoLoad(["bank", "hours"]);
+      if (caps.mcp && !S.syncedAt && !S.roster.size) syncRoster();
+    } catch (e) {
+      say(msg, "crit", "לא הצלחתי לקרוא את הקובץ" + (e && e.name === "PasswordException" ? ": הוא מוגן בסיסמה. שמור עותק בלי סיסמה ונסה שוב." : ". ודא שזה קובץ PDF תקין."));
+    }
+  }
+
+  // ---------- קבצים שמורים במחשב ----------
+  async function loadFiles() {
+    if (!caps.db) return;
+    try { (await caps.db.collection("files").limit(500).get()).docs.forEach(d => { const f = d.data(); if (f) S.files.set(d.id, Object.assign({}, f)); }); } catch (e) {}
+    renderFiles();
+  }
+  async function saveFile(bytes, name, slipCount) {
+    if (!caps.assets || !caps.db || !S.hash) { if (caps.ready) say($("fileMsg"), "warn", $("fileMsg").textContent + " הקובץ לא נשמר במחשב, כי השמירה לא זמינה בתצוגה הזו."); return; }
+    const key = S.hash.slice(0, 32);
+    if (S.files.has(key)) return;
+    try {
+      const up = await caps.assets.upload(new Blob([bytes], { type: "application/pdf" }), { type: "application/pdf" });
+      const rec = { name, month: monthIn.value, pages: S.pageCount || 0, slips: slipCount, sizeBytes: up.sizeBytes, assetId: up.id, sha256: S.hash, uploadedAt: Date.now() };
+      await caps.db.doc("files/" + key).set(rec);
+      S.files.set(key, rec); renderFiles();
+      $("fileMsg").textContent += " הקובץ נשמר במחשב.";
+    } catch (e) {
+      const c = e && e.code;
+      say($("fileMsg"), "warn", $("fileMsg").textContent + " הקובץ לא נשמר במחשב: " + (c === "too_large" ? "הוא גדול מ-20MB." : c === "quota_or_state" ? "נגמר מקום האחסון. מחק קבצים ישנים מהרשימה." : "נסה להעלות אותו שוב מאוחר יותר."));
+    }
+  }
+  // every uploaded file (bank report, hours report) is kept in the cloud next to the payslip files
+  async function saveAny(bytes, name, kind, count, msgNode, type) {
+    if (!caps.assets || !caps.db) { if (caps.ready) msgNode.textContent += " הקובץ לא נשמר במחשב, כי השמירה לא זמינה בתצוגה הזו."; return; }
+    try {
+      const hash = [...new Uint8Array(await crypto.subtle.digest("SHA-256", bytes))].map(b => b.toString(16).padStart(2, "0")).join(""), key = hash.slice(0, 32);
+      if (S.files.has(key)) { msgNode.textContent += " הקובץ כבר שמור במחשב."; return; }
+      const mime = type || (/\.pdf$/i.test(name) ? "application/pdf" : "application/octet-stream");
+      const up = await caps.assets.upload(new Blob([bytes], { type: mime }), { type: mime });
+      const rec = { name, kind, month: monthIn.value, slips: count, sizeBytes: up.sizeBytes, assetId: up.id, sha256: hash, uploadedAt: Date.now() };
+      await caps.db.doc("files/" + key).set(rec); S.files.set(key, rec); renderFiles();
+      msgNode.textContent += " הקובץ נשמר במחשב.";
+    } catch (e) {
+      const c = e && e.code;
+      msgNode.textContent += " הקובץ לא נשמר במחשב: " + (c === "too_large" ? "הוא גדול מ-20MB." : c === "quota_or_state" ? "נגמר מקום האחסון. מחק קבצים ישנים מהרשימה." : "סוג הקובץ לא נתמך בשמירה, או שהחיבור נפל. הקריאה עצמה הצליחה.");
+    }
+  }
+  function renderFiles() {
+    const box = $("savedBox"), body = $("savedBody");
+    const mine = [...S.files.entries()].filter(([, f]) => f.month === monthIn.value), other = S.files.size - mine.length;
+    box.hidden = !S.files.size; body.replaceChildren(); box.querySelector(".tablebox").hidden = !mine.length;
+    $("savedTitle").textContent = (mine.length ? "קבצים שמורים במחשב לחודש " + monthLabel() + " (" + mine.length + ")" : "אין עדיין קבצים שמורים לחודש " + monthLabel()) + (other ? " · עוד " + other + " בחודשים אחרים, מחליפים חודש למעלה כדי לראות" : "");
+    mine.sort((a, b) => (b[1].uploadedAt || 0) - (a[1].uploadedAt || 0)).forEach(([key, f]) => {
+      const [y, m] = String(f.month || "").split("-");
+      const open = el("button", { type: "button", class: "small", text: "פתח" });
+      open.addEventListener("click", async () => {
+        open.disabled = true; say($("fileMsg"), "info", "טוען את הקובץ השמור…");
+        try {
+          const r = await fetch("/_blob/" + encodeURIComponent(f.assetId));
+          if (!r.ok) throw new Error(String(r.status));
+          const u8 = new Uint8Array(await r.arrayBuffer());
+          if (f.kind === "bank" || f.kind === "hours") { const fl = new File([u8], f.name); fl.fromCloud = true; say($("fileMsg"), "", ""); if (f.kind === "bank") await readBank(fl); else await readHours([fl]); }
+          else await readBytes(u8, f.name, false, (S.files.get(key) || f).month);
+        } catch (e) { say($("fileMsg"), "crit", "לא הצלחתי לטעון את הקובץ השמור. ייתכן שהוא נמחק. העלה אותו מחדש."); }
+        open.disabled = false;
+      });
+      const save = el("button", { type: "button", class: "small", text: "הורד", disabled: !caps.dl });
+      save.addEventListener("click", async () => {
+        try { const r = await fetch("/_blob/" + encodeURIComponent(f.assetId)); if (!r.ok) throw 0; await caps.dl.save({ filename: f.kind && f.kind !== "slips" || /\.pdf$/i.test(f.name) ? f.name : f.name + ".pdf", data: await r.blob() }); }
+        catch (e) { if (!e || e.code !== "declined") say($("fileMsg"), "warn", "ההורדה לא הצליחה. נסה שוב."); }
+      });
+      const del = el("button", { type: "button", class: "small", text: "מחק", disabled: !caps.assets });
+      del.addEventListener("click", () => {
+        $("dlgTitle").textContent = "למחוק את הקובץ השמור?";
+        $("dlgText").textContent = f.name + " יימחק מהענן לצמיתות. אי אפשר לשחזר אותו מכאן.";
+        $("dlgList").replaceChildren(); $("dlgYes").textContent = "מחק";
+        dlg.onclose = async () => {
+          if (dlg.returnValue !== "yes") return;
+          try { await caps.assets.delete(f.assetId); await caps.db.doc("files/" + key).delete(); S.files.delete(key); renderFiles(); say($("fileMsg"), "good", "הקובץ נמחק."); }
+          catch (e) { say($("fileMsg"), "crit", "המחיקה לא הצליחה. נסה שוב."); }
+        };
+        dlg.returnValue = ""; dlg.showModal();
+      });
+      body.append(lab(el("tr", null,
+        el("td", { class: "name", text: f.name || "" }), el("td", null, el("span", { class: "pill info", title: f.name || "", text: KIND[f.kind] || KIND.slips })), el("td", { class: "n", text: y ? (+m) + "/" + y : "" }),
+        el("td", { class: "n", text: String(f.slips || "") }), el("td", { class: "n", text: f.uploadedAt ? new Date(f.uploadedAt).toLocaleDateString("he-IL") : "" }),
+        el("td", { class: "keep" }, el("div", { class: "acts" }, open, save, del))), SAVED_L));
+    });
+  }
+
+  async function slipBytes(slip) {
+    if (!S.srcDoc) S.srcDoc = await PDFLib.PDFDocument.load(S.src);
+    const out = await PDFLib.PDFDocument.create();
+    (await out.copyPages(S.srcDoc, slip.pages)).forEach(p => out.addPage(p));
+    return await out.save();
+  }
+  const workerOf = slip => { const w = slip.tz ? S.roster.get(slip.tz) : null; return w && !w.removed ? w : null; };
+  const dispName = slip => { const w = workerOf(slip); return (w && w.name) || slip.name || "עובד"; };
+  const fileNameOf = slip => ("תלוש " + monthLabel().replace("/", "-") + " - " + dispName(slip)).replace(/[\\/:*?"<>|]/g, " ") + ".pdf";
+  const messageFor = slip => $("tmpl").value.replace(/\{שם\}/g, dispName(slip)).replace(/\{חודש\}/g, monthLabel());
+
+  // ---------- מצב שליחה שמור ----------
+  const sentKey = slip => monthIn.value + "_" + slip.tz;
+  async function loadSent() {
+    S.sent = new Map();
+    if (!caps.db || !monthIn.value) return;
+    try { (await caps.db.collection("sent").where("month", "==", monthIn.value).limit(1000).get()).docs.forEach(d => S.sent.set(d.id, Object.assign({}, d.data()))); } catch (e) {}
+  }
+  async function markSent(slip, patch) {
+    if (!slip.tz) return;
+    const k = sentKey(slip), cur = Object.assign({ month: monthIn.value, tz: slip.tz }, S.sent.get(k) || {}, patch);
+    S.sent.set(k, cur);
+    if (caps.db) { try { await caps.db.doc("sent/" + k).set(cur); } catch (e) {} }
+  }
+
+  // ---------- טבלת האישור ----------
+  function statusOf(slip) {
+    const w = workerOf(slip);
+    const phone = w ? w.phone : Logic.normPhone(slip.tmpPhone);
+    const email = w ? w.email : (Logic.validEmail(slip.tmpEmail) ? slip.tmpEmail.trim() : null);
+    if (!slip.tz) return { kind: "crit", text: "לא זוהתה ת\"ז", ok: false, phone, email, hint: "בדוק את העמוד בקובץ" };
+    if ((S.roster.get(slip.tz) || {}).removed) return { kind: "warn", text: "הוסר מהרשימה", ok: false, phone: null, email: null, hint: "אפשר להחזיר אותו ברשימת העובדים" };
+    if (!w) return { kind: "warn", text: "לא ברשימה", ok: false, phone: null, email: null, hint: "הזן טלפון והעובד יישמר לפעם הבאה" };
+    if (w.conflict) return { kind: "warn", text: "ת\"ז כפולה ב-101", ok: false, phone, email, hint: w.conflict.join(" / ") };
+    if (Logic.nameCheck(slip.name, w.name) === "differ" && w.nameOk !== slip.name) return { kind: "warn", text: "השם שונה", ok: false, phone, email, hint: "ודא שזה אותו אדם" };
+    if (!phone && !email) return { kind: "warn", text: "חסר טלפון", ok: false, phone, email, hint: "הזן טלפון או מייל" };
+    return { kind: "good", text: "מוכן לשליחה", ok: true, phone, email, hint: "" };
+  }
+
+  // חיפוש, סינון ומד התקדמות מעל הטבלה
+  // what could not be tied to a worker lives in its own tab ("צריך בדיקה") and stays out of the main list
+  const FILTERS = [["all", "עובדים"], ["check", "צריך בדיקה"], ["ready", "מוכנים"], ["sent", "נשלחו"]];
+  const BK = { ok: ["good", "הועבר"], sent: ["good", "הועבר"], diff: ["warn", "הועבר, סכום שונה"], missing: ["crit", "לא הועבר"], cheque: ["info", "מקבל בצ'ק"] };
+  // the search finds a name whatever the order of its words and however its vowels are spelled (היתם זיאדנה finds הייתם אלזיאדנה)
+  const lz = s => s.replace(/[ויא]/g, "");
+  const hasQ = (text, q) => { const t = String(text).toLowerCase(), tl = lz(t); return q.split(/\s+/).filter(Boolean).every(w => t.includes(w) || (lz(w).length > 1 && tl.includes(lz(w)))); };
+  function applyFilter() {
+    const rows = [...$("slipBody").children], q = ($("q").value || "").trim().toLowerCase(), f = S.filter || "all", n = { all: rows.length, ready: 0, check: 0, sent: 0, nobank: 0 }; let shown = 0;
+    rows.forEach(tr => { n[tr.dataset.cat]++; if (tr.dataset.bank === "missing") n.nobank++; const ok = ((f === "all" && (tr.dataset.cat !== "check" || q)) || tr.dataset.cat === f || (f === "nobank" && tr.dataset.bank === "missing")) && (!q || hasQ(tr.dataset.text || "", q)); tr.hidden = !ok; if (ok) shown++; });
+    n.all -= n.check; $("noRows").hidden = shown > 0 || !rows.length;
+    if (f === "nobank" && !S.bankRes) { S.filter = "all"; return applyFilter(); }
+    $("chips").replaceChildren(...FILTERS.concat(S.bankRes ? [["nobank", "לא הועבר"]] : []).map(([k, t]) => el("button", { type: "button", class: "chip" + (k === f ? " on" : "") + ((k === "check" && n.check) || (k === "nobank" && n.nobank) ? " warn" : ""), "aria-pressed": k === f ? "true" : "false", onclick: () => { S.filter = k; applyFilter(); } }, t, el("b", { text: String(n[k]) }))));
+    $("progTxt").textContent = "נשלחו " + n.sent + " מתוך " + n.all; $("progBar").style.width = (n.all ? Math.round(n.sent / n.all * 100) : 0) + "%";
+  }
+  $("q").addEventListener("input", applyFilter);
+  function renderSlips() {
+    const show = !!(S.slips.length || S.hrs.length); $("matchSec").hidden = !show; if (!show) return;
+    const body = $("slipBody"); body.replaceChildren();
+    const slipTz = new Set(S.slips.map(x => x.tz).filter(Boolean));
+    let ready = 0, missing = 0, unknown = 0, mailable = 0, done = 0, waable = 0;
+    S.slips.forEach(slip => {
+      const st = statusOf(slip), w = workerOf(slip);
+      const sent = slip.tz ? (S.sent.get(sentKey(slip)) || {}) : {};
+      const approved = slip.approved == null ? st.ok : slip.approved;
+      const canSend = approved && !!(st.phone || st.email);
+      if (st.kind === "good") ready++; else if (st.kind === "crit" || st.text === "לא ברשימה" || st.text === "הוסר מהרשימה") unknown++; else missing++;
+      if (approved && st.email && !sent.mail) mailable++;
+      if (approved && st.phone && !sent.wa) waable++;
+      if (sent.wa || sent.mail) done++;
+
+      const cb = el("input", { type: "checkbox", id: "ap" + slip.i, "aria-label": "אישור התלוש של " + dispName(slip), checked: approved });
+      cb.checked = approved;
+      cb.addEventListener("change", async () => { slip.approved = cb.checked;
+        if (cb.checked && st.text === "השם שונה" && w && slip.tz) await saveWorker(slip.tz, Object.assign({}, w, { nameOk: slip.name })); // same person, remembered for next months
+        renderSlips(); });
+
+      const phoneIn = el("input", { type: "tel", id: "ph" + slip.i, inputmode: "tel", placeholder: "05X-XXXXXXX", "aria-label": "טלפון של " + dispName(slip) });
+      phoneIn.value = w ? Logic.showPhone(w.phone) : slip.tmpPhone;
+      phoneIn.addEventListener("change", async () => {
+        const v = phoneIn.value.trim(), norm = Logic.normPhone(v);
+        if (v && !norm) { phoneIn.setCustomValidity("מספר נייד לא תקין"); phoneIn.reportValidity(); return; }
+        phoneIn.setCustomValidity("");
+        if (slip.tz) await saveWorker(slip.tz, Object.assign({ name: slip.name, source: "manual", email: null }, w || {}, { phone: norm, phoneEdited: true }));
+        else slip.tmpPhone = v;
+        renderRoster(); renderSlips();
+      });
+      const mailIn = el("input", { type: "email", id: "em" + slip.i, placeholder: "name@example.com", "aria-label": "מייל של " + dispName(slip) });
+      mailIn.value = w ? (w.email || "") : slip.tmpEmail;
+      mailIn.addEventListener("change", async () => {
+        const v = mailIn.value.trim();
+        if (v && !Logic.validEmail(v)) { mailIn.setCustomValidity("כתובת מייל לא תקינה"); mailIn.reportValidity(); return; }
+        mailIn.setCustomValidity("");
+        if (slip.tz) await saveWorker(slip.tz, Object.assign({ name: slip.name, source: "manual", phone: null }, w || {}, { email: v || null }));
+        else slip.tmpEmail = v;
+        renderRoster(); renderSlips();
+      });
+
+      const waCell = [];
+      if (st.phone) {
+        if (slip.tz) {
+          const sc = el("input", { type: "checkbox", id: "wa" + slip.i }); sc.checked = !!sent.wa; sc.disabled = !approved && !sent.wa;
+          sc.addEventListener("change", async () => { await markSent(slip, { wa: sc.checked, waAt: sc.checked ? Date.now() : null }); renderSlips(); });
+          waCell.push(el("label", { class: "chk", for: "wa" + slip.i }, sc, sent.wa ? "נשלח " + new Date(sent.waAt || Date.now()).toLocaleDateString("he-IL", { day: "numeric", month: "numeric" }) : "נשלח"));
+        }
+      } else waCell.push(el("span", { class: "sm", text: "אין טלפון" }));
+      if (st.phone && slip.wa !== "sending") {
+        // send this one payslip now, on its own
+        const one = el("button", { type: "button", class: "small sendone", text: sent.wa ? "שלח שוב" : "שלח", "aria-label": "שליחת התלוש של " + dispName(slip) + " בוואטסאפ", disabled: !caps.mcp || S.sending });
+        one.addEventListener("click", () => {
+          $("dlgTitle").textContent = (sent.wa ? "לשלוח שוב את התלוש של " : "לשלוח את התלוש של ") + dispName(slip) + "?";
+          $("dlgText").textContent = "התלוש לחודש " + monthLabel() + " יישלח עכשיו מהוואטסאפ שלך למספר הזה. אי אפשר לבטל הודעה שנשלחה."
+            + (sent.wa ? " שים לב: התלוש הזה כבר נשלח החודש." : "") + (st.ok ? "" : " שים לב: " + st.text + (st.hint ? " (" + st.hint + ")" : "") + ".");
+          $("dlgList").replaceChildren(el("li", null, dispName(slip) + " ", el("span", { text: Logic.showPhone(st.phone) })));
+          $("dlgYes").textContent = "שלח";
+          dlg.onclose = () => { if (dlg.returnValue === "yes") sendWa([slip]); };
+          dlg.returnValue = ""; dlg.showModal();
+        });
+        waCell.push(one);
+      }
+      // the hours report of the same worker rides along with the payslip, in one file
+      const mine = slip.tz ? S.hrs.filter(r => r.tz === slip.tz && r.pages && hrWorker(r)) : [], mineOk = mine.filter(hrOk);
+      if (mine.some(r => !hrOk(r))) missing++;
+      if (sent.wa && !sent.hrs && mineOk.length && st.phone && slip.wa !== "sending") { const hb = el("button", { type: "button", class: "small sendone", text: "שלח דוח שעות", disabled: !caps.mcp || S.sending || S.hrSending }); hb.addEventListener("click", () => hrAsk(mineOk, false)); waCell.push(hb); }
+      if (sent.hrs && mineOk.length) waCell.push(el("span", { class: "sm", text: "דוח שעות נשלח " + new Date(sent.hrsAt || Date.now()).toLocaleDateString("he-IL") }));
+      const seeHr = r => preview(S.hrFiles[r.file].bytes, r.pages, "דוח שעות · " + dispName(slip) + (r.found ? " · בדוח: " + r.found : ""));
+      const docs = [el("button", { type: "button", class: "pill info", title: "לחץ כדי לראות את התלוש", text: "תלוש", onclick: () => preview(S.src, slip.pages, "תלוש · " + (slip.name || "") + " · " + (slip.tz || "")) })].concat(mine.map(r => hrOk(r)
+        ? el("div", { class: "acts" }, el("button", { type: "button", class: "pill good", title: "לחץ כדי לראות את דוח השעות", text: "דוח שעות · " + hrPg(r), onclick: () => seeHr(r) }), el("button", { type: "button", class: "small", text: "לא שלו", "aria-label": "דוח השעות הזה לא של " + dispName(slip), onclick: () => hrPick(r, "") }))
+        : el("div", { class: "stack" }, el("button", { type: "button", class: "pill warn", title: "לחץ כדי לראות את דוח השעות", text: "דוח שעות, שם דומה", onclick: () => seeHr(r) }), el("span", { class: "sm", text: "בדוח: " + (r.found || "") }),
+            el("div", { class: "acts" }, el("button", { type: "button", class: "small", text: "כן, אותו אדם", onclick: () => hrPick(r, r.tz) }), el("button", { type: "button", class: "small", text: "לא", onclick: () => hrPick(r, "") })))));
+      if (slip.wa === "sending") waCell.push(el("span", { class: "pill info", text: "שולח…" }));
+      else if (slip.wa === "unknown") waCell.push(el("span", { class: "pill warn", text: "לא ברור, בדוק בוואטסאפ" }));
+      else if (slip.wa === "error") waCell.push(el("span", { class: "pill crit", text: "נכשל" }));
+
+      let mailCell;
+      if (slip.mail === "sending") mailCell = el("span", { class: "pill info", text: "שולח…" });
+      else if (slip.mail === "unknown") mailCell = el("span", { class: "pill warn", text: "לא ברור, בדוק בדואר יוצא" });
+      else if (slip.mail === "error") mailCell = el("span", { class: "pill crit", text: "נכשל" });
+      else if (sent.mail) mailCell = el("span", { class: "pill good", text: "נשלח " + new Date(sent.mailAt || Date.now()).toLocaleDateString("he-IL") });
+      else mailCell = el("span", { class: "sm", text: st.email ? (approved ? "ממתין לשליחה" : "לא מאושר") : "אין כתובת" });
+
+      const pg = slip.pages.length > 1 ? (slip.pages[0] + 1) + "-" + (slip.pages[slip.pages.length - 1] + 1) : String(slip.pages[0] + 1);
+      const br = S.bankRes ? S.bankRes.get(slip.i) : null, isChq = !!(slip.tz && S.cheque[slip.tz]);
+      const setChq = async on => { if (on) S.cheque[slip.tz] = true; else delete S.cheque[slip.tz]; renderBank(); await saveCheque(); };
+      body.append(lab(el("tr", { class: approved ? "" : "off", "data-bank": br ? br.st : "", "data-cat": sent.wa ? "sent" : st.ok && mine.every(hrOk) ? "ready" : "check", "data-text": [slip.name, slip.tz, w && w.name, st.phone, st.phone && Logic.showPhone(st.phone)].filter(Boolean).join(" ") },
+        el("td", { class: "keep" }, cb),
+        el("td", { class: "name" }, el("div", { class: "who" }, el("span", { text: slip.name || "לא נקרא" }), el("span", { class: "sm", text: (slip.tz || "ללא ת\"ז") + " · עמ' " + pg }), w && w.name && Logic.nameCheck(slip.name, w.name) === "differ" ? el("span", { class: "sm", text: "ברשימה: " + w.name }) : null)),
+        el("td", { class: "keep" }, el("div", { class: "pair" }, phoneIn, mailIn.value || slip.showMail ? mailIn : el("button", { type: "button", class: "link", text: "+ מייל", "aria-label": "הוספת מייל ל" + dispName(slip), onclick: () => { slip.showMail = true; renderSlips(); const x = $("em" + slip.i); if (x) x.focus(); } }))),
+        el("td", { class: "keep" }, el("div", { class: "stack" }, docs)),
+        el("td", { class: "keep" }, el("span", { class: "pill " + st.kind, text: st.text }), st.hint ? el("span", { class: "sm", text: st.hint }) : null,
+          br && br.st !== "cheque" ? el("span", { class: "pill bk " + BK[br.st][0], title: br.amt != null ? "הועבר בבנק: " + money(br.amt) + (br.net != null ? " · נטו בתלוש: " + money(br.net) : "") : (br.net != null ? "נטו בתלוש: " + money(br.net) : ""), text: BK[br.st][1] }) : null,
+          isChq ? el("button", { type: "button", class: "pill bk info", title: "לחץ כדי לבטל את סימון הצ'ק", text: "מקבל בצ'ק ✕", "aria-label": "ביטול סימון צ'ק ל" + dispName(slip), onclick: () => setChq(false) }) : null,
+          !isChq && slip.tz && (!br || br.st === "missing") ? el("button", { type: "button", class: "link", text: "+ צ'ק", title: "סמן שהעובד מקבל בצ'ק", "aria-label": "סימון צ'ק ל" + dispName(slip), onclick: () => setChq(true) }) : null),
+        el("td", { class: "keep" }, el("div", { class: "acts" }, waCell, st.email || sent.mail ? el("span", { class: "sm", text: "מייל: " }) : null, st.email || sent.mail ? mailCell : null))), SLIP_L));
+    });
+    // דוחות שעות של מי שאין לו תלוש בקובץ, או שעדיין לא זוהו: שורה משלהם באותה טבלה
+    const opts = [...S.roster.entries()].filter(([, x]) => !x.removed && x.name).sort((a, b) => a[1].name.localeCompare(b[1].name, "he"));
+    S.hrs.forEach((r, idx) => {
+      const w = hrWorker(r); if (w && r.pages && slipTz.has(r.tz)) return;
+      const st = hrStatus(r), sent = w ? (S.sent.get(hrSentKey(r)) || {}) : {}, approved = r.approved == null ? st.ok : r.approved;
+      if (st.kind === "good") ready++; else if (st.kind === "crit") unknown++; else missing++;
+      if (sent.hrs) done++;
+      const cb = el("input", { type: "checkbox", id: "hra" + idx, "aria-label": "אישור דוח השעות של " + hrName(r) }); cb.checked = approved; cb.disabled = !st.phone;
+      cb.addEventListener("change", () => { r.approved = cb.checked; renderSlips(); });
+      const sel = el("select", { id: "hrw" + idx, "aria-label": "העובד של הדוח הזה" }, el("option", { value: "", text: "בחר עובד…" }), ...opts.map(([tz, x]) => el("option", { value: tz, text: x.name })));
+      sel.value = w ? r.tz : ""; sel.addEventListener("change", () => hrPick(r, sel.value));
+      const acts = [];
+      if (r.wa === "sending") acts.push(el("span", { class: "pill info", text: "שולח…" }));
+      else {
+        if (sent.hrs) acts.push(el("span", { class: "pill good", text: "נשלח " + new Date(sent.hrsAt || Date.now()).toLocaleDateString("he-IL") }));
+        if (r.wa === "unknown") acts.push(el("span", { class: "pill warn", text: "לא ברור, בדוק בוואטסאפ" })); else if (r.wa === "error") acts.push(el("span", { class: "pill crit", text: "נכשל" }));
+        if (st.phone) { const one = el("button", { type: "button", class: "small sendone", text: sent.hrs ? "שלח שוב" : "שלח", disabled: !caps.mcp || S.hrSending || S.sending }); one.addEventListener("click", () => hrAsk([r], sent.hrs)); acts.push(one); }
+        const dl = el("button", { type: "button", class: "small", text: "הורד", disabled: !caps.dl });
+        dl.addEventListener("click", async () => { try { await caps.dl.save({ filename: hrFileName(r), data: new Blob([await hrBytes(r)]) }); } catch (e) {} }); acts.push(dl);
+        acts.push(el("button", { type: "button", class: "small", text: "הסר", "aria-label": "הסרת הדוח מהטבלה", onclick: () => hrDrop(r) }));
+      }
+      body.append(lab(el("tr", { class: approved ? "" : "off", "data-cat": sent.hrs ? "sent" : st.ok ? "ready" : "check", "data-text": [w && w.name, r.found, st.phone, st.phone && Logic.showPhone(st.phone)].filter(Boolean).join(" ") },
+        el("td", { class: "keep" }, cb),
+        el("td", { class: "keep" }, el("div", { class: "who" }, sel, r.found ? el("span", { class: "sm txt", text: "בדוח: " + r.found }) : null)),
+        el("td", { class: "n", text: st.phone ? Logic.showPhone(st.phone) : "—" }),
+        el("td", { class: "keep" }, r.pages ? el("button", { type: "button", class: "pill good", title: "לחץ כדי לראות את דוח השעות", text: "דוח שעות · " + hrPg(r), onclick: () => preview(S.hrFiles[r.file].bytes, r.pages, "דוח שעות · " + (w ? w.name : "לא משויך") + " · " + S.hrFiles[r.file].name) }) : el("span", { class: "pill good", text: "דוח שעות · " + hrPg(r) })),
+        el("td", { class: "keep" }, el("span", { class: "pill " + st.kind, text: st.text }), st.hint ? el("span", { class: "sm", text: st.hint }) : null,
+          r.how === "near" && w ? el("button", { type: "button", class: "small", style: "margin-top:6px", text: "כן, זה " + w.name, onclick: () => hrPick(r, r.tz) }) : null),
+        el("td", { class: "keep" }, el("div", { class: "acts" }, acts))), SLIP_L));
+    });
+    const tile = (n, t) => el("div", { class: "tile" }, el("b", { text: String(n) }), el("span", { text: t }));
+    $("tiles").replaceChildren(tile(S.slips.length, "תלושים לחודש " + monthLabel()), tile(S.hrs.length, "דוחות שעות"), tile(S.slips.filter(sl => sl.tz && S.hrs.some(r => r.tz === sl.tz && hrOk(r))).length, "עובדים עם תלוש ודוח שעות"));
+    const extraHr = hrPending().length; waable += extraHr;
+    applyFilter();
+    const mb = $("mailBtn");
+    mb.textContent = "שלח במייל למאושרים (" + mailable + ")";
+    mb.disabled = !mailable || !caps.mcp || S.sending || S.hrSending;
+    const wb = $("waBtn");
+    wb.textContent = "שלח בוואטסאפ למאושרים (" + waable + ")";
+    wb.disabled = !waable || !caps.mcp || S.sending || S.hrSending;
+    $("zipBtn").disabled = !caps.dl || !window.JSZip || !S.slips.length; $("resetBtn").hidden = !S.slips.length; $("hrReset").hidden = !S.hrs.length; $("hrBack").hidden = !S.hrDropped;
+  }
+  $("tmpl").addEventListener("change", renderSlips);
+
+  // ---------- ZIP ----------
+  $("zipBtn").addEventListener("click", async () => {
+    try {
+      const zip = new JSZip(), used = new Set();
+      for (const s of S.slips) { let n = fileNameOf(s); if (used.has(n)) n = n.replace(/\.pdf$/, " (" + (s.tz || "עמוד " + (s.pages[0] + 1)) + ").pdf"); used.add(n); zip.file(n, await slipBytes(s)); }
+      await caps.dl.save({ filename: "תלושים " + monthLabel().replace("/", "-") + ".zip", data: await zip.generateAsync({ type: "blob" }) });
+    } catch (e) { if (!e || e.code !== "declined") say($("sendMsg"), "warn", "יצירת קובץ ה-ZIP לא הצליחה. נסה שוב."); }
+  });
+
+  // ---------- מייל ----------
+  const b64 = u8 => { let s = ""; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); };
+  const dlg = $("dlg");
+  $("dlgNo").addEventListener("click", () => dlg.close("no"));
+  $("dlgYes").addEventListener("click", () => dlg.close("yes"));
+
+  $("mailBtn").addEventListener("click", () => {
+    const list = S.slips.filter(s => { const st = statusOf(s); const ap = s.approved == null ? st.ok : s.approved; return ap && st.email && !(S.sent.get(sentKey(s)) || {}).mail; });
+    if (!list.length) return;
+    $("dlgTitle").textContent = "לשלוח " + list.length + " תלושים במייל?";
+    $("dlgText").textContent = "כל עובד יקבל רק את התלוש שלו לחודש " + monthLabel() + ", מהכתובת שמחוברת ל-Gmail. אי אפשר לבטל מייל שנשלח.";
+    $("dlgList").replaceChildren(...list.map(s => el("li", null, dispName(s) + " ", el("span", { text: statusOf(s).email }))));
+    $("dlgYes").textContent = "שלח";
+    dlg.onclose = () => { if (dlg.returnValue === "yes") sendMails(list); };
+    dlg.returnValue = ""; dlg.showModal();
+  });
+
+  $("waBtn").addEventListener("click", () => {
+    const list = S.slips.filter(s => { const st = statusOf(s); const ap = s.approved == null ? st.ok : s.approved; return ap && st.phone && !(s.tz && (S.sent.get(sentKey(s)) || {}).wa); });
+    const hl = hrPending();
+    if (!list.length && !hl.length) return;
+    $("dlgTitle").textContent = "לשלוח " + (list.length + hl.length) + " הודעות בוואטסאפ?";
+    $("dlgText").textContent = "כל עובד יקבל עכשיו רק את הקובץ שלו לחודש " + monthLabel() + ", מהוואטסאפ שלך. מי שיש לו תלוש ודוח שעות מקבל קובץ אחד. עבור על השמות והמספרים: אי אפשר לבטל הודעה שנשלחה.";
+    $("dlgList").replaceChildren(...list.map(s => el("li", null, dispName(s) + " · " + (hrFor(s.tz).length ? "תלוש ודוח שעות" : "תלוש") + " ", el("span", { text: Logic.showPhone(statusOf(s).phone) }))),
+      ...hl.map(r => el("li", null, hrName(r) + " · דוח שעות " + hrPg(r) + " ", el("span", { text: Logic.showPhone(hrStatus(r).phone) }))));
+    $("dlgYes").textContent = "שלח";
+    dlg.onclose = async () => { if (dlg.returnValue !== "yes") return; if (list.length) await sendWa(list); if (hl.length) await sendHours(hl); };
+    dlg.returnValue = ""; dlg.showModal();
+  });
+  const WA_TEXT = {
+    wa_unlinked: "הוואטסאפ של החברה לא משויך לחיבור GREEN-API שב-Claude, ולכן ההודעה לא יצאה. נתק וחבר את GREEN-API בהגדרות שרת הכלים.",
+    needs_reauth: "החיבור ל-GREEN-API פג. חבר אותו מחדש בהגדרות שרת הכלים ונסה שוב.",
+    server_not_connected: "המחבר GREEN-API לא מחובר בהגדרות שרת הכלים. הוסף אותו בהגדרות שרת הכלים.",
+    not_in_manifest: "הגישה ל-GREEN-API לא אושרה לדף הזה, ולכן אי אפשר לשלוח ממנו וואטסאפ.",
+    approval_required: "השליחה מחכה לאישור שלך. לחץ שוב ואשר בחלון שנפתח.",
+    selection_required: "יש יותר ממחבר GREEN-API אחד. בחר באיזה להשתמש ונסה שוב.",
+    blocked_by_policy: "הארגון חוסם את הפעולה הזו.", not_granted: "החיבור לוואטסאפ לא זמין בתצוגה הזו.", capability_disabled: "החיבור לוואטסאפ לא זמין בתצוגה הזו."
+  };
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  // וואטסאפ לא משויך או לא מאושר: עוצרים מיד עם הסבר, ולא ממשיכים לעובד הבא
+  const WA_OFF = /no instance is attached|whatsapp_connect|not ?authorized/i;
+  async function waCall(tool, args, opts) {
+    const off = t => { if (WA_OFF.test(String(t || ""))) throw { code: "wa_unlinked", message: String(t).slice(0, 200) }; };
+    let r;
+    try { r = await caps.mcp.callTool("GREEN-API", tool, args, opts); }
+    catch (e) { if (e && e.code === "tool_error") off(e.message); throw e; }
+    if (r && typeof r.payload === "string") off(r.payload);
+    return r;
+  }
+  // סרטון תודה: נשלח פעם אחת לכל עובד בחודש, מיד אחרי הקובץ שלו, החל מתלושי 12/2026
+  const THANKS = { url: "/_blob/124e292b9ceea560e8e1adc6255e0970", from: "2026-11", data: null };
+  const thanksCb = el("input", { type: "checkbox", id: "thanksCb" });
+  try { thanksCb.checked = localStorage.getItem("thanksOff") !== "1"; } catch (e) { thanksCb.checked = true; }
+  thanksCb.addEventListener("change", () => { try { localStorage.setItem("thanksOff", thanksCb.checked ? "0" : "1"); } catch (e) {} });
+  try { $("sendMsg").before(el("label", { class: "chk", title: "סרטון קצר עם הלוגו וברכת תודה, נשלח פעם אחת לכל עובד בחודש" }, thanksCb, "לצרף סרטון תודה לכל עובד")); } catch (e) {}
+  async function sendThanks(tz, phone) {
+    if (!tz || !phone || !caps.mcp || !thanksCb.checked || !(monthIn.value >= THANKS.from)) return;
+    if ((S.sent.get(monthIn.value + "_" + tz) || {}).vid) return;
+    for (let n = 0; n < 2; n++) {
+      try {
+        if (!THANKS.data) { const res = await fetch(THANKS.url); if (!res.ok) throw new Error("video"); THANKS.data = b64(new Uint8Array(await res.arrayBuffer())); }
+        await sleep(1500);
+        await waCall("whatsapp_send_file_by_upload", { chat_id: phone + "@c.us", file_base64: THANKS.data, filename: "شكرا لكم.mp4", caption: "🤍" }, { cache: false });
+        await markSent({ tz }, { vid: true, vidAt: Date.now() }); return;
+      } catch (e) { const c = e && e.code; if (c === "server_unavailable" || c === "upstream_error" || c === "cancelled") return; } // לא ברור אם יצא: לא שולחים פעמיים
+    }
+  }
+  async function sendWa(list) {
+    if (!caps.mcp) { say($("sendMsg"), "crit", WA_TEXT.not_granted); return; }
+    S.sending = true; let ok = 0, bad = 0, stop = null, lastErr = "";
+    for (let i = 0; i < list.length; i++) {
+      const slip = list[i], st = statusOf(slip);
+      slip.wa = "sending"; renderSlips();
+      try {
+        const extra = hrFor(slip.tz);
+        const content = b64(extra.length ? await comboBytes(slip, extra) : await slipBytes(slip));
+        if (content.length > 900000) throw { code: "too_big", message: "הקובץ גדול מדי" };
+        await waCall("whatsapp_send_file_by_upload",
+          { chat_id: st.phone + "@c.us", file_base64: content, filename: extra.length ? comboName(slip) : fileNameOf(slip), caption: messageFor(slip) + (extra.length ? COMBO_NOTE : "") }, { cache: false });
+        slip.wa = null; ok++;
+        await markSent(slip, Object.assign({ wa: true, waAt: Date.now(), waTo: st.phone }, extra.length ? { hrs: true, hrsAt: Date.now(), hrsTo: st.phone } : {}));
+        await sendThanks(slip.tz, st.phone);
+      } catch (e) {
+        const c = e && e.code;
+        if (c === "server_unavailable" || c === "upstream_error" || c === "cancelled") { slip.wa = "unknown"; bad++; }
+        else { slip.wa = "error"; bad++; lastErr = (e && e.message) || ""; if (c !== "tool_error" && c !== "too_big") { stop = e; break; } }
+      }
+      renderSlips();
+      if (i < list.length - 1) await sleep(4000 + Math.random() * 3000);
+    }
+    S.sending = false; renderSlips(); renderHours();
+    say($("sendMsg"), stop ? "crit" : bad ? "warn" : "good",
+      stop ? "השליחה נעצרה: " + (WA_TEXT[stop.code] || ("GREEN-API החזיר שגיאה: " + (stop.message || "לא ידועה"))) + " נשלחו " + ok + " תלושים עד עכשיו."
+           : "נשלחו " + ok + " תלושים בוואטסאפ" + (bad ? ", " + bad + " לא הושלמו" + (lastErr ? " (" + lastErr.slice(0, 160) + ")" : "") + ". לפני ששולחים שוב, בדוק בוואטסאפ מה כבר נשלח." : "."));
+  }
+
+  async function sendMails(list) {
+    S.sending = true; let ok = 0, bad = 0, stop = null;
+    for (const slip of list) {
+      const st = statusOf(slip);
+      slip.mail = "sending"; renderSlips();
+      try {
+        const content = b64(await slipBytes(slip));
+        if (content.length > 900000) throw { code: "too_big" };
+        await caps.mcp.callTool("Gmail", "send_message", {
+          to: [st.email], subject: "תלוש שכר " + monthLabel() + " - " + dispName(slip), body: messageFor(slip),
+          attachments: [{ filename: fileNameOf(slip), mimeType: "application/pdf", content }]
+        }, { cache: false });
+        slip.mail = null; ok++;
+        await markSent(slip, { mail: true, mailAt: Date.now(), mailTo: st.email });
+      } catch (e) {
+        const c = e && e.code;
+        if (c === "server_unavailable" || c === "upstream_error" || c === "cancelled") { slip.mail = "unknown"; bad++; }
+        else { slip.mail = "error"; bad++; if (c !== "tool_error" && c !== "too_big") { stop = e; break; } }
+      }
+      renderSlips();
+    }
+    S.sending = false; renderSlips(); renderHours();
+    say($("sendMsg"), stop ? "crit" : bad ? "warn" : "good",
+      stop ? "השליחה נעצרה: " + mcpText(stop) + " נשלחו " + ok + " מיילים עד עכשיו."
+           : "נשלחו " + ok + " מיילים" + (bad ? ", " + bad + " לא הושלמו. לפני ששולחים שוב, בדוק בדואר היוצא מה כבר נשלח." : "."));
+  }
+
+  // ---------- דוח מוטבים ----------
+  const BANK_L = ["שם בתלוש", "שם בדוח הבנק", "ת\"ז", "נטו בתלוש", "הועבר בבנק", "מצב", "מקבל בצ'ק"];
+  const money = v => v == null ? "—" : "₪" + (Math.round(v * 100) / 100).toLocaleString("he-IL", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  S.cheque = {}; S.bank = null; S.nets = {}; S.direct = {};
+  // the big figures on these payslips are stored in the PDF in a way the in-page reader cannot read, so the net pay per worker is also kept per month in nets/<month> (filled from the accountant's file)
+  async function loadNets() { S.nets = {}; S.direct = {}; if (!caps.db || !monthIn.value) return; try { const d = await caps.db.doc("nets/" + monthIn.value).get(); if (d.exists) { const x = d.data() || {}; S.nets = x.by || {}; S.direct = x.direct || {}; } } catch (e) {} }
+  async function loadCheque() { if (!caps.db) return; try { const d = await caps.db.doc("meta/cheque").get(); if (d.exists) S.cheque = Object.assign({}, (d.data() || {}).by); } catch (e) {} } // a copy: what the cloud hands back cannot be changed in place
+  async function saveCheque() { if (!caps.db) return; try { await caps.db.doc("meta/cheque").set({ by: S.cheque }); } catch (e) { say($("bankMsg"), "warn", "סימון הצ'ק לא נשמר לפעם הבאה. הוא תקף רק עד שסוגרים את הדף."); } }
+  const loadScript = src => new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = src; sc.onload = res; sc.onerror = () => rej(new Error("load")); document.head.appendChild(sc); });
+  async function readBank(file) {
+    const msg = $("bankMsg"); say(msg, "info", "קורא את הדוח…");
+    try {
+      let entries = [];
+      const bytes = new Uint8Array(await file.arrayBuffer()), keep = bytes.slice();
+      if (!S.quiet && window.goTab) window.goTab("bank");
+      const head = String.fromCharCode.apply(null, bytes.subarray(0, 5));
+      if (/^image\//.test(file.type) || /\.(jpe?g|png|heic|webp)$/i.test(file.name)) { renderBank(); say(msg, "crit", "זה צילום ולא קובץ. הורד מאתר הבנק את הדוח כקובץ PDF או אקסל והעלה אותו."); return; }
+      if (head === "%PDF-") {
+        if (!window.pdfjsLib) throw new Error("pdf");
+        const doc = await pdfjsLib.getDocument({ data: bytes }).promise;
+        for (let n = 1; n <= doc.numPages; n++) {
+          const tc = await (await doc.getPage(n)).getTextContent();
+          Bank.linesOf(tc.items.map(i => ({ str: i.str, x: i.transform[4], y: i.transform[5] }))).forEach(l => { const e = Bank.parseLine(l); if (e) entries.push(e); });
+        }
+      } else {
+        // Excel (new and old), an HTML table saved as .xls, CSV or plain text: one reader handles them all
+        if (!window.XLSX) await loadScript("https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js");
+        // a text file (CSV) saved as UTF-8 must be read as UTF-8, or the Hebrew names turn into gibberish
+        let utf = null; if (!(head.startsWith("PK") || bytes[0] === 0xD0)) { try { utf = new TextDecoder("utf-8", { fatal: true }).decode(bytes); } catch (_) {} }
+        const wb = utf != null ? XLSX.read(utf, { type: "string" }) : XLSX.read(bytes, { type: "array", codepage: 1255 });
+        wb.SheetNames.forEach(nm => { entries = entries.concat(Bank.parseRows(XLSX.utils.sheet_to_json(wb.Sheets[nm], { header: 1, raw: true, defval: "" }))); });
+        if (!entries.length) { let text = ""; try { text = new TextDecoder("utf-8", { fatal: true }).decode(bytes); } catch (_) { text = new TextDecoder("windows-1255").decode(bytes); }
+          text.split(/\r?\n/).forEach(l => { const e = Bank.parseLine(l.replace(/[,;\t]+/g, " ")); if (e) entries.push(e); }); }
+      }
+      entries = Bank.dropTotals(entries);
+      if (!entries.length) { renderBank(); say(msg, "crit", file.name + ": לא מצאתי בקובץ שורות של העברות (שם או ת\"ז עם סכום). אם זה קובץ סרוק, בקש מהבנק קובץ מקורי או אקסל."); return; }
+      // add this report to the ones already loaded for the month (the same file again replaces itself)
+      const files = (S.bank ? S.bank.files : []).filter(x => x.name !== file.name).concat([{ name: file.name, entries }]);
+      S.bank = { files, name: files.map(x => x.name).join(", "), entries: [].concat(...files.map(x => x.entries)) };
+      const nFiles = files.length, allN = S.bank.entries.length, allSum = S.bank.entries.reduce((a, e) => a + e.amt, 0);
+      const total = entries.reduce((a, e) => a + e.amt, 0);
+      say(msg, "good", (nFiles > 1 ? nFiles + " דוחות מוטבים יחד: " + allN + " העברות, סה\"כ " + money(allSum) + ". האחרון שנקרא, " + file.name + ": " + entries.length + " העברות, " + money(total) : file.name + ": " + entries.length + " העברות, סה\"כ " + money(total)) + (S.slips.length ? ". עבור על השורות שלא תואמות." : ". עכשיו העלה את קובץ התלושים בשלב 1 כדי להשוות."));
+      renderBank();
+      if (!file.fromCloud) saveAny(keep, file.name, "bank", entries.length, msg, file.type);
+    } catch (e) { renderBank(); say(msg, "crit", "לא הצלחתי לקרוא את הדוח (" + file.name + "). שלח לי את הקובץ בצ'אט ואתאים את הקריאה למבנה שלו."); }
+  }
+  // שיוך ידני בין שורה בדוח הבנק לעובד נשמר במחשב ונשאר לכל החודשים, עד שמשנים אותו
+  S.bankLinks = new Map();
+  const bankKey = e => e.tz ? "tz:" + e.tz : "n:" + Bank.nameKey(e.name);
+  async function loadBankLinks() { if (!caps.db) return; try { const d = await caps.db.doc("meta/bankLink").get(); if (d.exists) S.bankLinks = new Map(((d.data() || {}).list || []).map(x => [x.k, x.tz])); } catch (e) {} }
+  async function setBankLink(k, tz) {
+    if (!k) return; if (tz == null) S.bankLinks.delete(k); else S.bankLinks.set(k, tz); renderBank();
+    if (!caps.db) return; try { await caps.db.doc("meta/bankLink").set({ list: [...S.bankLinks].map(([kk, t]) => ({ k: kk, tz: t })) }); } catch (e) { say($("bankMsg"), "warn", "השיוך לא נשמר לפעם הבאה. הוא תקף רק עד שסוגרים את הדף."); }
+  }
+  // אחרי כל חישוב של בדיקת ההעברות, הטבלה הראשית מתעדכנת ומראה ליד כל עובד אם הועבר לו
+  function renderBank() { S.bankRes = null; S.bankExtraSum = 0; renderBank0(); if (S.slips.length || S.hrs.length) renderSlips(); renderPay(); if (window.renderChq) window.renderChq(); }
+  // חלון סיכום התשלום: כמה הועבר, כמה נשאר להעביר וכמה בצ'קים, לפי התלושים ודוחות המוטבים של החודש
+  function renderPay() {
+    const box = $("payBox"); box.hidden = !S.slips.length; if (!S.slips.length) return;
+    const rows = S.slips.map(sl => { const b = S.bankRes ? S.bankRes.get(sl.i) : null, net = sl.net != null ? sl.net : (sl.tz && S.nets[sl.tz] != null ? S.nets[sl.tz] : null);
+      return { net, amt: b ? b.amt : null, st: b ? b.st : (sl.tz && S.cheque[sl.tz] ? "cheque" : "missing") }; });
+    const sum = (list, f) => Math.round(list.reduce((a, r) => a + (f(r) || 0), 0) * 100) / 100;
+    const paid = rows.filter(r => r.st === "ok" || r.st === "sent" || r.st === "diff"), left = rows.filter(r => r.st === "missing"), chq = rows.filter(r => r.st === "cheque"), short = paid.filter(r => r.st === "diff" && r.net != null && r.amt < r.net - 1);
+    const noNet = rows.filter(r => r.net == null).length;
+    const tile = (cls, amount, label, sub) => el("div", { class: "tile " + cls }, el("em", { text: sub }), el("b", { text: amount }), el("span", { text: label }));
+    const ppl = n => n === 1 ? "עובד אחד" : n + " עובדים";
+    $("payTitle").textContent = "תשלום שכר לחודש " + monthLabel();
+    $("payTiles").replaceChildren(
+      tile("good", money(sum(paid, r => r.amt)), "הועבר בבנק", ppl(paid.length)),
+      tile("crit", money(sum(left, r => r.net) + sum(short, r => r.net - r.amt)), "נשאר להעביר", ppl(left.length) + (short.length ? " ועוד השלמה ל-" + short.length : "")),
+      tile("info", money(sum(chq, r => r.net)), "בצ'קים", ppl(chq.length)),
+      tile("", money(sum(rows, r => r.net)), "סך הנטו בתלושים", ppl(rows.length)));
+    const notes = [];
+    if (!S.bank) notes.push("לא נטען דוח מוטבים לחודש הזה, ולכן כל מי שלא מסומן בצ'ק נספר כ\"נשאר להעביר\".");
+    if (noNet) notes.push("ל-" + noNet + " תלושים לא ידוע סכום הנטו, והם לא נכללים בסכומים (רק בספירת העובדים).");
+    if (S.bankExtraSum) notes.push("בנוסף הועברו " + money(S.bankExtraSum) + " בלי תלוש מתאים. הפירוט בבדיקת ההעברות למטה.");
+    $("payNote").hidden = !notes.length; $("payNote").textContent = notes.join(" ");
+  }
+  function renderBank0() {
+    $("bankBar").hidden = !S.bank; if (S.bank) $("bankFiles").textContent = S.bank.files.length + (S.bank.files.length > 1 ? " דוחות מוטבים טעונים: " : " דוח מוטבים טעון: ") + S.bank.name;
+    const has = !!(S.bank && S.slips.length);
+    $("bankBox").hidden = !has; $("bankExtraBox").hidden = true; $("bankTiles").replaceChildren();
+    if (S.bank && !S.slips.length) { // report first, payslips later: show what was read and wait
+      $("bankExtraBox").hidden = false; $("bankExtraBox").querySelector("p").textContent = "מה שנקרא מהדוח. העלה למעלה את קובץ התלושים (שלב 1) כדי להשוות:";
+      $("bankExtra").replaceChildren(...S.bank.entries.map(e => lab(el("tr", null, el("td", { class: "name", text: e.name || "—" }), el("td", { class: "n", text: e.tz || "—" }), el("td", { class: "n", text: money(e.amt) })), ["שם בדוח", "ת\"ז", "סכום"])));
+      return; }
+    $("bankExtraBox").querySelector("p").textContent = "הועבר בבנק, אבל אין תלוש מתאים בקובץ. בחר של מי ההעברה, והבחירה תישמר לחודשים הבאים:";
+    if (!has) return;
+    // "-" = not a worker (ignore), "?" = you said the automatic match was wrong, otherwise the worker's ID
+    const ents = S.bank.entries.map(e => { const k = bankKey(e), l = S.bankLinks.get(k);
+      return l == null ? Object.assign({}, e, { k }) : l === "-" ? null : l === "?" ? Object.assign({}, e, { k, tz: "x" + k, realTz: e.tz || "" }) : Object.assign({}, e, { k, tz: l, linked: true }); });
+    const ignored = S.bank.entries.filter((e, i) => ents[i] === null);
+    const merged = new Map(); ents.forEach(e => { if (!e) return; const g = e.tz ? "tz:" + e.tz : "n:" + Bank.nameKey(e.name), cur = merged.get(g);
+      if (cur) { cur.amt = Math.round((cur.amt + e.amt) * 100) / 100; cur.parts++; } else merged.set(g, Object.assign({ parts: 1 }, e)); });
+    const entsM = [...merged.values()];
+    const res = Bank.compare(S.slips.map(sl => { const w = workerOf(sl); return { key: sl.i, tz: sl.tz, name: sl.name || (w && w.name) || "", altName: w && w.name, net: sl.net != null ? sl.net : (sl.tz && S.nets[sl.tz] != null ? S.nets[sl.tz] : null), cheque: !!(sl.tz && S.cheque[sl.tz]) }; }), entsM);
+    res.rows.forEach(r => { if (r.ek) { const e = entsM.find(x => x.k === r.ek); r.ekg = e ? (e.tz ? "tz:" + e.tz : "n:" + Bank.nameKey(e.name)) : ""; } });
+    S.bankRes = new Map(res.rows.map(r => [r.key, r]));
+    const ST = { ok: ["good", "תואם"], sent: ["info", "הועבר"], diff: ["warn", "סכום שונה"], missing: ["crit", "לא הועבר"], cheque: ["info", "מקבל בצ'ק"] };
+    const order = { missing: 0, cheque: 0, diff: 1, sent: 2, ok: 3 }; // a row keeps its place when its cheque box is ticked
+    const cnt = { ok: 0, sent: 0, diff: 0, missing: 0, cheque: 0 };
+    const body = $("bankBody"); body.replaceChildren();
+    res.rows.slice().sort((a, b) => order[a.st] - order[b.st]).forEach(r => {
+      cnt[r.st]++;
+      const sl = S.slips.find(x => x.i === r.key), nm = sl ? dispName(sl) : r.name;
+      const cb = el("input", { type: "checkbox", "aria-label": "מקבל בצ'ק: " + nm, disabled: !r.tz });
+      cb.checked = r.cheque;
+      cb.addEventListener("change", async () => { if (cb.checked) S.cheque[r.tz] = true; else delete S.cheque[r.tz]; renderBank(); await saveCheque(); });
+      const hint = r.st === "diff" ? "הפרש " + money(Math.abs(r.amt - r.net)) : r.st === "sent" ? "הנטו לא נקרא מהתלוש" : r.both ? "מסומן צ'ק אבל הועבר בבנק" : r.st === "missing" ? (r.tz && S.direct[r.tz] ? "בתלוש רשום: תשלום ישיר (לא דרך הבנק)" : "לא מופיע בדוח המוטבים") : "";
+      body.append(lab(el("tr", null,
+        el("td", { class: "name", text: nm }), el("td", { class: "keep" }, el("div", { class: "who" }, el("span", { text: r.bankName || "—" }),
+          r.by === "near" ? el("span", { class: "sm", text: "שם דומה" }) : null,
+          r.by === "near" && r.tz ? el("button", { type: "button", class: "small", text: "כן, אותו אדם", onclick: () => setBankLink(r.ek, r.tz) }) : null,
+          r.ek && (merged.get(r.ekg) || {}).parts > 1 ? el("span", { class: "sm", text: merged.get(r.ekg).parts + " העברות יחד" }) : null,
+          r.linked ? el("span", { class: "sm", text: "שויך על ידך" }) : null,
+          r.linked ? el("button", { type: "button", class: "link", text: "בטל שיוך", onclick: () => setBankLink(r.ek, null) }) : null,
+          r.ek && !r.linked ? el("button", { type: "button", class: "link", text: "לא שלו", "aria-label": "ההעברה הזו לא של " + nm, onclick: () => setBankLink(r.ek, "?") }) : null)), el("td", { class: "n", text: r.tz || "—" }),
+        el("td", { class: "n", text: money(r.net) }), el("td", { class: "n", text: money(r.amt) }),
+        el("td", { class: "keep" }, el("span", { class: "pill " + ST[r.st][0], text: ST[r.st][1] }), hint ? el("span", { class: "sm", text: hint }) : null),
+        el("td", { class: "keep" }, el("label", { class: "chk" }, cb, "צ'ק"))), BANK_L));
+    });
+    const tile = (n, t) => el("div", { class: "tile" }, el("b", { text: String(n) }), el("span", { text: t }));
+    $("bankTiles").replaceChildren(tile(cnt.ok + cnt.sent, "הועבר ותואם"), tile(cnt.diff, "סכום שונה"), tile(cnt.missing, "לא הועבר"), tile(cnt.cheque, "מקבלים בצ'ק"), tile(res.extra.length, "הועבר בלי תלוש"));
+    S.bankOpen = cnt.missing + cnt.diff + res.extra.length; S.bankExtraSum = Math.round(res.extra.reduce((a, e) => a + e.amt, 0) * 100) / 100;
+    if (res.extra.length || ignored.length) {
+      const free = res.rows.filter(r => r.tz && (r.st === "missing" || r.st === "cheque"));
+      const EX_L = ["שם בדוח", "ת\"ז", "סכום", "של מי ההעברה"];
+      $("bankExtraBox").hidden = false;
+      $("bankExtra").replaceChildren(...res.extra.map((e, i) => { const tzShown = e.realTz != null ? e.realTz : e.tz;
+        const sel = el("select", { id: "bx" + i, "aria-label": "של מי ההעברה של " + (e.name || "") }, el("option", { value: "", text: "בחר עובד…" }), ...free.map(r => { const sl = S.slips.find(x => x.i === r.key); return el("option", { value: r.tz, text: (sl ? dispName(sl) : r.name) + " · נטו " + money(r.net) }); }), el("option", { value: "-", text: "לא עובד (להתעלם)" }));
+        sel.addEventListener("change", () => { if (sel.value) setBankLink(e.k, sel.value); });
+        return lab(el("tr", null, el("td", { class: "name", text: e.name || "—" }), el("td", { class: "n", text: tzShown || "—" }), el("td", { class: "n", text: money(e.amt) }), el("td", { class: "keep" }, sel)), EX_L); }),
+        ...ignored.map(e => lab(el("tr", { class: "off" }, el("td", { class: "name", text: e.name || "—" }), el("td", { class: "n", text: e.tz || "—" }), el("td", { class: "n", text: money(e.amt) }),
+          el("td", { class: "keep" }, el("div", { class: "who" }, el("span", { class: "sm", text: "סומן: לא עובד" }), el("button", { type: "button", class: "link", text: "בטל", onclick: () => setBankLink(bankKey(e), null) })))), EX_L)));
+    }
+  }
+  $("bankReset").addEventListener("click", () => { S.bank = null; say($("bankMsg"), "", ""); renderBank(); });
+  (() => { const d = $("bankDrop"), f = $("bankFile");
+    d.addEventListener("click", () => f.click());
+    d.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); f.click(); } });
+    ["dragenter", "dragover"].forEach(t => d.addEventListener(t, e => { e.preventDefault(); d.classList.add("over"); }));
+    ["dragleave", "drop"].forEach(t => d.addEventListener(t, e => { e.preventDefault(); d.classList.remove("over"); }));
+    // several beneficiary reports for the same month are read one after another and compared together
+    const many = async list => { for (const x of list) await readBank(x); };
+    d.addEventListener("drop", e => { const x = e.dataTransfer ? [...e.dataTransfer.files] : []; if (x.length) many(x); });
+    f.addEventListener("change", () => { const x = [...f.files]; f.value = ""; if (x.length) many(x); });
+  })();
+
+  // ---------- דוחות שעות ----------
+  S.hrs = []; S.hrFiles = []; S.hrAlias = {}; S.hrPicks = new Map();
+  const HR_L = ["מאושר לשליחה", "קובץ / עמוד", "מה נמצא בדוח", "עובד", "טלפון", "מצב", "שליחה"];
+  const hrPeople = () => { const out = []; S.roster.forEach((w, tz) => { if (w.removed) return; const names = [w.name].filter(Boolean); S.slips.forEach(sl => { if (sl.tz === tz && sl.name && !names.includes(sl.name)) names.push(sl.name); }); if (names.length) out.push({ tz, names }); }); return out; };
+  const hrWorker = r => { const w = r.tz ? S.roster.get(r.tz) : null; return w && !w.removed ? w : null; };
+  const hrName = r => { const w = hrWorker(r); return (w && w.name) || "עובד"; };
+  const hrPg = r => r.pages ? (r.pages.length > 1 ? "עמ' " + (r.pages[0] + 1) + "-" + (r.pages[r.pages.length - 1] + 1) : "עמ' " + (r.pages[0] + 1)) : "כל הקובץ";
+  const hrExt = r => { const m = (S.hrFiles[r.file].name.match(/\.[A-Za-z0-9]{2,5}$/) || [".pdf"])[0]; return r.pages ? ".pdf" : m; };
+  const hrFileName = r => ("דוח שעות " + monthLabel().replace("/", "-") + " - " + hrName(r)).replace(/[\\/:*?"<>|]/g, " ") + hrExt(r);
+  const hrMessage = r => $("hrTmpl").value.replace(/\{שם\}/g, hrName(r)).replace(/\{חודש\}/g, monthLabel());
+  // עובד שיש לו גם תלוש וגם דוח שעות מאושר מקבל את שניהם בקובץ אחד: התלוש ואחריו דוח השעות
+  const COMBO_NOTE = "\nבאותו קובץ מצורף גם דוח השעות שלך.";
+  const hrOk = r => !!(r.pages && hrWorker(r) && (r.approved == null ? r.how !== "near" && r.how !== "ambig" : r.approved));
+  // reports that go out on their own: no payslip for that worker, or the payslip already went
+  function hrPending() { return S.hrs.filter(r => { const w = hrWorker(r); if (!w || !w.phone) return false; if (!(r.approved == null ? hrStatus(r).ok : r.approved)) return false;
+    const sent = S.sent.get(hrSentKey(r)) || {}; if (sent.hrs) return false; return !(r.pages && slipFor(r.tz) && !sent.wa); }); }
+  function hrFor(tz) { return tz ? S.hrs.filter(r => r.tz === tz && hrOk(r)) : []; }
+  const slipFor = tz => S.slips.find(sl => sl.tz === tz && (sl.approved == null ? statusOf(sl).ok : sl.approved)) || null;
+  const comboName = slip => fileNameOf(slip).replace(/^תלוש/, "תלוש ודוח שעות");
+  async function comboBytes(slip, rows) {
+    if (!S.srcDoc) S.srcDoc = await PDFLib.PDFDocument.load(S.src);
+    const out = await PDFLib.PDFDocument.create(); (await out.copyPages(S.srcDoc, slip.pages)).forEach(pg => out.addPage(pg));
+    for (const r of rows) { const f = S.hrFiles[r.file]; if (!f.doc) f.doc = await PDFLib.PDFDocument.load(f.bytes); (await out.copyPages(f.doc, r.pages)).forEach(pg => out.addPage(pg)); }
+    return await out.save();
+  }
+  async function hrBytes(r) {
+    const f = S.hrFiles[r.file]; if (!r.pages) return f.bytes;
+    if (!f.doc) f.doc = await PDFLib.PDFDocument.load(f.bytes);
+    const out = await PDFLib.PDFDocument.create(); (await out.copyPages(f.doc, r.pages)).forEach(pg => out.addPage(pg)); return await out.save();
+  }
+  function hrStatus(r) {
+    const w = hrWorker(r), phone = w ? w.phone : null;
+    if (!r.tz || !w) return { kind: "crit", text: r.how === "ambig" ? "לא ברור מי" : "לא זוהה", hint: "בחר את העובד מהרשימה", ok: false, phone: null };
+    if (!phone) return { kind: "warn", text: "חסר טלפון", hint: "הוסף טלפון לעובד ברשימת העובדים", ok: false, phone: null };
+    if (r.how === "near") return { kind: "warn", text: "שם דומה, לבדוק", hint: "לחץ על הכפתור אם זה אותו אדם, או בחר עובד אחר", ok: false, phone };
+    return { kind: "good", text: "מוכן לשליחה", hint: { tz: "זוהה לפי ת\"ז", name: "זוהה לפי השם", alias: "לפי בחירה קודמת שלך", manual: "בחרת ידנית" }[r.how] || "", ok: true, phone };
+  }
+  const hrSentKey = r => monthIn.value + "_" + r.tz;
+  function hrRematch() { const people = hrPeople(); S.hrs.forEach(r => { if (r.how === "manual" || r.how === "tz" || r.detached) return; const m = Hours.match(r.lines, r.pages ? "" : S.hrFiles[r.file].name, people, S.hrAlias); r.tz = m.tz; r.how = m.how; r.found = m.found || r.found; }); S.hrs = Hours.regroup(S.hrs); }
+  S.hrsRe = () => { if (S.hrs.length && !S.hrSending) { hrRematch(); renderHours(); } };
+  async function loadHrAlias() { if (!caps.db) return;
+    try { const d = await caps.db.doc("meta/hoursAlias").get(); if (d.exists) S.hrAlias = Object.assign({}, (d.data() || {}).by); } catch (e) {}
+    try { const d = await caps.db.doc("meta/hoursPick").get(); if (d.exists) S.hrPicks = new Map(((d.data() || {}).list || []).map(x => [x.k, x.tz])); } catch (e) {} }
+  // a choice you made once (this report belongs to this worker / is not his) stays until you change it
+  const hrDecide = (key, lines, fileName, people) => { const pk = key ? S.hrPicks.get(key) : null;
+    if (pk === "x") return { tz: null, how: null, found: "", dropped: true };
+    if (pk === "-") return { tz: null, how: null, found: "", detached: true };
+    if (pk && pk[0] === "!") return Hours.match(lines, fileName, people.filter(x => x.tz !== pk.slice(1)), S.hrAlias); // you said it is not this worker's: look again among the others
+    if (pk && people.some(x => x.tz === pk)) return { tz: pk, how: "manual", found: "" };
+    return Hours.match(lines, fileName, people, S.hrAlias); };
+  async function readHours(files) {
+    const msg = $("hrMsg"); if (!files.length) return;
+    say(msg, "info", "קורא את הדוחות…"); const toSave = [];
+    await loadHrAlias(); if (!S.roster.size) await loadRoster();
+    if (!S.hrs.length) S.hrDropped = 0;
+    const people = hrPeople(); let added = 0, scanned = 0, failed = [], detM = null;
+    for (const file of files) {
+      let bytes; try { bytes = new Uint8Array(await file.arrayBuffer()); } catch (e) { failed.push(file.name); continue; }
+      if (!file.fromCloud) toSave.push({ bytes: bytes.slice(), name: file.name, type: file.type });
+      const fi = S.hrFiles.length, isPdf = /\.pdf$/i.test(file.name) || file.type === "application/pdf";
+      if (isPdf && window.pdfjsLib) {
+        try {
+          const doc = await pdfjsLib.getDocument({ data: bytes.slice() }).promise;
+          S.hrFiles.push({ name: file.name, bytes, doc: null });
+          for (let n = 1; n <= doc.numPages; n++) {
+            const tc = await (await doc.getPage(n)).getTextContent();
+            const lines = Bank.linesOf(tc.items.map(i => ({ str: i.str, x: i.transform[4], y: i.transform[5] })));
+            if (!lines.length) scanned++;
+            if (n === 1 && !detM) { const mm = lines.slice(0, 8).join(" ").match(/(?:^|\D)(0?[1-9]|1[0-2])\/(20\d{2})(?!\d)/) || file.name.match(/(?:^|\D)(0?[1-9]|1[0-2])[.\-_](20\d{2})(?!\d)/); if (mm) detM = mm[2] + "-" + String(+mm[1]).padStart(2, "0"); }
+            const key = Hours.pageKey(lines, doc.numPages === 1 ? file.name : ""), m = hrDecide(key, lines, doc.numPages === 1 ? file.name : "", people);
+            if (m.dropped) { S.hrDropped = (S.hrDropped || 0) + 1; continue; }
+            S.hrs.push({ id: fi + "_" + n, file: fi, pages: [n - 1], lines, key, detached: !!m.detached, tz: m.tz, how: m.how, found: m.found || lines.slice(1, 3).join(" · ").slice(0, 70), approved: null, wa: null }); added++;
+          }
+        } catch (e) { failed.push(file.name); }
+      } else {
+        S.hrFiles.push({ name: file.name, bytes, doc: null });
+        const key = Hours.pageKey([], file.name), m = hrDecide(key, [], file.name, people);
+        if (m.dropped) { S.hrDropped = (S.hrDropped || 0) + 1; continue; }
+        S.hrs.push({ id: fi + "_f", file: fi, pages: null, lines: [], key, detached: !!m.detached, tz: m.tz, how: m.how, found: m.found, approved: null, wa: null }); added++;
+      }
+    }
+    S.hrs = Hours.regroup(S.hrs);
+    // the report says which month it is for: file it under that month, whatever month was on screen
+    let jumped = false;
+    if (detM && detM !== monthIn.value && toSave.length) { monthIn.value = detM; S.viewMonth = detM; clearKinds("hours"); jumped = true; await loadNets(); renderSlips(); renderBank(); }
+    await loadSent(); renderFiles(); renderHours();
+    if (!S.quiet && window.goTab) window.goTab("match");
+    const un = S.hrs.filter(r => !hrWorker(r)).length, near = S.hrs.filter(r => r.how === "near" && hrWorker(r)).length;
+    say(msg, failed.length ? "warn" : un || near ? "info" : "good",
+      "נקראו " + S.hrs.length + " דוחות" + (detM ? " לחודש " + monthLabel() : "") + ". " + (un ? un + " לא זוהו: בחר להם עובד מהרשימה. " : "") + (near ? near + " זוהו לפי שם דומה ומחכים לאישור שלך. " : "") +
+      (scanned ? scanned + " עמודים בלי טקסט (קובץ סרוק), ולכן אי אפשר לזהות אותם לבד. " : "") + (failed.length ? "לא הצלחתי לקרוא: " + failed.join(", ") + "." : ""));
+    for (const t of toSave) { if (failed.includes(t.name)) continue; await saveAny(t.bytes, t.name, "hours", S.hrs.filter(r => S.hrFiles[r.file].name === t.name).reduce((a, r) => a + (r.pages ? r.pages.length : 1), 0), msg, t.type); }
+    if (jumped && !S.quiet) autoLoad(["slips", "bank"]);
+  }
+  // a report you removed stays removed, this month and the next ones, until you bring the removed ones back
+  const savePicks = async () => { if (caps.db) { try { await caps.db.doc("meta/hoursPick").set({ list: [...S.hrPicks.entries()].map(([k, v]) => ({ k, tz: v })) }); } catch (e) { say($("hrMsg"), "warn", "השינוי לא נשמר לפעם הבאה. הוא תקף רק עד שסוגרים את הדף."); } } };
+  async function hrDrop(r) { S.hrs = S.hrs.filter(x => x !== r); if (r.key) { S.hrPicks.set(r.key, "x"); S.hrDropped = (S.hrDropped || 0) + 1; } renderHours(); if (r.key) await savePicks(); }
+  $("hrBack").addEventListener("click", async () => { [...S.hrPicks.entries()].forEach(([k, v]) => { if (v === "x") S.hrPicks.delete(k); }); await savePicks(); S.hrs = []; S.hrFiles = []; S.hrDropped = 0; renderHours(); await autoLoad(["hours"]); });
+  async function hrPick(r, tz) {
+    const old = r.tz; r.tz = tz || null; r.how = tz ? "manual" : null; r.approved = null; r.detached = !tz;
+    if (r.key) { S.hrPicks.set(r.key, tz || (old ? "!" + old : "-")); if (caps.db) { try { await caps.db.doc("meta/hoursPick").set({ list: [...S.hrPicks.entries()].map(([k, v]) => ({ k, tz: v })) }); } catch (e) { say($("hrMsg"), "warn", "הבחירה לא נשמרה לפעם הבאה. היא תקפה רק עד שסוגרים את הדף."); } } }
+    if (old && old !== tz) { // forget what tied this report to the wrong worker, so it is not repeated next month
+      let ch = false; r.lines.forEach(l => { const k = Hours.lineKey(l); if (S.hrAlias[k] === old) { delete S.hrAlias[k]; ch = true; } });
+      if (ch && caps.db) { try { await caps.db.doc("meta/hoursAlias").set({ by: S.hrAlias }); } catch (e) {} } }
+    if (tz && r.lines.length) { // remember what set this report apart, so next month it is found without asking
+      const all = S.hrs.map(x => x.lines), head = new Set(r.lines.slice(0, 3).map(Hours.lineKey)), mine = (Hours.uniqueLines(all)[S.hrs.indexOf(r)] || []).filter(k => head.has(k)); // only the heading lines can name the worker; a table caption must never be remembered as someone's name
+      if (S.hrs.length > 1 && mine.length && mine.length <= 3) { mine.forEach(k => { S.hrAlias[k] = tz; }); if (caps.db) { try { await caps.db.doc("meta/hoursAlias").set({ by: S.hrAlias }); } catch (e) {} } }
+    }
+    S.hrs = Hours.regroup(S.hrs); renderHours();
+  }
+  // חלון הצצה: מציג את העמודים של תלוש או דוח שעות, כדי לוודא שהם של העובד הנכון
+  // remembers which button opened the window, so "next" and "previous" walk the table without closing it
+  document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("#slipBody button.pill[title^='לחץ כדי לראות']"); if (b) S.pvBtn = b; }, true);
+  const pvList = () => [...document.querySelectorAll("#slipBody tr:not([hidden]) button.pill[title^='לחץ כדי לראות']")];
+  function pvNavUpd() { const l = pvList(), i = l.indexOf(S.pvBtn); $("pvNav").hidden = i < 0 || l.length < 2; $("pvPos").textContent = i < 0 ? "" : (i + 1) + " מתוך " + l.length; $("pvPrev").disabled = i <= 0; $("pvNext").disabled = i < 0 || i >= l.length - 1; }
+  const pvGo = d => { const l = pvList(), i = l.indexOf(S.pvBtn); if (i >= 0 && l[i + d]) l[i + d].click(); };
+  const pvZoom = z => { S.pvZ = Math.max(1, Math.min(4, z)); $("pvBody").style.setProperty("--pz", S.pvZ); $("pvOut").disabled = S.pvZ <= 1; $("pvIn").disabled = S.pvZ >= 4; };
+  async function preview(bytes, pages, title) {
+    const pv = $("pv"), body = $("pvBody"), tok = S.pvTok = (S.pvTok || 0) + 1, was = pv.open; $("pvTitle").textContent = title; body.replaceChildren(el("p", { class: "note", text: "טוען…" })); if (!pv.open) pv.showModal();
+    pvZoom(was ? S.pvZ || 1 : 1); pvNavUpd(); body.scrollTop = 0; // the enlargement stays while moving between workers
+    try {
+      const CDN = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";
+      const doc = await pdfjsLib.getDocument({ data: bytes.slice(), cMapUrl: CDN + "cmaps/", cMapPacked: true, standardFontDataUrl: CDN + "standard_fonts/" }).promise; if (tok !== S.pvTok) return; body.replaceChildren();
+      for (const i of pages) { const page = await doc.getPage(i + 1), base = page.getViewport({ scale: 1 });
+        // drawn sharp enough to stay readable when enlarged on a phone
+        const cssW = Math.min(900, (body.clientWidth || 900) - 16), px = Math.min(1800, Math.max(1400, cssW * Math.max(1.5, Math.min(2, window.devicePixelRatio || 1))));
+        const vp = page.getViewport({ scale: px / base.width });
+        const c = el("canvas"); c.width = vp.width; c.height = vp.height; if (tok !== S.pvTok) return; body.append(c); await page.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise; }
+    } catch (e) { if (tok === S.pvTok) body.replaceChildren(el("p", { class: "msg crit", text: "לא הצלחתי להציג את הקובץ. אפשר להוריד אותו ולפתוח במחשב." })); }
+  }
+  $("pvX").addEventListener("click", () => $("pv").close());
+  $("pvIn").addEventListener("click", () => pvZoom((S.pvZ || 1) + .75));
+  $("pvOut").addEventListener("click", () => pvZoom((S.pvZ || 1) - .75));
+  $("pvNext").addEventListener("click", () => pvGo(1));
+  $("pvPrev").addEventListener("click", () => pvGo(-1));
+  $("pvBody").addEventListener("dblclick", () => pvZoom(S.pvZ > 1 ? 1 : 2.5));
+  $("pv").addEventListener("click", e => { if (e.target === $("pv")) $("pv").close(); });
+  function renderHours() { $("hrBox").hidden = !S.hrs.length; renderSlips(); }
+  function hrAsk(list, again) {
+    $("dlgTitle").textContent = list.length === 1 ? (again ? "לשלוח שוב את דוח השעות של " : "לשלוח את דוח השעות של ") + hrName(list[0]) + "?" : "לשלוח " + list.length + " דוחות שעות בוואטסאפ?";
+    $("dlgText").textContent = "כל עובד יקבל רק את דוח השעות שלו לחודש " + monthLabel() + ", מהוואטסאפ שלך. עבור על השמות והמספרים: אי אפשר לבטל הודעה שנשלחה.";
+    $("dlgList").replaceChildren(...list.map(r => el("li", null, hrName(r) + " · " + hrPg(r) + " ", el("span", { text: Logic.showPhone(hrStatus(r).phone) }))));
+    $("dlgYes").textContent = "שלח";
+    dlg.onclose = () => { if (dlg.returnValue === "yes") sendHours(list); };
+    dlg.returnValue = ""; dlg.showModal();
+  }
+  async function sendHours(list) {
+    const msg = $("hrSendMsg");
+    if (!caps.mcp) { say(msg, "crit", WA_TEXT.not_granted); return; }
+    S.hrSending = true; let ok = 0, bad = 0, stop = null, lastErr = ""; const gone = new Set();
+    for (let i = 0; i < list.length; i++) {
+      const r = list[i], st = hrStatus(r); if (!st.phone) continue;
+      const was = S.sent.get(hrSentKey(r)) || {};
+      if (gone.has(r)) continue; // already went out a moment ago, together with another page of the same worker
+      const slip = r.pages && !was.wa ? slipFor(r.tz) : null, rows = slip ? hrFor(r.tz) : [];
+      if (slip && !rows.includes(r)) rows.push(r);
+      r.wa = "sending"; renderHours();
+      try {
+        const content = b64(slip ? await comboBytes(slip, rows) : await hrBytes(r));
+        if (content.length > 900000) throw { code: "too_big", message: "הקובץ גדול מדי" };
+        await waCall("whatsapp_send_file_by_upload", { chat_id: st.phone + "@c.us", file_base64: content, filename: slip ? comboName(slip) : hrFileName(r), caption: slip ? messageFor(slip) + COMBO_NOTE : hrMessage(r) }, { cache: false });
+        r.wa = null; ok++; (slip ? rows : [r]).forEach(x => gone.add(x)); await markSent({ tz: r.tz }, Object.assign({ hrs: true, hrsAt: Date.now(), hrsTo: st.phone }, slip ? { wa: true, waAt: Date.now(), waTo: st.phone } : {}));
+        await sendThanks(r.tz, st.phone);
+      } catch (e) {
+        const c = e && e.code;
+        if (c === "server_unavailable" || c === "upstream_error" || c === "cancelled") { r.wa = "unknown"; bad++; }
+        else { r.wa = "error"; bad++; lastErr = (e && e.message) || ""; if (c !== "tool_error" && c !== "too_big") { stop = e; break; } }
+      }
+      renderHours();
+      if (i < list.length - 1) await sleep(4000 + Math.random() * 3000);
+    }
+    S.hrSending = false; renderHours();
+    say(msg, stop ? "crit" : bad ? "warn" : "good",
+      stop ? "השליחה נעצרה: " + (WA_TEXT[stop.code] || ("GREEN-API החזיר שגיאה: " + (stop.message || "לא ידועה"))) + " נשלחו " + ok + " דוחות עד עכשיו."
+           : "נשלחו " + ok + " דוחות שעות בוואטסאפ" + (bad ? ", " + bad + " לא הושלמו" + (lastErr ? " (" + lastErr.slice(0, 160) + ")" : "") + ". לפני ששולחים שוב, בדוק בוואטסאפ מה כבר נשלח." : "."));
+  }
+  (() => {
+    const drop = $("hrDrop"), inp = $("hrFile");
+    drop.addEventListener("click", () => inp.click());
+    drop.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); inp.click(); } });
+    inp.addEventListener("change", () => { const f = [...inp.files]; inp.value = ""; readHours(f); });
+    drop.addEventListener("dragover", e => { e.preventDefault(); drop.classList.add("over"); });
+    drop.addEventListener("dragleave", () => drop.classList.remove("over"));
+    drop.addEventListener("drop", e => { e.preventDefault(); drop.classList.remove("over"); readHours([...e.dataTransfer.files]); });
+    $("hrReset").addEventListener("click", () => { S.hrs = []; S.hrFiles = []; renderHours(); say($("hrMsg"), "", ""); say($("hrSendMsg"), "", ""); });
+    $("hrTmpl").addEventListener("change", renderHours);
+  })();
+
+  // ---------- כל העובדים: כל התקופה ----------
+  // an index of who has a payslip in which month, read once from the saved payslip files and kept in the cloud (slipIndex/<month>); a month is read again only when its files change
+  (() => {
+    const W = $("allW"), A = { months: new Map(), people: new Map(), docs: new Map(), sent: new Map(), busy: false, built: false };
+    const ymL = ym => { const [y, m] = String(ym).split("-"); return (+m) + "/" + y; };
+    const getBytes = async f => { const r = await fetch("/_blob/" + encodeURIComponent(f.assetId)); if (!r.ok) throw new Error("file"); return new Uint8Array(await r.arrayBuffer()); };
+    const slipFiles = () => { const by = new Map(); for (const [key, f] of S.files) { if ((f.kind && f.kind !== "slips") || !/^\d{4}-\d{2}$/.test(f.month || "")) continue; if (!by.has(f.month)) by.set(f.month, []); by.get(f.month).push([key, f]); } return by; };
+    async function readMonth(list) {
+      const people = {};
+      for (const [key, f] of list.slice().sort((a, b) => (a[1].uploadedAt || 0) - (b[1].uploadedAt || 0))) { // newest file wins for a worker
+        const doc = await pdfjsLib.getDocument({ data: await getBytes(f) }).promise, pages = [];
+        for (let n = 1; n <= doc.numPages; n++) { const tc = await (await doc.getPage(n)).getTextContent(); pages.push(Logic.parsePage(tc.items.map(i => ({ str: i.str, x: i.transform[4], y: i.transform[5] })))); }
+        Logic.groupSlips(pages).forEach(sl => { if (sl.tz) people[sl.tz] = { n: sl.name || "", k: key, p: sl.pages }; });
+        try { doc.destroy(); } catch (e) {}
+      }
+      return people;
+    }
+    async function build(force) {
+      if (A.busy) return; A.busy = true; $("awRe").disabled = true;
+      const msg = $("awMsg");
+      try {
+        const by = slipFiles(), yms = [...by.keys()].sort(), cached = new Map();
+        if (caps.db && !force) { try { (await caps.db.collection("slipIndex").limit(500).get()).docs.forEach(d => cached.set(d.id, d.data() || {})); } catch (e) {} }
+        if (caps.db) { try { (await caps.db.collection("sentAll").limit(1000).get()).docs.forEach(d => A.sent.set(d.id, Object.assign({}, d.data()))); } catch (e) {} }
+        A.months = new Map(); let done = 0; const failed = [];
+        for (const ym of yms) {
+          const sig = by.get(ym).map(x => x[0]).sort().join(","), c = cached.get(ym);
+          if (c && c.sig === sig && c.people) A.months.set(ym, c.people);
+          else {
+            say(msg, "info", "קורא את התלושים של " + ymL(ym) + " (" + (done + 1) + " מתוך " + yms.length + " חודשים)…");
+            try { const people = await readMonth(by.get(ym)); A.months.set(ym, people); if (caps.db) { try { await caps.db.doc("slipIndex/" + ym).set({ sig, people, at: Date.now() }); } catch (e) {} } }
+            catch (e) { failed.push(ymL(ym)); }
+          }
+          done++;
+        }
+        A.people = new Map();
+        for (const [ym, people] of [...A.months].sort((a, b) => a[0] < b[0] ? -1 : 1)) for (const tz in people) {
+          if (!A.people.has(tz)) A.people.set(tz, { tz, name: "", months: [] });
+          const p = A.people.get(tz); p.months.push(ym); if (people[tz].n) p.name = people[tz].n; // the name as written on the latest payslip
+        }
+        A.built = true;
+        say(msg, failed.length ? "warn" : "", failed.length ? "לא הצלחתי לקרוא את החודשים: " + failed.join(", ") + ". שאר החודשים מוצגים." : "");
+        if (!yms.length) say(msg, "info", "אין עדיין קובצי תלושים שמורים במחשב.");
+      } catch (e) { say(msg, "crit", "לא הצלחתי לבנות את רשימת העובדים. נסה \"סנכרן מחדש\"."); }
+      A.busy = false; $("awRe").disabled = false; render();
+    }
+    const nameOf = p => { const w = S.roster.get(p.tz); return (w && !w.removed && w.name) || p.name || "עובד"; };
+    const phoneOf = p => { const w = S.roster.get(p.tz); return w && !w.removed ? (w.phone || null) : null; };
+    const spanOf = p => { const [y1, m1] = p.months[0].split("-").map(Number), [y2, m2] = p.months[p.months.length - 1].split("-").map(Number); return (y2 - y1) * 12 + (m2 - m1) + 1; };
+    const fileName = (p, part, parts) => ("תלושי שכר - " + nameOf(p) + " - " + ymL(p.months[0]).replace("/", "-") + " עד " + ymL(p.months[p.months.length - 1]).replace("/", "-") + (parts > 1 ? " - חלק " + part : "")).replace(/[\\/:*?"<>|]/g, " ") + ".pdf";
+    async function srcDoc(key) {
+      if (!A.docs.has(key)) { const f = S.files.get(key); if (!f) throw new Error("file"); A.docs.set(key, await PDFLib.PDFDocument.load(await getBytes(f))); }
+      return A.docs.get(key);
+    }
+    async function pdfOf(p, months) {
+      const out = await PDFLib.PDFDocument.create();
+      for (const ym of months) { const r = (A.months.get(ym) || {})[p.tz]; if (!r) continue; (await out.copyPages(await srcDoc(r.k), r.p)).forEach(pg => out.addPage(pg)); }
+      return await out.save();
+    }
+    // one file when it fits in a WhatsApp upload; otherwise split by months into as few files as needed
+    async function partsOf(p, months) {
+      const bytes = await pdfOf(p, months);
+      if (bytes.length <= 640000 || months.length < 2) return [bytes];
+      const h = Math.ceil(months.length / 2);
+      return [...await partsOf(p, months.slice(0, h)), ...await partsOf(p, months.slice(h))];
+    }
+    function render() {
+      const list = $("awList"), q = ($("awQ").value || "").trim().toLowerCase();
+      const all = [...A.people.values()].sort((a, b) => (b.months[b.months.length - 1] < a.months[a.months.length - 1] ? -1 : b.months[b.months.length - 1] > a.months[a.months.length - 1] ? 1 : 0) || nameOf(a).localeCompare(nameOf(b), "he"));
+      const yms = [...A.months.keys()].sort(), last = yms[yms.length - 1];
+      const tile = (n, t) => el("div", { class: "tile" }, el("b", { text: String(n) }), el("span", { text: t }));
+      $("awTiles").replaceChildren(...(A.built ? [tile(all.length, "עובדים בכל התקופה"), tile(all.filter(p => p.months[p.months.length - 1] === last).length, "פעילים ב-" + (last ? ymL(last) : "")), tile(yms.length, "חודשים" + (yms.length ? " · " + ymL(yms[0]) + " עד " + ymL(last) : "")), tile(all.reduce((s, p) => s + p.months.length, 0), "תלושים בסך הכול")] : []));
+      const rows = all.filter(p => !q || hasQ(nameOf(p) + " " + p.name + " " + p.tz + " " + Logic.showPhone(phoneOf(p)), q));
+      list.replaceChildren(...rows.map(p => {
+        const n = p.months.length, span = spanOf(p), sent = A.sent.get(p.tz), active = p.months[n - 1] === last;
+        const pin = el("input", { type: "tel", inputmode: "tel", placeholder: "05X-XXXXXXX", "aria-label": "טלפון של " + nameOf(p) }); pin.value = Logic.showPhone(phoneOf(p));
+        pin.addEventListener("change", async () => {
+          const v = pin.value.trim(), norm = Logic.normPhone(v);
+          if (v && !norm) { pin.setCustomValidity("מספר נייד לא תקין"); pin.reportValidity(); return; }
+          pin.setCustomValidity(""); const w = S.roster.get(p.tz);
+          await saveWorker(p.tz, Object.assign({ name: p.name, source: "manual" }, w || {}, { phone: norm, phoneEdited: true, removed: false }));
+          renderRoster(); renderSlips(); render();
+        });
+        const send = el("button", { type: "button", class: "small primary", text: sent ? "שלח שוב" : "שלח את כל התלושים", disabled: !caps.mcp || A.sending || !phoneOf(p) });
+        if (!phoneOf(p)) send.title = "הזן טלפון כדי לשלוח"; else if (!caps.mcp) send.title = WA_TEXT.not_granted;
+        send.addEventListener("click", () => ask(p));
+        const dl = el("button", { type: "button", class: "small", text: "הורד", disabled: !caps.dl || A.sending });
+        dl.addEventListener("click", async () => { dl.disabled = true; try { await caps.dl.save({ filename: fileName(p, 1, 1), data: new Blob([await pdfOf(p, p.months)], { type: "application/pdf" }) }); } catch (e) { say($("awMsg"), "warn", "לא הצלחתי להכין את הקובץ של " + nameOf(p) + "."); } dl.disabled = false; });
+        return el("div", { class: "aw" },
+          el("div", { class: "nm" }, nameOf(p), el("small", { text: p.tz })),
+          el("div", { class: "per" }, ymL(p.months[0]) + (n > 1 ? " עד " + ymL(p.months[n - 1]) : ""), el("small", { text: (n === 1 ? "חודש אחד" : n + " חודשים") + (n < span ? " · לא רצוף, מתוך " + span : "") + (active ? " · פעיל" : "") })),
+          el("div", null, pin),
+          el("div", { class: "acts" }, send, dl, sent ? el("span", { class: "snt", text: "נשלח לאחרונה בתאריך " + new Date(sent.at).toLocaleDateString("he-IL") + (sent.unsure ? " (לא אושר שהגיע)" : "") }) : null));
+      }));
+      if (A.built && !rows.length && all.length) list.append(el("p", { class: "note", text: "אין עובד שמתאים לחיפוש." }));
+    }
+    function ask(p) {
+      const dlg = $("dlg"), n = p.months.length, phone = phoneOf(p); if (!phone) return;
+      $("dlgTitle").textContent = "לשלוח ל" + nameOf(p) + " את כל התלושים?";
+      $("dlgText").textContent = "יישלחו עכשיו מהוואטסאפ שלך " + n + " תלושים, " + ymL(p.months[0]) + " עד " + ymL(p.months[n - 1]) + ", בקובץ אחד מסודר לפי חודשים (קובץ גדול מתחלק לכמה חלקים). אי אפשר לבטל הודעה שנשלחה.";
+      $("dlgList").replaceChildren(el("li", null, nameOf(p) + " · " + p.tz + " ", el("span", { text: Logic.showPhone(phone) })));
+      $("dlgYes").textContent = "שלח";
+      dlg.onclose = async () => { if (dlg.returnValue !== "yes") return; await sendAll(p); };
+      dlg.returnValue = ""; dlg.showModal();
+    }
+    async function mark(p, phone, unsure) {
+      const n = p.months.length, rec = { at: Date.now(), to: phone, n, first: p.months[0], last: p.months[n - 1] }; if (unsure) rec.unsure = true;
+      A.sent.set(p.tz, rec); if (!caps.db) return false;
+      for (let i = 0; i < 2; i++) { try { await caps.db.doc("sentAll/" + p.tz).set(rec); return true; } catch (e) { await sleep(800); } }
+      return false;
+    }
+    async function sendAll(p) {
+      const msg = $("awMsg"), phone = phoneOf(p), n = p.months.length;
+      if (!caps.mcp) { say(msg, "crit", WA_TEXT.not_granted); return; }
+      if (!phone || A.sending) return;
+      A.sending = true; render(); say(msg, "info", "מכין את התלושים של " + nameOf(p) + "…");
+      let okParts = 0;
+      try {
+        const parts = await partsOf(p, p.months);
+        for (let i = 0; i < parts.length; i++) {
+          const content = b64(parts[i]);
+          if (content.length > 900000) throw { code: "too_big", message: "הקובץ גדול מדי" };
+          say(msg, "info", "שולח ל" + nameOf(p) + (parts.length > 1 ? " חלק " + (i + 1) + " מתוך " + parts.length : "") + "…");
+          const cap = i === 0 ? "שלום " + nameOf(p) + ", מצורפים כל תלושי השכר שלך" + (n > 1 ? " לחודשים " + ymL(p.months[0]) + " עד " + ymL(p.months[n - 1]) : " לחודש " + ymL(p.months[0])) + " (" + n + " תלושים)" + (parts.length > 1 ? ", ב-" + parts.length + " קבצים" : "") + ".\nש.ז האחים זוהיר פרוייקטים בע\"מ" : "המשך התלושים, חלק " + (i + 1) + " מתוך " + parts.length;
+          await waCall("whatsapp_send_file_by_upload", { chat_id: phone + "@c.us", file_base64: content, filename: fileName(p, i + 1, parts.length), caption: cap }, { cache: false });
+          okParts++;
+          if (i < parts.length - 1) await sleep(4000 + Math.random() * 2000);
+        }
+        const saved = await mark(p, phone, false);
+        say(msg, saved ? "good" : "warn", "נשלחו ל" + nameOf(p) + " " + n + " תלושים (" + Logic.showPhone(phone) + ")." + (saved ? "" : " תאריך השליחה לא נשמר לפעם הבאה."));
+      } catch (e) {
+        const c = e && e.code;
+        if (c === "server_unavailable" || c === "upstream_error" || c === "cancelled" || okParts) await mark(p, phone, true);
+        say(msg, c === "server_unavailable" || c === "upstream_error" || c === "cancelled" ? "warn" : "crit",
+          c === "server_unavailable" || c === "upstream_error" || c === "cancelled" ? "לא ברור אם ההודעה ל" + nameOf(p) + " יצאה. בדוק בוואטסאפ לפני ששולחים שוב." + (okParts ? " " + okParts + " חלקים כבר נשלחו." : "")
+          : "השליחה ל" + nameOf(p) + " נכשלה: " + (WA_TEXT[c] || (e && e.message) || "שגיאה לא ידועה") + (okParts ? " " + okParts + " חלקים כבר נשלחו." : ""));
+      }
+      A.sending = false; render();
+    }
+    $("allBtn").addEventListener("click", () => { if (!W.open) W.showModal(); render(); build(false); });
+    $("awX").addEventListener("click", () => W.close());
+    $("awRe").addEventListener("click", () => build(true));
+    $("awQ").addEventListener("input", render);
+  })();
+
+
+  // ---------- תזכורת למקבלי צ'קים ----------
+  (() => {
+    const btn = $("chqRemind"); if (!btn) return;
+    const PLACE = "אלפורקאן 11, רהט", WAZE = "https://waze.com/ul?ll=31.398114,34.770362&navigate=yes";
+    const C = { busy: false, sent: {}, ym: "" };
+    const ymText = ym => { const [y, m] = String(ym || "").split("-"); return m ? (+m) + "/" + y : ""; };
+    const textFor = (name, ym) => "שלום " + name + ",\nהצ'ק של משכורת חודש " + ymText(ym) + " מוכן ומחכה לך.\n\n📍 " + PLACE + "\nניווט בוויז: " + WAZE + "\n\nחלוקת הצ'קים עד השעה 17:00.\nמי שמגיע אחרי 17:00 יקבל את הצ'ק רק ביום העסקים הבא.\n\nש.ז האחים זוהיר פרוייקטים";
+    async function loadSent(ym) { C.sent = {}; C.ym = ym; if (!caps.db || !ym) return; try { const d = await caps.db.doc("chqRemind/" + ym).get(); if (d.exists) C.sent = Object.assign({}, (d.data() || {}).by); } catch (e) {} }
+    async function saveSent(ym) { if (!caps.db) return false; for (let i = 0; i < 2; i++) { try { await caps.db.doc("chqRemind/" + ym).set({ by: C.sent }); return true; } catch (e) { await sleep(800); } } return false; }
+    function people() {
+      const seen = new Set(), out = [];
+      S.slips.forEach(sl => {
+        if (!sl.tz || !S.cheque[sl.tz] || seen.has(sl.tz)) return;
+        const br = S.bankRes ? S.bankRes.get(sl.i) : null; if (br && ["ok", "sent", "diff"].includes(br.st)) return; // הועבר בבנק החודש: לא מחכה לו צ'ק
+        seen.add(sl.tz); out.push({ tz: sl.tz, name: dispName(sl), phone: statusOf(sl).phone || null });
+      });
+      return out;
+    }
+    async function render() {
+      const ym = monthIn.value, box = $("chqBox"), body = $("chqBody"), tx = $("chqText"); if (!box) return;
+      if (C.ym !== ym) await loadSent(ym);
+      const all = people();
+      box.hidden = !all.length; tx.hidden = !all.length; btn.disabled = C.busy || !all.length;
+      if (!all.length) { say($("chqMsg"), "info", S.slips.length ? "אין בחודש הזה עובד שמסומן כמקבל צ'ק. מסמנים בעמודה \"צ'ק\" בלשונית הבנק." : "אין תלושים בחודש שנבחר. בחר חודש שיש בו תלושים."); C.note = true; return; }
+      if (C.note) { say($("chqMsg"), "", ""); C.note = false; }
+      body.replaceChildren(...all.map(p => el("tr", null, el("td", { text: p.name }), el("td", { text: p.phone ? Logic.showPhone(p.phone) : "חסר טלפון" }), el("td", { text: C.sent[p.tz] ? "נשלחה ב-" + new Date(C.sent[p.tz]).toLocaleDateString("he-IL") : p.phone ? "עוד לא נשלחה" : "לא תישלח" }))));
+      tx.textContent = "נוסח ההודעה:\n\n" + textFor("(שם העובד)", ym);
+    }
+    window.renderChq = () => { render().catch(() => {}); };
+    btn.addEventListener("click", async () => {
+      const msg = $("chqMsg"), ym = monthIn.value;
+      if (C.busy) return;
+      if (!caps.mcp) { say(msg, "crit", WA_TEXT.not_granted); return; }
+      if (!S.slips.length) { say(msg, "warn", "אין תלושים בחודש שנבחר. בחר חודש שיש בו תלושים."); return; }
+      const all = people();
+      if (!all.length) { say(msg, "warn", "אין בחודש הזה עובד שמסומן כמקבל צ'ק. מסמנים בעמודה \"צ'ק\" בטבלה למטה."); return; }
+      if (C.ym !== ym) await loadSent(ym);
+      const withPhone = all.filter(p => p.phone), fresh = withPhone.filter(p => !C.sent[p.tz]), again = !fresh.length, list = again ? withPhone : fresh;
+      if (!list.length) { say(msg, "warn", "לאף אחד ממקבלי הצ'קים אין טלפון ברשימת העובדים. הזן טלפון בלשונית העובדים."); return; }
+      const dlg = $("dlg");
+      $("dlgTitle").textContent = again ? "לשלוח שוב תזכורת ל-" + list.length + " מקבלי צ'קים?" : "לשלוח תזכורת ל-" + list.length + " מקבלי צ'קים?";
+      $("dlgText").textContent = "ההודעה תישלח עכשיו מהוואטסאפ שלך, לכל אחד בנפרד. אי אפשר לבטל הודעה שנשלחה.\n\n" + textFor("(שם העובד)", ym);
+      $("dlgText").style.whiteSpace = "pre-wrap"; $("dlgText").style.overflowWrap = "anywhere";
+      $("dlgList").replaceChildren(...all.map(p => el("li", null, p.name + " ", el("span", { text: !p.phone ? "חסר טלפון, לא יישלח" : C.sent[p.tz] ? (again ? "נשלחה כבר ב-" : "דילוג, נשלחה ב-") + new Date(C.sent[p.tz]).toLocaleDateString("he-IL") : Logic.showPhone(p.phone) }))));
+      $("dlgYes").textContent = "שלח";
+      dlg.onclose = async () => { $("dlgText").style.whiteSpace = ""; if (dlg.returnValue !== "yes") return; await run(list, ym, all.length - withPhone.length); };
+      dlg.returnValue = ""; dlg.showModal();
+    });
+    async function run(list, ym, noPhone) {
+      const msg = $("chqMsg"); C.busy = true; btn.disabled = true;
+      let ok = 0, unsure = 0, stop = null; const failed = [];
+      for (let i = 0; i < list.length; i++) {
+        const p = list[i];
+        say(msg, "info", "שולח תזכורת " + (i + 1) + " מתוך " + list.length + "…");
+        try {
+          await waCall("whatsapp_send_message", { chat_id: p.phone + "@c.us", message: textFor(p.name, ym), link_preview: false }, { cache: false });
+          ok++; C.sent[p.tz] = Date.now();
+        } catch (e) {
+          const c = e && e.code;
+          if (["wa_unlinked", "needs_reauth", "server_not_connected", "not_in_manifest", "selection_required", "blocked_by_policy", "declined"].includes(c)) { stop = e; break; }
+          if (c === "server_unavailable" || c === "upstream_error" || c === "cancelled") { unsure++; C.sent[p.tz] = Date.now(); failed.push(p.name + " (לא ברור אם יצאה)"); } // לא שולחים פעמיים
+          else failed.push(p.name);
+        }
+        if (i < list.length - 1) await sleep(1200);
+      }
+      const saved = ok + unsure ? await saveSent(ym) : true;
+      C.busy = false; btn.disabled = false;
+      const tail = (failed.length ? " לא נשלחה ל: " + failed.join(", ") + "." : "") + (noPhone ? " " + noPhone + " בלי טלפון, לא נשלח להם." : "") + (saved ? "" : " הרישום של מי שקיבל לא נשמר, אז בפעם הבאה הכלי לא ידע לדלג עליהם.");
+      if (stop) say(msg, "crit", "השליחה נעצרה: " + (WA_TEXT[stop.code] || ("GREEN-API החזיר שגיאה: " + (stop.message || "לא ידועה"))) + " נשלחו " + ok + " תזכורות עד עכשיו." + tail);
+      else say(msg, failed.length ? "warn" : "good", "נשלחו " + ok + " תזכורות למקבלי צ'קים." + tail);
+      C.note = false; await render();
+    }
+  })();
+
+  // ---------- אתחול ----------
+  (async () => {
+    renderRoster();
+    [caps.db, caps.mcp, caps.dl, caps.assets] = await Promise.all([useCap("db"), useCap("mcp"), useCap("downloads"), useCap("assets")]);
+    caps.ready = true;
+    $("conn").replaceChildren(...[["שמירה במחשב", !!(caps.db && caps.assets)], ["וואטסאפ ומייל", !!caps.mcp]].map(([t, ok]) => el("span", { class: "cchip " + (ok ? "ok" : "no"), title: ok ? "זמין" : "לא זמין בתצוגה הזו. פתח את הדף מתוך Claude." }, t + (ok ? "" : " – לא זמין"))));
+    await loadRoster(); await loadFiles(); await loadCheque(); await loadBankLinks(); await loadNets();
+    if (!caps.mcp) say($("rosterMsg"), "warn", "החיבור לג'ימייל לא זמין בתצוגה הזו. פתח את הדף מתוך Claude כדי למשוך את טופסי ה-101 ולשלוח מיילים. את הטלפונים אפשר להזין ידנית בטבלה.");
+    renderSlips(); renderFiles();
+    await autoLoad(["slips", "bank", "hours"]);
+  })();
+})();
+</script>
+<script>
+(() => { // מד השלבים בראש הדף
+  const st = document.getElementById("steps"); if (!st) return;
+  const q = id => document.getElementById(id), b = [...st.querySelectorAll("button[data-go]")];
+  const upd = () => {
+    const open3 = !q("matchSec").hidden, file = open3 && !q("resetBtn").hidden, bank = !q("bankBox").hidden || !q("bankExtraBox").hidden;
+    const done = [file, !q("rosterBox").hidden, false, bank];
+    b.forEach((x, i) => x.classList.toggle("done", !!done[i]));
+    q("drop").classList.toggle("has", file); q("bankDrop").classList.toggle("has", !q("bankBox").hidden || !q("bankExtraBox").hidden); q("hrDrop").classList.toggle("has", !q("hrBox").hidden);
+    b[2].classList.toggle("wait", !open3);
+    const empty = q("tabEmpty"); if (empty) { const need = cur === "match" && !open3; if (empty.hidden !== !need) empty.hidden = !need; if (need && !empty.textContent) empty.textContent = "אין עדיין תלושים לחודש הזה. העלה קובץ תלושים בלשונית \"קבצים\", או בחר חודש אחר למעלה."; }
+  };
+  let cur = "file";
+  const show = (name, keep) => {
+    if (!b.some(x => x.dataset.tab === name)) name = "file";
+    cur = name;
+    document.querySelectorAll(".wrap>section[data-tab]").forEach(sec => sec.classList.toggle("tabhide", sec.dataset.tab !== name));
+    const sub = document.querySelector(".wrap>.sub"); if (sub) sub.classList.toggle("tabhide", name !== "file");
+    b.forEach(x => { const on = x.dataset.tab === name; x.classList.toggle("cur", on); if (on) x.setAttribute("aria-current", "page"); else x.removeAttribute("aria-current"); });
+    try { sessionStorage.setItem("tab", name); } catch (e) {}
+    if (name === "chq" && window.renderChq) window.renderChq();
+    upd(); if (!keep) window.scrollTo({ top: 0 });
+  };
+  window.goTab = show;
+  const bu = q("bankUp"); if (bu) bu.addEventListener("click", () => q("bankFile").click());
+  st.addEventListener("click", e => { const x = e.target.closest("button[data-tab]"); if (x) show(x.dataset.tab); });
+  let first = "file"; try { first = sessionStorage.getItem("tab") || "file"; } catch (e) {}
+  show(first, true);
+  new MutationObserver(upd).observe(document.body, { subtree: true, attributes: true, attributeFilter: ["hidden"] }); upd();
+})();
+</script>
+</body>
+</html>

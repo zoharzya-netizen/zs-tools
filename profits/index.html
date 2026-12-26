@@ -1,0 +1,1818 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#00182B">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="רווח והפסד">
+<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
+<link rel="manifest" href="./manifest.json">
+<script src="../zs-cloud-bridge.js" data-tool="profits" data-title="רווח והפסד – הסעות"></script>
+<meta charset="utf-8"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="הסעות">
+<title>רווח והפסד – הסעות ולוגיסטיקה</title>
+<meta name="claude:search" content="כלי רווח והפסד לעסק הסעות ולוגיסטיקה: הכנסות לפי לקוח וקו, יומן ימי עבודה, ואישורי סניפים. מפיק דוחות PDF ושולח במייל או בוואטסאפ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=Rubik:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f1f5f5;--card:#fff;--ink:#0f2a30;--muted:#566e75;--line:#d4dfe1;
+  --brand:#0b7285;--brand-dark:#0d3a44;--gold:#ffd21f;--gold-soft:#dcf0f3;
+  --accent:#0b7285;--accent-soft:#dcf0f3;--shadow:0 1px 2px rgba(15,42,48,.06),0 6px 20px rgba(15,42,48,.05);--display:"Rubik","Heebo",system-ui,sans-serif;--pos:#1A7F45;--pos-soft:#E5F4EB;--neg:#B42318;--neg-soft:#FDECEA;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0b1517;--card:#132226;--ink:#e4eff1;--muted:#8fa6ac;--line:#25393f;--brand-dark:#081f25;--shadow:none;
+  --accent:#45bdd1;--accent-soft:#16343b;--gold-soft:#16343b;--pos:#4ADE80;--pos-soft:#11291B;--neg:#F87171;--neg-soft:#2D1414;
+}}
+*{box-sizing:border-box}
+body{margin:0;font-family:Heebo,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.45}
+header{position:sticky;top:0;z-index:5;background:var(--brand-dark);color:#fff;padding:12px 14px 0}
+header .wave{display:none!important}
+header .wave{position:absolute;left:0;right:0;bottom:-13px;height:14px;display:block;width:100%}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{width:46px;height:46px;border-radius:50%;background:#fff;flex:none;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.logo img{width:100%;height:100%;object-fit:contain}
+.bname{display:flex;flex-direction:column;min-width:0}
+.bname b{font-family:var(--display);font-size:16px;font-weight:800;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bname small{font-size:11px;letter-spacing:.08em;color:#CFE3EA}
+h1{font-size:13px;margin:0;font-weight:500;color:#BFE6F0}
+#savebtn{white-space:nowrap;background:var(--gold);color:#111;border-color:var(--gold);font-weight:700;border-radius:9px;padding:7px 14px}
+header .svst{color:#CFE3EA}header .svst.ok{color:#9BE6B8}header .svst.bad{color:#FFB4A9}
+.tabs{display:flex;gap:6px;margin-top:10px}
+.tab{flex:1;background:none;border:0;padding:10px 4px;font:inherit;font-weight:500;color:#CFE3EA;border-bottom:3px solid transparent;cursor:pointer}
+.tab.on{color:#fff;border-color:var(--gold);font-weight:800}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+main{padding:24px 14px 14px;max-width:980px;margin:0 auto}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.monthbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.monthbar b{font-size:19px;font-family:var(--display)}
+.btn{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:9px;padding:8px 12px;font:inherit;cursor:pointer;transition:border-color .15s}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--brand);color:#fff;border-color:var(--brand)}
+.btn.small{padding:4px 9px;font-size:13px}
+.btn.ghost{border:0;background:none;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow)}
+.kpi .l{font-size:12px;color:var(--muted)}
+.kpi:first-child{background:var(--brand-dark);border-color:transparent}.kpi:first-child .l{color:#CFE3EA}.kpi:first-child .v{color:#fff}
+.kpi .v{font-family:var(--display);font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.kpi.profit.pos{background:var(--pos-soft);border-color:transparent}.kpi.profit.pos .v{color:var(--pos)}
+.kpi.profit.neg{background:var(--neg-soft);border-color:transparent}.kpi.profit.neg .v{color:var(--neg)}
+.group{margin-bottom:16px}
+.ghead{display:flex;justify-content:space-between;align-items:baseline;margin:0 2px 6px}
+.ghead h2{font-family:var(--display);font-size:17px;margin:0;padding-inline-start:8px;border-inline-start:4px solid var(--brand)}
+.ghead span{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px;box-shadow:var(--shadow)}
+.lt{display:flex;justify-content:space-between;gap:8px}
+.lt b{font-weight:700}
+.lt small{color:var(--muted)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+label.f{display:flex;flex-direction:column;font-size:12px;color:var(--muted);gap:3px}
+input,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:7px 9px;width:100%;min-width:0}
+input:focus,select:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;font-size:13px;font-variant-numeric:tabular-nums}
+.nums div{color:var(--muted)}.nums div b{display:block;color:var(--ink);font-size:14px}
+.p-pos{color:var(--pos)!important}.p-neg{color:var(--neg)!important}
+.exp{display:grid;grid-template-columns:1fr 110px 32px;gap:6px;margin-bottom:6px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}
+th,td{padding:8px 6px;text-align:right;border-bottom:1px solid var(--line)}
+th{font-size:12px;color:var(--muted);font-weight:500}
+tr.tot td{font-weight:800;border-top:2px solid var(--ink)}
+.tag{font-size:11px;background:var(--gold-soft);color:var(--brand);padding:1px 6px;border-radius:6px;margin-inline-start:4px}
+.note{font-size:12.5px;color:var(--muted);margin:6px 2px 12px}
+.banner{background:var(--accent-soft);color:var(--ink);border-radius:10px;padding:8px 12px;font-size:13px;margin-bottom:12px}
+.daysbtn{width:100%;text-align:right;border-radius:9px;padding:7px 9px;background:var(--accent-soft);border-color:transparent;color:var(--brand-dark);font-weight:700;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.att{width:100%;font-size:14px}.att th,.att td{padding:5px 8px}.att .c{text-align:center;width:66px}
+.vx{width:46px;height:34px;border-radius:9px;border:1.5px solid var(--line);background:var(--card);font:inherit;font-weight:900;color:var(--brand);cursor:pointer}
+.vx.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.r-hol td{background:var(--neg-soft)}.r-sat td{background:var(--accent-soft)}.r-off td:not(.c){color:var(--muted)}
+.hol,.erev{display:inline-block;margin-inline-start:6px;font-size:11px;padding:0 6px;border-radius:6px;font-weight:700}
+.hol{background:var(--neg-soft);color:var(--neg);border:1px solid var(--neg)}.erev{background:var(--gold-soft);color:var(--brand)}
+.drv{border-top:1px dashed var(--line);margin:4px 0 8px;padding-top:8px}
+.dh{font-size:12.5px;font-weight:700;color:var(--brand-dark);margin-bottom:6px}
+.dcard{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-bottom:6px}
+.dmain{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;padding:0;font:inherit;color:var(--ink);text-align:right;cursor:pointer}
+.ddays{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;font-size:12.5px;color:var(--muted)}
+.ddays input{width:130px;background:var(--card)}
+.dcard .dn{flex:1;display:flex;flex-direction:column;min-width:0}.dcard .dn small{color:var(--muted);font-size:12px}
+.dcard .dsum{margin:0;font-weight:700;color:var(--brand-dark);font-size:12.5px;white-space:nowrap}.dcard .ded{color:var(--muted)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.seg button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 8px;border-radius:14px;border:2px solid var(--line);background:var(--card);font:inherit;font-weight:800;font-size:16px;color:var(--ink);cursor:pointer}
+.seg button small{font-weight:400;font-size:11.5px;color:var(--muted)}
+.seg button.on{border-color:var(--brand);background:var(--accent-soft);color:var(--brand-dark)}
+
+.pcard{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.sl{display:flex;justify-content:space-between;gap:6px;font-size:13px;color:var(--muted);padding:3px 0;font-variant-numeric:tabular-nums}
+.sl b{color:var(--ink)}.sl.tot{border-top:1px solid var(--line);margin-top:4px;padding-top:6px;font-size:14px;color:var(--brand-dark);font-weight:700}
+.sl.tot b{font-size:17px;color:var(--brand-dark)}
+.prow{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.prow:last-of-type{border-bottom:0}.pn{display:flex;flex-direction:column;min-width:0}.pn small{color:var(--muted);font-size:12px}
+.pc{font-variant-numeric:tabular-nums;color:var(--brand-dark)}
+.pseg{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.psplit{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:end}.psplit label{display:flex;flex-direction:column;font-size:12px;color:var(--muted);gap:3px}.psplit div{display:flex;flex-direction:column;font-size:12px;color:var(--muted);padding-bottom:6px}.psplit b{font-size:15px;color:var(--ink)}
+.pseg button{padding:7px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font:inherit;font-weight:700;color:var(--muted);cursor:pointer}
+.pseg button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.grpbtn{width:100%;margin:0 0 8px;background:var(--brand);color:#fff;border-color:var(--brand);font-weight:700}
+.gatt th.ln{text-align:center;font-size:12px;line-height:1.2;border-inline-start:2px solid var(--line)}
+.gatt th.ln small{display:block;font-weight:400;color:var(--muted);font-size:11px}
+.gatt td.c{width:auto;padding:4px 2px}.gatt td.c.first,.gatt th.first{border-inline-start:2px solid var(--line)}
+.gatt .vx{width:34px;height:30px;border-radius:8px}
+.cfg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cfg .full{grid-column:1/-1}
+.svst{font-size:12px;color:var(--muted);white-space:nowrap}.svst.ok{color:var(--pos)}.svst.bad{color:var(--neg)}
+.empty{text-align:center;color:var(--muted);padding:30px 10px}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;align-items:start}
+.dgrid .prow{border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--bg);gap:4px 8px}
+.dgrid .pn b{font-size:14px}.dgrid .pn small{font-size:11.5px}
+.dgrid .pseg{gap:4px}.dgrid .pseg button{padding:5px 2px;font-size:12px;border-radius:8px;white-space:nowrap}
+.dgrid .psplit input{padding:5px 6px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;align-items:start}
+.pgrid .group{min-width:0}
+.pgrid .exp{grid-template-columns:86px 1fr 78px 24px!important;gap:4px;margin-bottom:4px}
+.pgrid .exp input,.pgrid .exp select{padding:5px 6px;font-size:13.5px}
+.pgrid .exp .btn.ghost{padding:2px}
+.apr{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0;padding-top:8px;border-top:1px dashed var(--line)}
+.apr .al{grid-column:1/-1;font-size:12.5px;font-weight:700;color:var(--brand-dark)}
+.apr button{padding:7px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font:inherit;font-weight:700;color:var(--muted);cursor:pointer}
+.apr button.on.y{background:var(--pos-soft);border-color:var(--pos);color:var(--pos)}
+.apr button.on.n{background:var(--neg-soft);border-color:var(--neg);color:var(--neg)}
+.apr label{grid-column:1/-1;display:flex;flex-direction:column;font-size:12px;color:var(--muted);gap:3px}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;align-items:start}
+.lgrid .card{margin:0}
+.lgrid .lt{flex-direction:column;gap:2px}
+.lgrid .dmain{flex-wrap:wrap}
+.lgrid .ddays{flex-direction:column;align-items:stretch}.lgrid .ddays input{width:100%}
+@media (max-width:420px){header .svst{display:none}}
+@media (min-width:640px){.kpis{grid-template-columns:repeat(4,1fr)}.cfg{grid-template-columns:repeat(4,1fr)}}
+.discbtn{margin-top:8px}.discbtn.on{border-color:var(--neg)}.att .xc{background:rgba(95,194,220,.12)}
+  .dtot{margin-top:10px;padding:10px 12px;border:1px solid var(--line,#D6E5EB);border-radius:12px}
+  .dtot .dtp{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0 4px;font-size:14px;font-weight:700}
+  .dtot .dtp span{display:flex;align-items:center;gap:6px}
+  .dtot .dtp input{width:90px;text-align:center}
+
+/* ===== product-style refresh: slate header, wide workspace, quiet cards, state shown by color stripes ===== */
+:root{
+  --bg:#F3F6F7;--card:#FFFFFF;--ink:#0E1C22;--muted:#5A6B73;--line:#DFE6E9;
+  --brand:#0F7C96;--brand-dark:#0B3B49;--accent:#0F7C96;--accent-soft:#E6F3F6;
+  --gold:#5FC2DC;--gold-soft:#E6F3F6;--warn:#B86E0E;
+  --pos:#12804A;--pos-soft:#E4F5EC;--neg:#C0271B;--neg-soft:#FCEBE9;
+  --hd:#0B2F3A;--hd-line:#0B2F3A;--sh:0 1px 2px rgba(14,28,34,.06),0 4px 12px rgba(14,28,34,.04);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  color-scheme:dark;
+  --bg:#0A1216;--card:#111C22;--ink:#E8EEF1;--muted:#93A4AC;--line:#213039;
+  --brand:#1C89A5;--brand-dark:#9BD8E8;--accent:#7CC3DA;--accent-soft:#12303A;
+  --gold:#5FC2DC;--gold-soft:#12303A;--warn:#E5A74A;
+  --pos:#4ADE80;--pos-soft:#0F2A1B;--neg:#F87171;--neg-soft:#2E1515;
+  --hd:#0D181D;--hd-line:#213039;--sh:none;
+}}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0A1216;--card:#111C22;--ink:#E8EEF1;--muted:#93A4AC;--line:#213039;
+  --brand:#1C89A5;--brand-dark:#9BD8E8;--accent:#7CC3DA;--accent-soft:#12303A;
+  --gold:#5FC2DC;--gold-soft:#12303A;--warn:#E5A74A;
+  --pos:#4ADE80;--pos-soft:#0F2A1B;--neg:#F87171;--neg-soft:#2E1515;
+  --hd:#0D181D;--hd-line:#213039;--sh:none;
+}
+body{-webkit-font-smoothing:antialiased;background:var(--bg)}
+::selection{background:var(--accent-soft)}
+header{background:var(--hd);border-bottom:1px solid var(--hd-line);padding:10px 16px}
+header .wave{display:none}
+header>div:first-child,header>.tabs{max-width:1080px;margin-inline:auto}
+.logo{width:44px;height:44px;box-shadow:0 0 0 2px rgba(255,255,255,.22)}
+.bname b{font-size:15px}
+h1{color:#9FC9D6;font-size:12.5px}
+#savebtn{background:#fff;color:#0B3B49;border-color:#fff;border-radius:10px;padding:7px 14px}
+header .svst{font-size:11.5px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.08)}
+header .svst:empty{display:none}
+.tabs{gap:4px;margin-top:10px;padding:3px;border-radius:11px;background:rgba(255,255,255,.08)}
+.tab{border:0;border-radius:8px;padding:7px 4px;color:#C5DCE3;transition:background .15s,color .15s}
+.tab:hover{color:#fff}
+.tab.on{background:#fff;color:#0B3B49;font-weight:700}
+main{max-width:1080px;padding:18px 16px 28px}
+.monthbar{justify-content:center;gap:14px;margin-bottom:16px}
+.monthbar b{min-width:150px;text-align:center;font-size:19px;font-weight:800;letter-spacing:-.01em}
+.btn{border-radius:10px;font-weight:500;transition:background .15s,border-color .15s,filter .15s,transform .05s}
+.btn:hover{border-color:var(--accent)}
+.btn:active{transform:translateY(1px)}
+.btn.primary:hover,.grpbtn:hover{filter:brightness(1.08)}
+.btn.small{border-radius:8px}
+.btn.ghost:hover{color:var(--ink)}
+button:focus-visible,.tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input,select{border-radius:8px;transition:border-color .15s}
+input:hover,select:hover{border-color:var(--accent)}
+.kpis{gap:10px;margin-bottom:20px}
+.kpi{border-radius:14px;padding:13px 16px;box-shadow:var(--sh);border-inline-start:3px solid var(--accent)}
+.kpi .l{font-size:12px;font-weight:500;letter-spacing:.02em;color:var(--muted)}
+.kpi .v{font-size:25px;letter-spacing:-.02em;line-height:1.25}
+.kpi:first-child{background:var(--card);border-color:var(--line);border-inline-start-color:var(--brand)}
+.kpi:first-child .l{color:var(--muted)}.kpi:first-child .v{color:var(--ink)}
+.kpi:nth-child(2){border-inline-start-color:var(--warn)}
+.kpi.profit.pos{border-color:transparent;border-inline-start-color:var(--pos)}
+.kpi.profit.neg{border-color:transparent;border-inline-start-color:var(--neg)}
+.group{margin-bottom:22px}
+.ghead{margin:0 2px 8px}
+.ghead h2{font-size:15px;font-weight:700;border-inline-start:3px solid var(--brand)}
+.card{border-radius:14px;padding:12px 14px;box-shadow:var(--sh);transition:border-color .15s}
+.lgrid .card:hover,.dgrid .prow:hover{border-color:var(--accent)}
+.lt b{font-size:15px}
+.nums{border-top:1px solid var(--line);padding-top:8px;margin-top:8px}
+.nums div{font-size:11.5px}.nums div b{font-size:15px}
+.daysbtn{border-radius:10px}.daysbtn:hover{border-color:var(--accent)}
+.tag{border-radius:999px;padding:1px 8px;color:var(--accent)}
+.vx{color:var(--accent)}.vx.on{color:#fff}
+.banner{border:1px solid var(--line)}
+.note{line-height:1.5}
+th{font-weight:700;letter-spacing:.02em}
+tr[data-act]:hover td{background:var(--accent-soft)}
+.apr button,.pseg button,.seg button{transition:background .15s,border-color .15s,color .15s}
+.apr button:hover,.pseg button:hover,.seg button:hover{border-color:var(--accent)}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;vertical-align:middle;margin-inline-start:4px}
+.pill.ok{background:var(--pos-soft);color:var(--pos)}.pill.bad{background:var(--neg-soft);color:var(--neg)}.pill.wait{color:var(--warn);border:1px solid currentColor}
+.lgrid .card:has(.pill.ok){border-inline-start:3px solid var(--pos)}.lgrid .card:has(.pill.bad){border-inline-start:3px solid var(--neg)}
+.abar{margin-bottom:14px}
+.abh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.abh b{font-size:15px}.abh span{font-size:12.5px;color:var(--muted)}
+.abt{display:flex;height:8px;border-radius:999px;background:var(--line);overflow:hidden;margin:10px 0 8px}.abt i{display:block;height:100%}.abt .y{background:var(--pos)}.abt .n{background:var(--neg)}
+.abs{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}.abs b{color:var(--ink)}
+.gapw{color:var(--warn);font-weight:700}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--muted);border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer;transition:background .15s,border-color .15s}
+.chip:hover{border-color:var(--accent)}.chip b{color:var(--ink)}.chip.on{background:var(--brand);border-color:var(--brand);color:#fff}.chip.on b{color:#fff}
+.group:has(.lgrid:empty){display:none}
+.agap{grid-column:1/-1;font-size:12px;font-weight:700}.agap:empty{display:none}
+.trend{font-size:13px;color:var(--muted);margin:-10px 2px 16px;font-variant-numeric:tabular-nums}.trend:empty{display:none}.trend span{font-weight:700}
+.ybars{margin-bottom:10px}.ybw{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;align-items:end;margin-top:12px}
+.yb{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;background:none;border:0;padding:0;font:inherit;color:var(--muted);cursor:pointer;min-width:0}
+.yb i{display:block;border-radius:5px 5px 2px 2px;background:var(--pos)}.yb.neg i{background:var(--neg)}.yb.fc i{opacity:.4}.yb:hover i{filter:brightness(1.15)}.yb small{font-size:11px;text-align:center}
+.lgrid .drv{margin:4px 0 6px;padding-top:6px}.lgrid .dh{margin-bottom:4px;font-size:12px}
+.lgrid .dcard{padding:5px 8px;margin-bottom:4px;border-radius:10px}
+.lgrid .dmain{gap:2px 6px}
+.lgrid .dcard .dn b{font-size:13.5px}.lgrid .dcard .dn small{font-size:11px;line-height:1.3}
+.lgrid .dcard .dsum{font-size:12px}
+.lgrid .ddays{flex-direction:row;align-items:center;margin-top:4px;font-size:11.5px;gap:6px}
+.lgrid .ddays input{width:96px;flex:none;padding:3px 6px;font-size:12.5px;text-align:center}
+.lgrid .ddays input::placeholder{font-size:10.5px}
+.lgrid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px}
+.lgrid .card{padding:8px 10px}
+.lgrid .lt b{font-size:14px;line-height:1.3}.lgrid .lt small{font-size:11.5px;line-height:1.3}
+.lgrid .fields{margin:5px 0 4px;gap:4px}
+.lgrid .f{gap:2px}.lgrid .f>span{font-size:11px!important}
+.lgrid .daysbtn{padding:4px 8px;font-size:12.5px;border-radius:8px}
+.lgrid .discbtn{margin-top:0}
+.lgrid .drv .btn.small{padding:2px 8px;font-size:12px}
+.lgrid .apr{margin:6px 0 4px;padding-top:6px;gap:4px}
+.lgrid .apr .al{font-size:11.5px}
+.lgrid .apr button{padding:4px;font-size:12.5px;border-radius:8px}
+.lgrid .apr label{font-size:11px}.lgrid .apr input{padding:4px 6px;font-size:13px}
+.lgrid .nums{padding-top:6px;margin-top:6px;gap:2px}.lgrid .nums div{font-size:11px}.lgrid .nums div b{font-size:13.5px}
+.cwrap{display:flex;flex-wrap:wrap;gap:0 16px;align-items:flex-start}
+.cwrap>.group{flex:var(--n,1) 1 calc(var(--n,1)*206px - 6px);min-width:0;max-width:100%}
+.cwrap .lgrid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.cwrap .ghead{flex-wrap:wrap;gap:2px 8px}
+@media (min-width:640px){.cwrap>.group{max-width:calc(var(--n,1)*320px)}}
+.alerts{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 14px}
+.al-t{font-size:12.5px;color:var(--muted);margin-inline-end:4px}
+.al-i{font:inherit;font-size:12.5px;border-radius:999px;padding:4px 11px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+button.al-i{cursor:pointer}button.al-i:hover{background:var(--accent-soft)}
+.al-i.warn{border-color:var(--warn)}.al-i.warn b{color:var(--warn)}.al-i.bad{border-color:var(--neg)}.al-i.bad b{color:var(--neg)}.al-i.ok{border-color:var(--pos);color:var(--pos)}
+.qrow{margin:0 0 12px}.qrow input{max-width:320px;background:var(--card)}
+.yc th:nth-child(3),.yc td:nth-child(3),.yc th:nth-child(4),.yc td:nth-child(4){display:none}
+.yt th:nth-child(n+3),.yt td:nth-child(n+3){display:none}
+.yc .ycb{width:30%}.ycb i{display:block;height:8px;border-radius:999px;background:var(--pos)}.ycb i.neg{background:var(--neg)}
+@media (max-width:640px){
+  input,select{font-size:16px!important}
+  .pgrid .exp{grid-template-columns:104px 1fr 92px 24px!important}
+  .lgrid .ddays input{width:120px}
+  .ybw{gap:3px}.yb small{font-size:9.5px}
+  .yc .ycb,.yc th:last-child{display:none}
+  .kpi .v{font-size:21px}
+  .qrow input{max-width:none}
+  .apr button,.lgrid .apr button,.lgrid .daysbtn,.chip,.al-i{min-height:36px}
+}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px;align-items:start}
+.vgrid .card{margin:0}
+.vh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}.vh b{font-size:15.5px}
+.vrow{display:grid;grid-template-columns:1fr 1fr 28px;gap:6px;margin-bottom:8px}.vrow .vn{grid-column:1/-1}.vrow .btn.ghost{padding:2px}
+.vgrid .sl:empty{display:none}
+.fchip{display:inline-flex;align-items:center;gap:4px;margin:0 0 6px 6px;padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--brand-dark);font-size:12.5px;font-weight:700}
+.fchip button{border:0;background:none;color:var(--muted);cursor:pointer;font:inherit;padding:0 2px}
+.vleft{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--accent-soft);border-radius:10px;padding:8px 12px;font-size:13.5px;font-weight:700;color:var(--brand-dark)}
+.vleft b{font-size:19px;font-family:var(--display);font-variant-numeric:tabular-nums;color:var(--ink)}
+@media (max-width:480px){.tab{font-size:12.5px;padding-inline:2px;white-space:nowrap}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.mtog{display:none}
+.sendbox>summary{display:none}
+/* phone layout */
+@media (max-width:640px){
+  html{-webkit-text-size-adjust:100%}
+  body{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 12px);overflow-x:hidden}
+  .tabs{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.tabs::-webkit-scrollbar{display:none}
+  .tab{flex:1 0 auto;padding-inline:10px!important;white-space:nowrap;min-height:40px}
+  .cwrap{display:block}.cwrap>.group{max-width:none}
+  .lgrid,.cwrap .lgrid{grid-template-columns:1fr}
+  .lgrid .card{padding:12px 14px}
+  .lgrid .lt b{font-size:16px}.lgrid .lt small{font-size:12.5px}
+  .lgrid .daysbtn,.lgrid .discbtn{width:100%;min-height:42px;font-size:14px}
+  .lgrid .nums div{font-size:12px}.lgrid .nums div b{font-size:16px}
+  .btn{min-height:42px}.btn.small,.btn.ghost{min-height:34px}
+  .sendrow{display:grid!important;grid-template-columns:1fr;gap:8px}.sendrow .btn{width:100%;text-align:center}
+  .ghead h2{font-size:17px}
+  table.invt thead{display:none}
+  table.invt,table.invt tbody,table.invt tr,table.invt td{display:block;width:100%}
+  table.invt tr{border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin-bottom:8px}
+  table.invt td{border:0;padding:3px 0;display:flex;justify-content:space-between;gap:12px;text-align:start}
+  table.invt td::before{content:attr(data-label);color:var(--muted);font-size:12.5px;flex:none}
+  table.invt td>span{text-align:end}
+  table.invt tr.tot td{font-weight:800}table.invt tr.tot td .dsk{display:none}table.invt tr.tot{background:var(--accent-soft)}
+  .att th,.att td{padding:7px 6px}.att .c{width:54px}
+  .att input[type=checkbox]{width:22px;height:22px}
+  /* compact header */
+  header{padding:8px 12px 0}header .logo{width:36px;height:36px}header .logo img{width:36px;height:36px}
+  header .bname small,header .bname h1{display:none}header .bname b{font-size:15px}
+  /* month switcher: big, easy to hit */
+  .monthbar{display:grid;grid-template-columns:52px 1fr 52px;align-items:center;gap:8px;margin-bottom:12px}
+  .monthbar b{text-align:center;font-size:19px}.monthbar .btn{min-height:48px;font-size:20px;padding:0}
+  .pnote{display:none}
+  /* send buttons folded into one row */
+  .sendbox{margin:0 0 12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+  .sendbox>summary{display:block;padding:13px 14px;font-weight:700;cursor:pointer;list-style:none}
+  .sendbox>summary::-webkit-details-marker{display:none}
+  .sendbox>summary::after{content:"⌄";float:left;font-size:18px;color:var(--muted)}
+  .sendbox[open]>summary::after{content:"⌃"}
+  .sendbox .sendrow{margin:0!important;padding:0 10px 10px}
+  /* branch cards: one line each, tap to open */
+  .lgrid{gap:6px}
+  .lgrid .card{padding:0;overflow:hidden}
+  .mtog{display:grid;grid-template-columns:1fr auto 18px;align-items:center;gap:10px;width:100%;min-height:58px;padding:10px 14px;border:0;background:none;color:var(--ink);font:inherit;text-align:start;cursor:pointer}
+  .mtog .mn{font-weight:700;font-size:15.5px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;min-width:0}
+  .mtog .mv{text-align:end;line-height:1.25}.mtog .mv small{display:block;font-size:11.5px;color:var(--muted)}.mtog .mv b{font-size:16px;font-variant-numeric:tabular-nums}
+  .mtog i{font-style:normal;color:var(--muted);font-size:18px;transition:transform .15s}
+  .card.open .mtog i{transform:rotate(180deg)}
+  .card.open .mtog{border-bottom:1px solid var(--line)}
+  .lgrid .card .cbody{display:none;padding:10px 14px 12px}
+  .lgrid .card.open .cbody{display:block}
+  .lgrid .cbody .lt b{display:none}
+  .lgrid .cbody .nums{display:none}
+  .lgrid .apr button{min-height:42px;font-size:14px}
+}
+</style>
+<style id="zs-mobile-guard">
+html,body{max-width:100vw;overflow-x:clip}
+body{padding-bottom:max(56px,calc(46px + env(safe-area-inset-bottom)))}
+@media (max-width:520px){
+  table{max-width:100%}
+}
+</style>
+</head>
+<body>
+<header>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+    <div class="brand"><div class="logo" id="logo"><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCADAAMADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD65yaAaQ9aUdaoBwNOzTRTqAFyaXPFNpQe1MBRThnOBzXB+Mvif4f8PiSGCRdRu0YoyxviKNv7rPzk/wCyoY+wryHWviH408XSvb6Ykq2zHG2JfLiH15+b8S3+6K2jh5NXeiOSeLgnyw95+R9A614r8PaMrHUNWto2XqitvYfUDp+OK4LW/jt4WstwtIbi6x/F0H6cfrXmNh8Oda1RxNqt9IR/cToPxPT8AK2b3wB4b0DSp9U1basNuhd3fLscdhnqT2FaKNGOm5DeJmr6RX3j9T/aLumJXT9HX243fy3VkTftAeMT/qdIGP8Arif8BVp5fCVjDayXEdnZx3KB4ftVyFZ1OMEKAfX1rQ8Vw6HpHh0ajDpyTzPIkSxsflBYgZJHUYOeOtbOKjb3DljKNS/71uxhJ+0D43U5fSUI9PJNaNj+0jqUTj+0tDGO5AK/zUfzq34j0vRdL0VLhrKGa6muVtoUClVLMwGTyTgAk1lT6H4Vudfl0BdRtF1SPrbKWR+m7jPB4OetCjGX2BSko2/ePU7nQP2hvC98wS9t57UnqcZA/ImvRvD/AI28M67GG0/VYZM9tw4+uOn44r5l8W/D/TrF7UTTwK15IIrcMvzOx6AY5rmr/wAG65ok32m0lu7d0OQyknH48MKzdKlJaaG6nXg7XUj7hVldA6MGU9CDkGjJFfH/AIS+L3jHwxMqanuv7ZThmY4bH+8B/wChA1778Pviz4d8VJHCtwsN2w/1L/LIfoOjf8BJPsKxnh5R1WqN6eLjJ2loz0MNxzSg5pkbxzRiSJ1dD0KnINOHHasLHUmLS0lFKwx1FJRQO5nUopKKYh1KG45phIArI8S69p2g6TPqep3AgtoVyzdST2VR3YngDvTim9EJtRV2Xda1bT9H06bUdSuorW1hGXkkOAPQe5PYDk14R44+I+ueK7x9G8P29xb2rZXyUJWaUeszA/Iv/TMEH+8R0rP1PUPEfxM8TBIg1ra27ZSPOY7FT3PZpyO/8PQdzXZpY+Hfh/oiyNGzySHairgzXL4z17DuSeB/PtjBUna15fkeZOpLEpyvy0117/8AAOa8N/DneyXWvSrO6jiIcRIPTHAx7cD271q3fiTQtP8ADWpX3h+FL6SzQpbkL+6lcHHGDkqD34zjj1rnZPihDqd/JpMr2saTqY/LhQkL7Bz94/l9K5DwlO3h3xVPot6P9BvGLRA9AxHb2I5H4VqqE5O9Qw+vUoRtQVkt9Nbd0emfCDxBdeL9aju5bu4iEEjI8c2AHwuWVUXCqMkc8nArb+Ndk0vhe5RRxtPH4V5Ro13ceDviNiJZTaXpEkRjQt845UgDrkcV9A+LNPk1zw8B5DwyXEIby5BhkJGcEeorKukpRkjpwTbjOm9fPvc+frvSofFnwv06bYGvLa3McZxliQcFR/3yDXUWeja1rvw00+wS2ZdTigiLxz5QgowHP4CotN8E6poVoLO98Xw6Vb72ZYw6xt8xyevzGu08BW3hjw5cT339parq17NH5Zl8iaQBc5OMjHYVtOomny6nHTouEkqjSSv111OZ8TW2pQReHLDV5YJb+XUllkECbUUDkKPXAHWs7xTokQ+IfhXVIhtubi6aaVh1IAb+gFdp4z0zQvFV1byXMetxRxEn93bYPP41V8U6Faalf6SdK1G90aHT4xFG72cu5VwB1wRnHqe9RCbVro1qQpyvyNWtZamb8TtMtNStNKimvvsj2cH2+e4AB8iMEnP1PP5H0qxDdReIF0O7t2S5srgGe3ix89zKy4VdvoPmY54HfpSy+GtW1zWtc3XthNo00CoI1IeZwi7UXjoOpOR3PHNY3wb8QW/hoTaFqVrco2lpcv55i+RIfvct25GPfIFNNclluTOEnUTeiehV+Iel+FNL1200W9vYdPuJ4Gf7RID5e4YAHHTJz16AVwXiPwVqOjTLdQEIjjzIpoW3RSDsQR/MV6hrmj2Xizw1fatqX2aUshu5pxhvLLD5IlbsFUcj1+tanww8Oz/8IVp2h3oMvkwPPIH58sSMdifXGT+FL4I36o0v7SaVvdexyfwy+M+qaHdR6Z4mMs8PQXH35APU/wDPRff749T0r6U0DWrDW7CK7sZ4pY5E3qUfcGHqD3H6joQDXzR8Rfh8kG6SGPKs3yr33f7PvXK+AvG+t+AdYVJHkn06ST5492AT6g9Fkx36N0OR0zcI1VdaM15p4d2eq/I+0cn6UorB8F+J9O8T6RDfWNwkqyLkEDGcdQR/Cw7r29wQa3c1xuLTszvhNSV0PpKRaDUlmfmkZgBSMcDNUry4CKeaoBup38NrbyTzyrFFGpZ3Y4Cgckmvn3WdX1X4neMILXTi0WnxktZBhxFGDhrpx/ePRBWh8cfFT394vhKzdzDgS6iYzyy5wsI92bArrvDWn6f8PvBc+p6oo+2yIst2YwNxbgJCnsMhQPXJrtpx9lDn+09jzK8vrFR07+5HWX+RLqcmifDbwRLPDAWitkyqZ+eeQ8ZJ9Sep7CvN9QvdM8YQxeItUuZZ2srck2duxRZc+h6hScA9xWH4w8fPreotaa5MRbF8fZ4VxFAT0BfGSw9T+Q6V03wm8BaRdG6uU1Y3MYQtHZ427WP8Z55GOw4zzWqpeyi5T37o53ivrFSMKei7NaNd0cNLY2vifQDc6fAlrqFsxZoYl27MdlHbb+o565rq/CHgzV/G2l251e3fThbMALsj53IOfkX075PQk4611Xg74V2+leJptX1C6Z7dTuS3BwjEchnPcD0/Om+LPHE+ryS6T4SuDa2EbFLnVEHzOe6Qf1f8qaqSqvlpf8MTOjTw69piXtt3Zvy3vhPwa0Wm2Vs+raxCpIiRg8qk8lpJDxGP8gVja34r1u+jeXVNVj02z7wWT+UoHo0x+Zvw2iuFn1a30of2Xo9t9ouicsBlvm7l26s3t+ZFQR+F9c1mZZ9SnfPYcEr9Oy/gM+9U4U6WstWYRq4rGaU1ywNC48Z6Hpm5rC2MrnrIihN31kf5m/Wsq4+Jl/IcW1lbn6mSY/oAK37P4dxj5mi3P3ZvmJ/E1cbwDxwCKh4ldDohlVvidziW+I3iQHK28AH/AF4t/wDFVPbfFrV7Zx9otLJvqkkJ/PJrobvwJOoJQsDWDqPhTUYAcxeYvoRS9umW8AlsdJpHxc0m9Kpq2nzxf9NABcIPxGHH4Cu10270LxDpdylhc2t3a3KhZ1LeYpHox++n45+lfP2o6JCrESW7W8n95Pl/+tWZG+r6LdC8sbmbenSaFikij3x1H5/Sn7sjP2VWnqnc+k/FOjN/whdt4a8I2dvZu0yv5LnKTEHLYbo+SBkdcDpivQ/CelXGl6Ciai0MmoTfvLpoQQm/GNq552gAAfj618+fD74sQ3IWw8SmJd+ALsLiNj28xf4T/tDj6V65ruraneeEryysrwrJNAViut2XhBHUn+Jcfx9R3z96salOVuXodNCvBy5pLW1jm/H88Oo63Bq8MuoNFpUjfY47KTa11P0Yj1UAFc9D83bGeP8AFfhi71zRRrFzoa6ZNOCZLXfuJGfvEAYUn0H1rudBmt/A+naVZ+J7+3vNXvAYonJEcUMSjOM9z057nHYc9Rr9/p/9lW8ioJJLuESww5wdp/iY9l9+/aiTatGC0KpqN5TqvXqux83/AA88X6l8PfEyxTPLJp0zjeueTjoR/wBNFH/fQyD14+wfDesWuu6VDfWkqSLIitlDwQRww9j/AIjqDXyp8QtAg1aze7swzKST5ygBHYH70Y67V6Z6H1NaP7OPj250XWv+EW1RzhnItwx43HkoPZ+o9G/3jVVaftI36oilVVKV18L/AAPqw8UZpsUkc8CTRMGR1DKR3Bpa4T1EzGuZQoPNcZ468QRaLol1fyuAIkJXJ74/yfwrf1W52Kea8I+NOqHUtSsfD6yYill3T4P8Cjc/6AD8TW9CnzzSMMVW9jSciz8EdBm1/XpfEOpoX8pxeSlud0zZ8pP+Ar831IrvvH/hO48Vtb2U13LDZJIJHWP7zEdOa2vhppI0fwVZJJHsuLofapxjo0nIX8F2r+FYPxd8USaVop0/T5fKvr8mCN1PMYI+dx9Fzz64rScpVa1o+iOelCOGwzlU9Wc941+GFjNpwj0+2WJo02quM5+vrnvUHwU8B6poOotqOrXJW2gybW2DEtvPdj/dHUL64z0rvfhyL9/A9lPqs7zSTAyQh+qQ8CME9yQN3/Aq5n4weLzoGiG0sDm+u/3cQXqM8Z+p/wAT2qYupzOmnuaSjSdNVpxtbX0ML4p+LpNev5fC2jXLR2EXGpXEZ5k/6ZKfQ9/8OvFSX0QvoPD2nXdpYHb+9mkkCJbp6DP8RqrHNa6DpkbXEjM0knzsq5aSQ8k/T/61L/wl9qq7UMyDrgWif4V7EKSpQ5IuzPj62KqYqv7WUW4rZdD0zwrpXg/TYFVNb0kvj55HvI9zH3Oa6+1u/CqAAa/o3/gbH/jXgg8bW8Z5mnH1tU/wp6+P7Qdbp/xtI/8ACuSWBUndzPWjnVWKsqLPoiLUfDA/5j+j/wDgbH/jUv8AaHhsjjXtIP8A2+x/4186D4g2He6/Ozi/wqRPiDpP8U6H/tyi/wAKn6gv5i1nlR/8umfQUl14eYca1pJ/7fI/8ao3f9gSKR/a2ln/ALe4/wDGvEk+IGgn77RH/twi/wAKmHxA8K4+cW5+unRf4VLwSX2jVZvUf/Ls9A13RNAu42A1DTjn0uY/8a8z8R+G47R2ks7y1lT+6J1P9a6Pw34i0DXpnj02wgn8v/WSHTIwiexbbjPtVzVIn1HUrXw7odtZ217dZkubmG0jV7a3H3mBC5DHoPc0ew5Fe445i6slFQ1PFdX0ws7S2+I5x1HZvr/jXW/CX4iT6BOmlavLJ/ZwbarNy1o3/wAR6jt24rq/GvgpbWPfZRbEjUKqjsBXkviLTpEY3MSETRffXH3lpU6ilozor4d7rc+nZ9J0XWL2xvNRt4bmG3/4992GSIsQRx0KE4x6HjoRjhdT17XdU/t2bSo4b7UodTRJraYAg2gBXYB6f4msT4JeMPOgHhu+cSJsJsy5+8n8UR+g5Ht9K6G/8E6qfEEureHL4wXfBL5/1iN0LDoehB91PtVK1N3ZyXnXiqa3X4lu2a9uLPym02HT/NQB7W3n82RwBwJJMYjQegyx7Yrybx9pJsNUTWtPnV0jba0sOdvB5we+09x7+le7aN4K1/UoAviXUxLD/Fb20flI/wDvEcke3A9c1B8UPC0LaD5MMCqkMe1VC4AGOn0rJ14qSsddLCVOV8ysu2/4nYfAjxkvibwzEs7j7UgIkX0kGN34HIcf7zelejHg18d/AXXbnw34zOnO52u4jCk/eYZMZ/Ebk/4FX2DDNHPBHPE26ORQ6n1BGRWOIp8srrZnRhKjlHklujzXxLfpBBJI7YVQSx9h1rwvw/byeKfiaySZKl4bU+3mvvk/JAw/CvRPiXfFdLmhVsGZliH/AAJgD+ma5j9nKD7Z4sm1BhnddXdxn2RBGv8A6MreguWEpGONfPOFPuz37VJ1iiZhhQBwPQV8/wCtGXxh8Tl09XPlLIlmpH8Ib5pW/BBXsHjq/FnpFxMWwFQmvLPgHbG71u71qblo4ZJsn+/K+0f+Oq1ThvdjKp2Hj/3koUe719Fqet61eQWVmQu2KGJMADoigcD8AK+cdU1ObxJ4zuL+XJhtTtiX0dug/BcfiTXpfxh1z7Jo0sQbBmOw/wC6AWb9AR+NeUeFLe4fSoggzd3bbh/10lYBfy3D8q3wNNXc30OPPKz9mqMd5OxLf6Dda5MLjyfMtIyUhB6Njgt+Jz+VRL4Jl7WMf5V9C2Hhq1sbGCyijGyCNY1464GM/j1qcaJCP+WY/KuWpiHKTZ6OHwcKNNQXQ+dT4ImI/wCPCL8qqX3gt4IXlltLeONBlnfACj1JNfR19ZWVnbvNMEREUszHoAOprwPXNYPjTxJPkEaJYybYbfoszj+Jx3+natKCnWlZGWNq0sLSc5HIWXh1tT3Np2mpcRA4M5Aji/B2wDV9fh7dSjn+wUPo18mf0q34j8TLZXBtraD7TMnGMZC+wA6D8hWN/wAJlracrZqB6eT/APZV3OnSjo2eHHEY6t70IJIuN8Lr2UfK/h//AMDl/wAKqz/BvXJHVoJfDmAclW1BQG9uKjHxF1mOZIRZFpXOFRYASx9huq+vjzxiDtXw3fZ99PP+NTy0+hftMYtJJfgbGn+Fvipp1lHY6dqXhu1tY/uRQ6kFUfhXq3wv+0eG9OuJdWsodQ1q8Km6u11SAKVUfKi7jnaOTz1J9hXlFn4w8TSwq0lvHC/8Ub2Ryp9D81Wl8V+Iu7Wy/Wwf+jVM1GSs2VS+sU5c0YantWrax9siZToqAEck6pb4H615R4q0yK90+PWrGIiCUttOQwdQSNwI6g4OD3q/4QsvFPjSY2Hn266c7BL2aO1eJkjJ+YKzHG4jIwPWvUfE+iW39mi1ggSOGKMRxoo4VQMAD8K5KnJBpRPXwrr1U3VPlMefpOtxyWrmJ94mt2H8Dg9P89jX0z8PPEdve2mna0MCKRQJ1/uqxCyD/gLAN/wE+teCfETSmspXIUgxPvU+3f8ASut+CuqL5d7pkrZjJFwq/wCw42yD8x+tbxtUhZnHiE6NRTR7x8YPEF/4Y8G3d7pARbtCAHZA2wZ+YgdCcZxmuc8C6xJ4q8IpLeStNcSxFnLNk+Yp2yAex+VgP9qtjW4Tr/w8Vbj55fIaGXPd0JQn8dufxry34E37Weo3ejzNj7PdLwf7rZib/wBkNc9OmnCUeqO2vVcalOon7r0+84bx9ZTaF4zjuLcmNnbCsOzqdyH8xX1d8KtZTW/BtrcqegBA9FYBgPwyR+FeDftB6UY4DfIvzQsJP++Tn+Wa7b9lzVvO0u400tnZvCj2Vg6/pIfyqpe/Rv2F/CxS8zi/ijfEXVpCD1mZ/wDvlGNaP7LkaixE3c2czf8AfU0f+Fcn8Spt+u2qZ/hm/wDQa6j9mKbFjBFn71jOv4rLEf61aX7hmVaX+1w/rodH8c7823ha7AbBZCo/GqfwXhWz8JX84GC0kUQ+ix5/m9Z37Qsp/sby/wC84H61p+AHEPgWbHGbpj/5DjqIq2HfqaTd8bFdkzzr40ag1xe/ZVb7sLce7sF/kDXQ/CjTUuvFukwlQUhmMpHtFGxH6la4Dx/cef4pmUnOBAP/AB9q9Z+BiBvFULEdLe6I+uIh/WuqHu4aTPNxX7zMKafQ9lEIHaoLnaimr0vFY2ry7Ymwa8hH0p5l8adZaHQWs4n2m5lSJsf3SckfkMV5F8P0P9hq6DdI7SyfVhn/AArq/jbcSvaq8ZJaGUS49dp5/TNcf4Hv1t7l7eJgNr/abfPRkJyR+ByCK9fA2SZ81nqlJJ9EbVh4Ckl0+C8yWNxGsrN6lgDn9ayfFHhuLRtNlvbpyqIOAOrE9APc16/oGv6faeH5BcW8j2VohZZIl3tAnXZIvXC9A4yCMZwa80168Txtrqyw7l0i35UdCQf/AGZh/wB8r7msI0qkqnKzseNw8cOqkX8jm/hl4XMl7/wkuop+83f6Mh7Y7/Qfqa9OabVtcnfSbG8u1RADezLM3yqekYOep7+1Uoorqa4ttM0mFXvbg+XbxgfKijq59FUV7F4T8J2+i6VHZwozt9+aVh80rnqx+tb4ipGlHljucGAoTxlV1qmx5hB4DYYAyB9K3dG8AweYpmTd9a9Rj0xB1SrUFkqfw15jmz6VQSKXh/S4NOs1ggjVFHYDFJq9uHjYEVtLHtXiqN+uVNZlnz98WtIDJJIF9RXn3wuuDBr9gScCVJbdvfjcP1WvcviVZiSzkOO1eFeF4/s+sWBHGzVCv57hXoYV3PIzOPuXPpzwNOLvw/qNsxyYpw4+jxqf5q1eMWStpPxa1OBPlE8Ejr9Qocfqler/AAqk3z6xFnj7Pbt/49KK818bx/ZvjBZOBjzVKn8Vcf1pwVq8kYzlz4CMu3+Z3Xxgsk1DQZnCgiaLcP8AgS5/rXEfsvXrQeJYYGPEojyPcpJGf1C16V4jj+0+DLJyMlrKI/8Ajgrx/wCBbm18dWSDjE+38rlR/wCzGooq8JROnGOzpz80UPiC+PEFm56eYyH8Vrd/ZuuxBdW9uzYMd1Nbn/gaNj/x5FrnfiQp80TDrFMrfrj+tVvhnfyad4p1CKL/AFgkW7hX1ZSJAPx2kfjW1Fc1NxObHS9nWhU7M9D/AGhQTpqkdmBqfwTch/BFwAfuzBv++o1/+JNWPjnAl54fF1Ad0TqJI2HdSMg/kRXN/DK683w5eWxbkwqwHupIP6OKzhrQa7G1V8uNg+6aPNvF8v8AxVFyx7xKw/4CxNe0/A+dU8U2wz98zxD/AIFFuH/os14n43TbriSH7rM0TH/eHH8q9A+FWr/Zb+wvieYjFM3/AAA4cf8AfJkrpguag4nm4qXs8ZTqPa59NXHQ1ga0C0bCuhuV5ODkdj61j6jFuQivHR9Rc8G+KFu3mZYZU147qMFzpsqyWhdoUbemw4eE/wCz6j2r6Y8a6RHdwOrr29K8B8Y6dKNTGlWcm52bEm3queg+p/QV2UJNu0TgxcYKLc9jOg1LV/F3kaZCVS2DH7XIqlQwHr7ew/8A1d+GsdC0dpDiK2t1JOSAWP8Aif8APSqWgaZbaNpwiiCLgZlfoDj+grI1+3l8QIocyx2anMSDjf8A7R+vpXpzkqUbyep8rTp/W6vJTVooj8H67q1/4ifxBLqR06zB2xxLOYmmT0yCGC/T+degL4zWM5GpsP8AuLz/APxyvLpvDqDlpbgn3b/61Z11o6KCBcXA/wCBf/WrmVeHVHpzwNVvSdl2PfNE+IF9E26C/uZEB58u+aUfism8fyr1TwV4zttZ8uC5aJZXIRJVXYGY9EdSTsY9sEq3Yg8V8MTtfaTMl1FcOyK33wdrr+Ir1j4ceKHvIlnmb54yEnC8b0PIYeh4z7MtEqVOutFZkqricBJOUuaJ9euMCqF7ypqHwnqh1rw1aX7sGlIMcxHeRCVY/jjP41NeD5TXkuNnZn08JKcVJdTgPHUYazkHsa+f9Jj/AOJvp4A+/qbv+C7jX0B8QJlt9MuJnOFRGY/gK8O8PxZ12yUjm3tnmf2Z+B/M13YNXZ5ObzUaR7b8HQXu9dk7JDbR/iTK1cF8SsD4pWD/ANxGY/grn+lek/B232eGtUvyP+Pq/ZVPqsSKn/oW6vL/AB27XXxMuRHyYLNwMf3mAUfq9XB3xLZhKPJl0V3/AFZ6rqaFfBenqeosYf8A0WteLfCRCfiHYBf4rv8Andp/hXuvjJFtNF8nOFghCfgq4/pXjfwMtTc/EPTePutG5/KWU/yWsqD0kzrxqsqcfNGR44tvtEd1EByynH17Vwun372Ov6bqcR2l0Ck/7SnI/pXpvieLbeuMda8t1m1aIXdsBh7eTz4v93v+hP5VrhpWZOY0eeme7yzx638PJrRDl7Jf3Y7mFstH+XzJ/wAArz34cXv2PVntZDhN5Q5P8L/KfyJU/hVv4a+IVFqocllWNllQcloTy4HupG8fRx3rnteQ6L4tYfehkJGVPDKehB91J/KtlT5ZuPRnmuu50YVPtQeo34h2L/aLuMKRIp3L9RzUXgLU1j2MfmEbeZt/vI33h/6EPxroPE6m7hgvSQzsuyVvVgB834jDfjXn9rI2ja4YyD5TEuvup+8Pw6/hSw8uV8rLx9P21Pmj6o+0fAOqLqvhe3LSiSa1At5G/vYA2P8A8CQqfzq/egAGvGvgz4mTT73ybiUC2kQRynPATPyP/wABYkH/AGX/ANmvUvFusW2kaVd6hOdyW8TSFEI3NgZwPc1xYii4VLHq5filiKCk91ucT8UNdttE0x2MiC5kU+Wp5wO7Eeg9O5wK8U0u3ZZXvpw3nyknDHLKDycn+8ep/KsPxx471PX9bOofY1RAwZUklU9Ogx6DsPqeprIPjDWO8MH5rXfhYwpK73PHzT6xiny017p6LNbteRxj7bYwxLIGliuPNzKBzj5FPy/jWt9qcj/XeHVHoI7nj/xyvI/+Ew1j/nnB+a0v/CYa1/zzh/Nf8K0qeyqO8jlw9LG0I8sEkeqzN5g5vNAX6QXR/wDZayNS0eO8Ug6ro0Z9UtrnI/8AHa8+fxlrY/gh/Nf8KafGmuAcJD/47/8AE1n7Oj5m7nj3u0anjXw5b6Z4du7648SWUhVMRwJayhpWPRQWAA+ppnwgEz2dxM4IBQKPfkms6TTfEnjVod0D/Z4jl5Su2GMepbAH9fTNdtbpZ+H9FWCH5vKGFOMGV/p/nitaUEpcy2MMXXnKkqUtZM7TwN8Yr/RtfufBVvp1s0EUhmN5KXbazKpI2r2GPc5NdtP8TNQkBH2jSR/26Tn+tfNGnR6xY3l1fxyILq6Yl3wDxnoMj6U+61/xRDki5hP1x/8AE1hy0G7tHbbHRSjTdkke3eKddu/EFhLaS6tYQJIMMY7GXOPTk1yVlAdHm1C+uLqK68zawaONkG1V4XDc5zn8xXB+CNc8SeINVaOS4MVnbnM0qgc8/dHHevYvh9ow8SeNLKxkTfZ2hF7e+hVD8iH/AHnx+ANbJU6UHOJwVHia9dUKju3+B7J4V099B8AaZYXHyzx2we4z/wA9Hy7/AJFiPwrxvwXH/wAJB8TpLnG6O41Jf+/UOZW/kor1T4w66ujeD724L/vZF8qMDqWbjj9a5H9n/R2iF7qky/8AHtELVG7GV8SSkfQbF/E159F8sJ1Ge/iYqVWlh47LV+iOi+Ll4YPDN+4PzmIovuzfKP1Ncr+zdp4m8U3l9j5LaKTaf++Yl/RZKd8cdTCRW1mp3MWNwyjuE4Ufi5X8q7D9njRzp3hCW8kHz3U2xW9UiG3P4uZDUx9yg33NK37zFQj21PN/GdsUmL4715r4stzFLDfquQp8uUeqnp/n3r2rxlZeZE+Bz1Fea6lapPBJBKuVcFSKmlK2p1VYcyaOB0O8l0bWdsUjKAwkhb9R/n2NdZ4tt49R0BNStCBCmB8vP2Zuuw/7GeVPple1cdqNrIpe2ckXFqcowHLL1z/X8xWv4U1+bT3Z1iSaJx5dzavyrg9RjuD1H6c16SfPE+arQdCpzL5mn4a1OO/0V7aVgJYhtdSemO/4Z/75bP8ADWT4h0x7qHMY23MLbkPuO1acXhlm1E+IvB0/2i1IzdWDnM0OO4H8YHTPccHBq/mK6i82BcMvysmclSP4f8D3HuDU1YP418y8NVSfsn8v8jn/AAh4gNkEZ5lt5IT+7L9PQoQevcYPUHFdG3jCJjkzaRz2+zJiue1DR7Ged5jDh3OWwxGT+BqqNCsyeIW/76b/ABprERtqiJZe224yaudC/iDTXOTDoBPr9gh/+JoGv6aOiaEPpYQ//E1iReH4D0tnP4tV638PRdrU/maPrMP5Sf7Nn/Oy+PEVgOjaMPpYQ/8AxFPXxNZjpNpI+lhD/wDEVDH4dj/59P51Ovh2M/8ALmv60vrMf5R/2ZP+dh/wlVsOl1po+ljD/wDEUp8Wwj7t7Z5/2bGP+kdKPDQY4WzWtnRvAvnyq00IC+gFS8VFfZLjlMpfbZhya5qWuypa2cWoapKP9WgUpGnvzhV/Kuv8P/Dydoft+uSJPelSEij/ANVAD2GfvN6t+Vd74Y8N29jEqRwqoHoK6qOxGwALXLWxcpqy0R62EyulQfM9X5njcvgSHn90MV538Q9MtYbyPw9pkCyX8xAcjqgPOPY459hzXtvxA8U2ulq2maRtu9UkBACYIjx1JPTI7k8Dv6HyDZBYG4vbidZbuUE3NySSADyVUnnGep6sfQcVphqMpvmlsYZjj4UFyU9ZMbp1ja6DpMVlaIZSCASg+aeU8AKPrwB/jX0X8KPDLeF/DX+mBTql4wnvmHOGx8sY9kHH1ye9cL8HvB00lzD4o1u3aN1G7TrWQcxgj/XOOzkdB2HPU8dh8UvFn/COaILWyKvqt4DHbR5+76ufQDnmjE1fbSVOGwsuwiwtN4it8TPPvi5rT6/4wj0qzU3EGnSKojU5866YgIg/HH5V654c0mPw54VtNKRw8kSFppB/y0lY5dvxYn8MV5r8DvDBnu/+Eiu8yQWzuto79Z5zkSTfQcqvvu9BXWfFnxAmlaG9ukpSe5Vl3L1jjH33+uDtHuwrOu9qMOn5nThE/exVTS+3kjyzxPc3HijxysViDIZZ0ith2IDFY/wLln+iV9NaFp1vpOj2el2v+ptIViQ+uB1+pOT+NeNfAHw28+pT+JryIKluWhtl7eaRtYj2jTCD3L17gvArPESStTXQ0wUXLmrS+1t6HmOu2okjYYryvxFZG2u2IHysa9s1CAMp4rhfFWliWNsL9Kyg7HdJXPG/E+mvOgu7Yf6RF2H8S+n+FckY8utxbBct8uw9Gz/Afr/Cex49K9OuoGikaNxyK5DxJpZt5HvLeMNC+fPjx+Z/x/Ou2jUs7M83F4f2kbrczrC+nRxc2UlzHMh4eFts8behB4c/k3pmteLxXe6ixF9Y6XrTDhpY2+zXXHZuVOfqWrB2Cd1dZAlyRtSRhlZx/ckH970Pf69WzG3uCkd7bwGX7oS7YoTjsk45H+6/T1rvTvqj52cOWXKzpJtWgC5/4R3xPGfSORpB+flt/Oqv9rgn934S8V3H+88w/wDQYxWLPBYWYBnuNf0lexO2aL8HGAf++qajWcozbeOJD/10gb/2WQ0tB3l1b+9m0/iWKx+e78GazbIOryT3aY/E8Vq6N498N3DKkd5qWntn/lqyXcf4hgrfk2a5u3Ovx86X4ts7g/3DcyQk/wDfQx+tV9UvrqPavi7w3DPG/C3RQKx/3Z0PJ/4EfpSlZ7jg2n7r+5nuGhajplzAJbkW8tt3vbMl40/66Ifni+pBX3rsrTw/aXESzW/lzxsMq8ZDAj6ivmHR2vdIkXVvBuo3N1HF8z2bn/SYh3244kHqAAfVSOa6CDW7nVbJ9d8HTG31Jf3l5pyMViuQPvOgBG1vUAj1HHA5p4ZS1TsehRzGUNJq/wCB9FQ+HI1P+p/StODSo7dN8irGo6lvlH61896V8RJLzT1nM15E33XifV512MOowTn9agvfFlpPzLHYyH1nmmuD+TuR+lQsDJ9TR51COig7/wBeR77f+L/C2kuYDqCXl0OlvZjznJ/4DwK4Txh8QdTvo3tbbGj2rcFVIkuXHuBwv4kfQ15fL4lnnTyLX7Q6HjyraERIfwAAP61Y0nQ9f1iUIdmnW56lRvkx/IVoqFGjrJ3ZhLGY3F+7TXKhL3UUjk+zW0MjTTkAQx5knnPbcep+mAo7Cu++HfgOaW6h1fxJGjzIQ9vZA7o4T2Zz0d/boPc1s+BPBNhpC77e33Tv/rJ5Dukf6n+grV8U+MdM8MxvZ2ix3+qgf6hW+SH3lb+Ee3U9hWVTETrPkpo6sNl9LCL21Z3ZueKfEVh4U0j7Xd5luJPlt7ZPvzP6Aenqa8h0DTdX8f8Ai2e4vJm2lh9uuUPywR9RBEf7xGOew+b+7mHSbHXfH2uyXUl1I0bHZcagUwqL3igU8f0HfJ+WvcdB0rS/DGgrDCsdpZ2yFmZj07lmJ5JJ6nqTUvlw6stZP8DaKnjpKUlamunf/gFmaTT/AA9oH3UtrK0iCqiLwqjhVUdz0AHc14lcHU/HvjaO3tm2PLJnd95beNDgt7rHnj+9IfQVa+IXiu78U6vFpWkRzyQeb5NvDHxJPJjnHo2OrdI1z/EePU/hh4Qh8M6URIYpdQuApupkXC8D5Y09I16D15J5NQv3EeZ/EzSb+tz9nH4Fv5+R1fh7TLTSNJtdNsYvLtraMRxr3wO5Pck5JPck1pCmJwMUoPNcbdz0krKyObuI8g1harZh0IxXTSpkVQuocg8U0M8l8UaQcmRF+YVyE0R5VhyO1e06tp4kU/LXA+IdEYM0ka4NaxkZyieUa5orQl57OIPE3+sgx/If0/KstJ4pYvLuXO3GBOw3YH92Uc7h6PgkdwRXoU0JUlXGCKwtY0OO4cz258ifrkdG+o/rXXSruO55uKwUay03OdEEunuBby3lkWXer2j+ZG6/3vLzhl90OPYdKhkW9vV3Cy0LXB/1yjWX9drZ+hNTv9r05jbyxJ5TNuMEoJhdv7ykco3+0uD6iiSKz1CQfKhuD0hupBFMf9ycYWT6Pg/WuxSjI8OdGpRfvIx54NCSbydR0jUdEuD0MLsR/wB8SZz+BFXbJdcsI3k0LUYtbsyP3sCDMhX0eFs7h9Nwq0z6hZsbFbxueunatCBn6EjafrgfWs2e308XStLDc+HrzOUkXLwMfbnI/wCAkj2otYFJPf8Ar9SO3FlqMwvPD8qaRqqHJtGfEEpHZSf9WfY/L/u1as7ia41R7/Tg2meJIHzc2jnyxcMO4z92T36N3weSmqRiVVfxFAQzECLWLLDZPbeRw/0bDe4qC/jbyIf7b/fwJ8trrNnyYx2Vs9v9h8exHWgdr/1/V/zOiFnpfjG4fULOAWmtIdt7Y4MfmsOpVeMP6r37eg3NB8HfaIw8SKyZwSM8H0PofauHneRBHdaixcxgLDrViM4HZZlPb2bGP4Wrt/Dvja4t49+qvLll2rrGmsGJHbzFIwf+BgH0Y1E4OS0ZpRqqm9Vdfid3oHglYl3vFhV5LEYArZbWfC+ixsq3S388fWGyxJtP+0+di/iwrz++t9V16FZ9K1vTdcyPlS4uWEh9/LlJTP8AuioLHw1q8ky/2/Dq8Ean7kWnyOg+hUEflisfqy3m7+h1/wBpSfu0opebZt+IPiFq+pE2GmhrOJ/lEFi2+Z/96XHA9kH/AAKrXg/4d32rsk2tj7PZ53CziONxP99upz37nuTW14eHh3RIt1noGvXcvcrpjrn6s+KTxD8TLixgZI/7O0BBxunmFxc/hGmQD9SPrQ+e3LSjZDToJ8+Inzvstj0GWTQ/COkLJdvDawxJiOJQASB2UcYHvwK8r8ZeLtX8W6nFo+nW0+2Q7oLKFtsjj/no7H/Vp/ttg/3R/FWRp1v4j8YXouLcXVtbs2W1TUl3TN7ww/dX2Y5x2NeueBPCenaBaNFZQsZJTunuJW3yzt/edjyf5Cud8lHXeR2r22L0tyw/FkPwx8DQeHovtdyY7nVJUCSTIuI4U6+VEP4U9T1Y8mvSIECqKr2kQVRVxRiuSc3J3Z6FOnGnFRitB9ApM0A1FyzLccVXlTNWjUTCmBm3MIYdKw9S09ZAflrqJI81UmhBzxVAeX69oAclkXB9a5G+sprdysinHrXtd5ZKwPFc7quipKDlBWkZEuNzyW6tYp4ykqK6nqCMiuf1Dw4jK32VwqnrHINymvTdT8POhJiBrCudOuIiQ0ZrWM2tjGdJS0kjz1otW0+D7O6edaD/AJYToLiD8AeV/DFRRXlgVMbQXlkjfeS3YXUB+sUnzD8GrungI6qRVO50y1n/ANdbRufUrz+ddMcQ+qPPq5bTlrHQ5G3gtEkZtL1qxgL8PEWaFXHo0Uo2/gGxVq30XUYyZrCzaJ2GGbT5UlikH+1FuIx7A49q1pvDljIMbJFHoHJH5HNVG8H2W7KtIp9gP6CtViYdTjlllVbMzBoerRTmS20XUrKbvJYxPGrfWJlK/kRUf/COa75vnRaRcJIOfNjt5LNz9duUP5VtL4WVPu396o9Fcj+tSL4Ut3/1kt3N/vSmj6zTJWW131Rz72Gt2zn7QLO3PUvc3EKH8SpBP5U6zvdeRtlprcsjf3bJZGA/4EdorsdO8H2oYeXYr9WGa7DRfCgXbmMAegFRLGJbI2hlDb9+R53puieLNYwt3qVzHE3XzJS7fl0/WvRPBfw802ykS4kgNzcjnzZ/mI+g6D8K7bRvD8cYX5AK6vT9OWMDC1x1MTOeh6dDAUaOqWpV0fS1jUfLXS2luEAwKS3gCAcVbQYrlbO0kQAU8U0HFLmgB1JSZ5pc0gP/2Q==" alt="לוגו ש.ז האחים זוהיר"></div>
+      <div class="bname"><b>ש.ז האחים זוהיר פרוייקטים</b><small dir="ltr" style="text-align:right">ZOHER SIBLINGS</small><h1>רווח והפסד – הסעות ולוגיסטיקה</h1></div></div>
+    <div class="row" style="flex-wrap:nowrap"><span id="sv" class="svst"></span><button class="btn small" id="savebtn">💾 שמור</button></div>
+  </div>
+  <nav class="tabs">
+    <button class="tab on" data-tab="month">חודשי</button>
+    <button class="tab" data-tab="year">שנתי</button>
+    <button class="tab" data-tab="lines">קווים ומחירים</button>
+  </nav>
+  <svg class="wave" viewBox="0 0 400 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H400V4C330 16 270 2 200 8S70 16 0 6Z" fill="#2E95B0"/></svg>
+</header>
+<main id="app"><div class="empty">טוען נתונים…</div></main>
+
+<script>
+const KIND = {
+  direction:{unit:"כיוון",perLabel:"כיוונים ביום",costLabel:"עלות קבלן לכיוון ₪ (לא חובה)"},
+  trip:{unit:"הסעה",perLabel:"הסעות ביום",costLabel:"עלות קבלן להסעה ₪ (לא חובה)"},
+  day:{unit:"יום",perLabel:"עובדים",costLabel:"עלות קבועה ליום ₪ (לא חובה)"}
+};
+const PATTERN = {"5":"א׳–ה׳","6":"א׳–ו׳"};
+const MONTHS = ["ינואר","פברואר","מרץ","אפריל","מאי","יוני","יולי","אוגוסט","ספטמבר","אוקטובר","נובמבר","דצמבר"];
+const now = new Date();
+const S = {
+  tab:"month",
+  ym: now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0"),
+  year: now.getFullYear(),
+  lines: [], months: {}, loaded:false, offline:false, readOnly:false, stale:false
+};
+let db = null;
+const app = document.getElementById("app");
+const ils = n => "₪" + Math.round(n||0).toLocaleString("he-IL");
+const num = v => { const x = parseFloat(v); return isFinite(x) ? x : 0; };
+const esc = s => String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const uid = () => Math.random().toString(36).slice(2,9);
+
+const HOLIDAYS = {"2025-04-13": "פסח", "2025-04-19": "פסח", "2025-06-02": "שבועות", "2025-09-23": "ראש השנה", "2025-09-24": "ראש השנה", "2025-10-02": "יום כיפור", "2025-10-07": "סוכות", "2025-10-14": "שמיני עצרת", "2026-04-02": "פסח", "2026-04-08": "פסח", "2026-05-22": "שבועות", "2026-09-12": "ראש השנה", "2026-09-13": "ראש השנה", "2026-09-21": "יום כיפור", "2026-09-26": "סוכות", "2026-10-03": "שמיני עצרת", "2027-04-22": "פסח", "2027-04-28": "פסח", "2027-06-11": "שבועות", "2027-10-02": "ראש השנה", "2027-10-03": "ראש השנה", "2027-10-11": "יום כיפור", "2027-10-16": "סוכות", "2027-10-23": "שמיני עצרת", "2028-04-11": "פסח", "2028-04-17": "פסח", "2028-05-31": "שבועות", "2028-09-21": "ראש השנה", "2028-09-22": "ראש השנה", "2028-09-30": "יום כיפור", "2028-10-05": "סוכות", "2028-10-12": "שמיני עצרת", "2029-03-31": "פסח", "2029-04-06": "פסח", "2029-05-20": "שבועות", "2029-09-10": "ראש השנה", "2029-09-11": "ראש השנה", "2029-09-19": "יום כיפור", "2029-09-24": "סוכות", "2029-10-01": "שמיני עצרת", "2030-04-18": "פסח", "2030-04-24": "פסח", "2030-06-07": "שבועות", "2030-09-28": "ראש השנה", "2030-09-29": "ראש השנה", "2030-10-07": "יום כיפור", "2030-10-12": "סוכות", "2030-10-19": "שמיני עצרת"};
+const DOW = ["ראשון","שני","שלישי","רביעי","חמישי","שישי","שבת"];
+function iso(y,m,d){ return y+"-"+String(m).padStart(2,"0")+"-"+String(d).padStart(2,"0"); }
+function dayList(ym){
+  const [y,m] = ym.split("-").map(Number); const last = new Date(y,m,0).getDate(); const out=[];
+  for(let d=1; d<=last; d++){
+    const dt = new Date(y,m-1,d), next = new Date(y,m-1,d+1);
+    const k = iso(y,m,d), nk = iso(next.getFullYear(), next.getMonth()+1, next.getDate());
+    out.push({iso:k, d, m, dow:dt.getDay(), hol:HOLIDAYS[k]||"", erev: !HOLIDAYS[k] && HOLIDAYS[nk] ? "ערב "+HOLIDAYS[nk] : ""});
+  }
+  return out;
+}
+function perOf(line){ return Math.max(1, Math.round(num(line.perDay)||1)); }
+function colLabels(line){
+  const n = perOf(line);
+  if(slotDrv(line)){ const ds = driversOf(line), w = line.kind==="trip" ? "הסעה" : line.kind==="day" ? "עובד" : "כיוון";
+    return Array.from({length:n},(_,i)=>ds[i] ? `${w} ${i+1}<br><small style="font-weight:500">${esc(ds[i].name||"")}</small>` : `${w} ${i+1}`); }
+  if(line.kind==="direction" && n===2) return ["הלוך","חזור"];
+  if(line.kind==="day") return n===1 ? ["נוכחות"] : Array.from({length:n},(_,i)=>"עובד "+(i+1));
+  const w = line.kind==="trip" ? "הסעה" : "כיוון";
+  return Array.from({length:n},(_,i)=>w+" "+(i+1));
+}
+const XCOLS = ["נוסף 1","נוסף 2"];
+function xMarksOf(line, ym, day){
+  const md = monthDoc(ym); const xa = md && md.lines && md.lines[line.id] && md.lines[line.id].xatt;
+  const a = xa && xa[day.iso]; return XCOLS.map((_,i)=>a && a[i] ? 1 : 0);
+}
+function isWorkDay(line, day){ return !day.hol && day.dow!==6 && !(day.dow===5 && line.pattern!=="6"); }
+function defaultMarks(line, day){ const n=perOf(line), v=isWorkDay(line,day)?1:0; return Array(n).fill(v); }
+function marksOf(line, ym, day){
+  const md = monthDoc(ym); const att = md && md.lines && md.lines[line.id] && md.lines[line.id].att;
+  const a = att && att[day.iso]; const n = perOf(line);
+  if(Array.isArray(a)) return Array.from({length:n},(_,i)=>a[i]?1:0);
+  return defaultMarks(line, day);
+}
+/* Drivers were taken out of this tool (Dec 2026) and move to a separate drivers tool. The saved driver data (line.drivers, drPaid, drDays, advs, drvPct, config/drvFuel) stays in the database untouched; nothing here reads, shows or rewrites it while DRIVERS_OFF is true. */
+const DRIVERS_OFF = true;
+/* Expenses of the two partners and the profit split were taken out too (Dec 2026): the tool now shows shuttle reports and income only. Saved expenses stay in the months' documents untouched. */
+const EXP_OFF = true;
+function driversOf(l){ return !DRIVERS_OFF && Array.isArray(l.drivers) ? l.drivers : []; }
+function slotDrv(l){ const ds = driversOf(l); if(ds.length<2) return false;
+  return l.slotDrv!=null ? !!l.slotDrv : (l.kind==="trip" && ds.length===perOf(l)); }
+function driverOn(line, ym, isoDay){
+  const ds = driversOf(line); if(!ds.length) return null;
+  const md = monthDoc(ym); const dd = md && md.lines && md.lines[line.id] && md.lines[line.id].dd;
+  const id = dd && dd[isoDay]; return ds.find(x=>x.id===id) || ds[0];
+}
+function workDays(ym, pattern){ return dayList(ym).filter(d=>isWorkDay({pattern},d)).length; }
+function monthDoc(ym){ return S.months[ym] || null; }
+/* invOnly lines (branches without a journal) are never estimated from the calendar: their income is exactly what was invoiced that month, and they are hidden in a month with no invoice. */
+const INV_LINES = [
+  {id:"ms-gedera", client:"מקס סטוק", name:"גדרה", kind:"direction", price:0, perDay:2, pattern:"5", unitCost:0, invOnly:true},
+  {id:"ms-mika", client:"מקס סטוק", name:"מיקה מקס", kind:"direction", price:0, perDay:2, pattern:"5", unitCost:0, invOnly:true},
+  {id:"ms-bshemesh", client:"מקס סטוק", name:"בית שמש", kind:"direction", price:0, perDay:2, pattern:"5", unitCost:0, invOnly:true},
+  {id:"ms-amot", client:"מקס סטוק", name:"אמות באר שבע", kind:"direction", price:0, perDay:2, pattern:"5", unitCost:0, invOnly:true}];
+function rowLine(v, r){ if(r.line) return r.line; const c = String(v.client||"");
+  return c.includes("גדרה") ? "ms-gedera" : c.includes("מיקה") ? "ms-mika" : c.includes("בית שמש") ? "ms-bshemesh" : c.includes("אמות") ? "ms-amot" : ""; }
+function liveLines(ym){ return S.lines.filter(l=>!l.invOnly || invOfLine(l.id, ym)); }
+/* When a month has an invoice for a line, the invoice is the truth: quantity and income are taken from it exactly. The day journal keeps its marks; if the journal was filled in and its count differs, the card says so. */
+function lineCalc(line, ym){ const r = lineCalcJ(line, ym); if(line.invOnly) return r;
+  let u = 0, tot = 0, has = false; for(const v of monthInv(ym)) for(const x of (v.rows||[])) if(rowLine(v,x)===line.id){ has = true; tot += num(x.total);
+    const lp = num(line.price), q = num(x.qty), pr = num(x.price);
+    u += lp>0 && q===1 && pr>=5*lp ? Math.round(num(x.total)/lp) : lp>0 && Math.abs(pr-2*lp)<0.5 ? q*2 : q; }
+  if(!has) return r;
+  const mdj = monthDoc(ym); const mlj = mdj && mdj.lines && mdj.lines[line.id] || {};
+  return Object.assign(r, {journal: !!(mlj.att || mlj.xatt || mlj.appr), byInv:true, jUnits:r.units, jRev:r.rev, units:u, gross:tot, discAmt:0, rev:tot, profit:tot-r.exp}); }
+function lineCalcJ(line, ym){
+  if(line.invOnly){ let u = 0, rev = 0; for(const v of monthInv(ym)) for(const r of (v.rows||[])) if(rowLine(v,r)===line.id){ u += num(r.qty); rev += num(r.total); }
+    return {days:0, units:u, cost:0, mode:"unit", contractor:0, driver:0, extra:0, xUnits:0, disc:0, discN:0, gross:rev, discAmt:0, dDays:{}, dCost:{}, logDays:{}, ovr:{}, rev, exp:0, profit:rev, edited:true}; }
+  const md = monthDoc(ym); const ml = md && md.lines && md.lines[line.id] || {};
+  const per = perOf(line);
+  let days=0, units=0, xUnits=0;
+  const legacy = !ml.att && !ml.xatt && ml.days!=null && ml.days!=="";
+  const ds = driversOf(line), dDays = {};
+  if(legacy){ days = num(ml.days); units = days*per; if(ds.length) dDays[ds[0].id] = days; }
+  else for(const d of dayList(ym)){ const mk = marksOf(line, ym, d), xm = xMarksOf(line, ym, d); const xs = xm[0]+xm[1]; xUnits+=xs; const t = mk.reduce((a,b)=>a+b,0)+xs; units+=t;
+    if(t){ days++;
+      if(slotDrv(line)) mk.forEach((v,i)=>{ const dr = ds[i]; if(v && dr) dDays[dr.id] = (dDays[dr.id]||0)+1; });
+      else { const dr = driverOn(line, ym, d.iso); if(dr) dDays[dr.id] = (dDays[dr.id]||0)+1; } } }
+  const dCost = {}; let driversCost = 0;
+  const ovr = ml.drDays || {}; const logDays = Object.assign({}, dDays);
+  for(const dr of ds){ if(dr.mode==="day" && ovr[dr.id]!=null && ovr[dr.id]!=="") dDays[dr.id] = num(ovr[dr.id]); }
+  for(const dr of ds){ const n = dDays[dr.id]||0; const c = dr.mode==="day" ? num(dr.rate)*n : (n>0 ? num(dr.rate) : 0); dCost[dr.id]=c; driversCost+=c; }
+  const cost = ml.cost!=null && ml.cost!=="" ? num(ml.cost) : num(line.unitCost);
+  const extra = 0; const driver = driversCost;
+  const mode = line.costMode || "unit";
+  const contractor = 0;
+  const disc = Math.min(100, Math.max(0, num(line.disc)));
+  const discN = Math.min(units, Math.max(0, Math.round(num(ml.discN))));
+  const gross = num(line.price)*units, discAmt = num(line.price)*discN*disc/100;
+  const rev = gross - discAmt, exp = contractor + driver;
+  return {days, units, cost, mode, contractor, driver, extra, xUnits, disc, discN, gross, discAmt, dDays, dCost, logDays, ovr, rev, exp, profit: rev-exp, edited: !!ml.att || !!ml.xatt || legacy};
+}
+function driversBlock(l, lc){
+  if(DRIVERS_OFF) return "";
+  const ds = driversOf(l);
+  let h = `<div class="drv"><div class="dh">🚐 נהגים${ds.length>1?' <span class="tag">מי נהג באיזה יום – ביומן</span>':''}</div>`;
+  for(const d of ds){
+    const daily = d.mode==="day", man = lc.ovr && lc.ovr[d.id]!=null && lc.ovr[d.id]!=="";
+    h += `<div class="dcard">
+      <button class="dmain" data-act="dredit" data-id="${l.id}" data-did="${d.id}">
+        <span class="dn"><b>${esc(d.name||"ללא שם")} <span class="ded">✎</span></b><small>${daily?"יומי · "+ils(d.rate)+" ליום":"חודשי · "+ils(d.rate)+" לחודש"}</small></span>
+        <span class="dsum" id="dn-${d.id}">${drvSum(d, lc)}</span></button>
+      ${daily?`<label class="ddays">ימים שעבד ב${MONTHS[+S.ym.slice(5)-1]}
+        <input type="number" inputmode="numeric" min="0" data-dd="${d.id}" data-id="${l.id}" value="${man?lc.ovr[d.id]:""}" placeholder="${(lc.logDays||{})[d.id]||0} (לפי היומן)"></label>`:""}
+    </div>`;
+  }
+  return h + `<button class="btn small" data-act="dradd" data-id="${l.id}">+ הוסף נהג</button></div>`;
+}
+function openDriver(lineId, did){
+  const line = S.lines.find(x=>x.id===lineId); if(!line) return;
+  const cur = driversOf(line).find(x=>x.id===did);
+  let mode = cur ? (cur.mode==="day"?"day":"month") : "";
+  const md0 = monthDoc(S.ym), ml0 = md0 && md0.lines && md0.lines[lineId] || {};
+  const curDays = cur && ml0.drDays ? ml0.drDays[cur.id] : null;
+  const m = document.createElement("div");
+  m.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:45;display:flex;align-items:flex-end;justify-content:center";
+  m.innerHTML = `<div class="card" style="width:100%;max-width:480px;margin:0;border-radius:18px 18px 0 0;padding:18px">
+    <div class="lt" style="margin-bottom:12px"><b style="font-size:17px">${cur?"עריכת נהג":"נהג חדש"} – ${esc(line.name)}</b><button class="btn ghost" data-x aria-label="סגור">✕</button></div>
+    <label class="f">שם הנהג<input id="dv-name" value="${esc(cur?cur.name:"")}" placeholder="לדוגמה: אחמד"></label>
+    <div class="f" style="margin-top:12px">איך משלמים לו?
+      <div class="seg"><button data-mode="month">📅 חודשי<small>סכום קבוע לחודש</small></button><button data-mode="day">☀️ יומי<small>לפי ימים שנהג</small></button></div></div>
+    <label class="f" style="margin-top:12px"><span id="dv-lbl">סכום ₪</span><input id="dv-rate" type="number" inputmode="decimal" value="${cur&&cur.rate?cur.rate:""}" placeholder="₪"></label>
+    <label class="f" id="dv-dwrap" style="margin-top:12px;display:none">כמה ימים עבד ב${monthName(S.ym)}? (לא חובה – אם ריק, לפי היומן)<input id="dv-days" type="number" inputmode="numeric" min="0" value="${cur && curDays!=null ? curDays : ""}" placeholder="מספר ימים"></label>
+    <p class="note" id="dv-msg" style="margin:8px 0 0"></p>
+    <div class="row" style="margin-top:10px">
+      <button class="btn primary" data-save style="flex:1">${cur?"שמור שינויים":"הוסף נהג"}</button>
+      ${cur?'<button class="btn" data-del style="color:var(--neg)">מחק נהג</button>':''}</div></div>`;
+  document.body.appendChild(m);
+  const paint = ()=>{
+    m.querySelectorAll(".seg button").forEach(b=>b.classList.toggle("on", b.dataset.mode===mode));
+    m.querySelector("#dv-lbl").textContent = mode==="day" ? "תשלום ליום ₪" : mode==="month" ? "שכר חודשי ₪" : "סכום ₪";
+    m.querySelector("#dv-dwrap").style.display = mode==="day" ? "flex" : "none";
+  };
+  paint(); if(!cur) setTimeout(()=>m.querySelector("#dv-name").focus(), 50);
+  m.addEventListener("click", e=>{
+    if(e.target===m || e.target.closest("[data-x]")){ m.remove(); return; }
+    const sb = e.target.closest(".seg button"); if(sb){ mode = sb.dataset.mode; paint(); m.querySelector("#dv-rate").focus(); return; }
+    if(e.target.closest("[data-del]")){
+      const b = e.target.closest("[data-del]");
+      if(!b.dataset.sure){ b.dataset.sure="1"; b.textContent="בטוח? לחץ שוב"; return; }
+      S.lines = S.lines.map(l=>l.id!==lineId ? l : Object.assign({}, l, {drivers: driversOf(l).filter(d=>d.id!==did)}));
+      saveLines(); m.remove(); render(); return;
+    }
+    if(e.target.closest("[data-save]")){
+      const name = m.querySelector("#dv-name").value.trim(), rate = num(m.querySelector("#dv-rate").value);
+      const msg = t => m.querySelector("#dv-msg").textContent = t;
+      if(!name){ msg("נא לכתוב שם נהג."); return; }
+      if(!mode){ msg("נא לבחור חודשי או יומי."); return; }
+      const nd = {id: cur?cur.id:uid(), name, mode, rate};
+      S.lines = S.lines.map(l=>l.id!==lineId ? l : Object.assign({}, l, {drivers: cur ? driversOf(l).map(d=>d.id===did?nd:d) : driversOf(l).concat([nd])}));
+      saveLines();
+      const dv = m.querySelector("#dv-days").value;
+      cloneMonth(S.ym); const mo = ensureMonth(); const ml = mo.lines[lineId] = Object.assign({}, mo.lines[lineId]);
+      ml.drDays = Object.assign({}, ml.drDays||{});
+      if(mode==="day" && dv!=="") ml.drDays[nd.id] = num(dv); else delete ml.drDays[nd.id];
+      saveMonth();
+      m.remove(); render();
+    }
+  });
+}
+function drvSum(d, lc){ return `${(lc.dDays||{})[d.id]||0} ימים · ${ils((lc.dCost||{})[d.id]||0)}`; }
+function costCtl(l){
+  const k = KIND[l.kind]||KIND.direction, m = l.costMode||"unit";
+  const unitOpt = l.kind==="day" ? "לעובד ליום" : "ל"+k.unit;
+  return `<label class="f">עלות קבלן – סוג תשלום<select data-c="costMode" data-id="${l.id}">
+      <option value="unit"${m==="unit"?" selected":""}>${unitOpt}</option>
+      <option value="day"${m==="day"?" selected":""}>יומי (סכום קבוע ליום)</option>
+      <option value="month"${m==="month"?" selected":""}>גלובלי חודשי</option></select></label>
+    <label class="f">עלות קבלן ₪ ${m==="month"?"לחודש":m==="day"?"ליום":unitOpt}<input type="number" inputmode="decimal" data-c="unitCost" data-id="${l.id}" value="${l.unitCost||""}" placeholder="0"></label>`;
+}
+const PAYERS = [{id:"shuaib",name:"הוצאות שעיב"},{id:"zohir",name:"הוצאות זוהיר"}];
+const CATS = ["דלק","מוסך","נהגים","ביטוח","טסט ורישוי","כביש 6 / חניה","צמיגים","משרד","אחר"];
+const payerOf = e => e.payer==="zohir" ? "zohir" : "shuaib";
+function monthCalc(ym){
+  let rev=0, exp=0; const groups={}; const drv=[];
+  const mdp = monthDoc(ym); const drPaid = mdp && mdp.drPaid || {};
+  for(const l of S.lines){
+    const c = lineCalc(l, ym); rev+=c.rev; exp+=c.exp;
+    for(const d of driversOf(l)){ const key = l.id+":"+d.id; drv.push({key, line:l, d, days:(c.dDays||{})[d.id]||0, cost:(c.dCost||{})[d.id]||0, paid: drPaid[key]||""}); }
+    const g = groups[l.client] || (groups[l.client]={rev:0,exp:0});
+    g.rev+=c.rev; g.exp+=c.exp;
+  }
+  const md = monthDoc(ym);
+  const byPayer = {shuaib:0, zohir:0};
+  for(const e of (EXP_OFF ? [] : (md && md.expenses || []))) byPayer[payerOf(e)] += num(e.amount);
+  const other = byPayer.shuaib + byPayer.zohir;
+  exp += other;
+  const drvPaid = {shuaib:0, zohir:0, none:0};
+  for(const x of drv){ const pp = paidParts(x); drvPaid.shuaib+=pp.s; drvPaid.zohir+=pp.z; drvPaid.none+=pp.n; }
+  const drvBase = drv.reduce((a,x)=>a+x.cost,0);
+  const drvPct = Math.min(100, Math.max(0, num(md && md.drvPct)));
+  const drvAdd = drvBase*drvPct/100;
+  exp += drvAdd;
+  const paidS = byPayer.shuaib + drvPaid.shuaib + drvAdd/2, paidZ = byPayer.zohir + drvPaid.zohir + drvAdd/2;
+  return {rev, exp, other, byPayer, drv, drvPaid, drvBase, drvPct, drvAdd, paidS, paidZ, profit: rev-exp, groups};
+}
+function isSplit(p){ return p && typeof p==="object"; }
+function paidParts(x){
+  if(x.paid==="shuaib") return {s:x.cost, z:0, n:0};
+  if(x.paid==="zohir") return {s:0, z:x.cost, n:0};
+  if(isSplit(x.paid)){ const z = Math.min(x.cost, Math.max(0, num(x.paid.z))); return {s:x.cost-z, z, n:0}; }
+  return {s:0, z:0, n:x.cost};
+}
+function paidWho(x){ const pp = paidParts(x);
+  if(isSplit(x.paid)) return `שעיב ${ils(pp.s)} · זוהיר ${ils(pp.z)}`;
+  return x.paid==="shuaib"?"שעיב":x.paid==="zohir"?"זוהיר":"—"; }
+function clients(){ const out=[]; for(const l of S.lines) if(!out.includes(l.client)) out.push(l.client); return out; }
+
+/* ---------- render ---------- */
+function render(){
+  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on", t.dataset.tab===S.tab));
+  if(!S.loaded){ app.innerHTML = '<div class="empty">טוען נתונים…</div>'; return; }
+  let h = "";
+  if(S.offline) h += '<div class="banner">השמירה לא זמינה בתצוגה הזו – השינויים לא יישמרו.</div>';
+  else if(S.readOnly) h += '<div class="banner">יש לך הרשאת צפייה בלבד.</div>';
+  else if(S.stale) h += '<div class="banner">לא ניתן להתחבר לשמירה כרגע – ייתכן שהנתונים לא עדכניים.</div>';
+  if(S.tab==="month") h += renderMonth();
+  else if(S.tab==="year") h += renderYear();
+  else if(S.tab==="drivers") h += renderDrivers();
+  else h += renderLines();
+  app.innerHTML = h; applySearch();
+  status();
+}
+function kpis(c){
+  if(EXP_OFF) return `<div class="kpis" style="grid-template-columns:1fr"><div class="kpi"><div class="l">הכנסות</div><div class="v" id="k-rev">${ils(c.rev)}</div></div></div>`;
+  const m = c.rev ? Math.round(c.profit/c.rev*100) : 0;
+  return `<div class="kpis">
+    <div class="kpi"><div class="l">הכנסות</div><div class="v" id="k-rev">${ils(c.rev)}</div></div>
+    <div class="kpi"><div class="l">הוצאות</div><div class="v" id="k-exp">${ils(c.exp)}</div></div>
+    <div class="kpi profit ${c.profit>=0?"pos":"neg"}" id="k-pbox"><div class="l">רווח</div><div class="v" id="k-pro">${ils(c.profit)}</div></div>
+    <div class="kpi"><div class="l">אחוז רווח</div><div class="v" id="k-mar">${m}%</div></div>
+  </div>`;
+}
+function renderMonth(){
+  const [y,m] = S.ym.split("-").map(Number);
+  const c = monthCalc(S.ym);
+  let h = `<div class="monthbar">
+    <button class="btn" data-act="mprev" aria-label="חודש קודם">→</button>
+    <b>${MONTHS[m-1]} ${y}</b>
+    <button class="btn" data-act="mnext" aria-label="חודש הבא">←</button></div>`;
+  h += kpis(c) + trendHTML(S.ym, c);
+  { let tb = EXP_OFF ? "" : `<button class="btn" data-act="pdf">📄 שלח / הורד דוח PDF</button>`;
+    for(const cl of clients()){ if(!cl || isSubClient(cl)) continue; const n = clientPages(cl).length;
+      if(n>=1) tb += `<button class="btn primary" data-act="call" data-cl="${esc(cl)}" style="font-weight:700">📑 ${n>1 ? `שלח את כל ${esc(cl)} – ${n} קבצים, כל סניף בנפרד` : `שלח את ${esc(cl)}`}</button>`; }
+    if(tb) h += `<details class="sendbox"${window.matchMedia && matchMedia("(max-width:640px)").matches ? "" : " open"}><summary>📑 שליחת דוחות ללקוחות</summary><div class="row sendrow" style="margin:-4px 0 12px">${tb}</div></details>`; }
+  h += apprBarHTML(S.ym) + alertsHTML(S.ym, c);
+  if(!S.lines.length) return h + '<div class="empty">אין עדיין קווים. הוסף בלשונית "קווים ומחירים".</div>';
+  h += '<p class="note pnote">חגים יורדים אוטומטית (ערבי חג – עובדים). לחץ על ימי העבודה ליד סניף כדי לפתוח יומן ולסמן V לכל יום. המחירים לפני מע״מ.</p>';
+  h += `<div class='qrow'><input type='search' data-q='1' value="${esc(S.q||'')}" placeholder='חיפוש סניף או לקוח…' aria-label='חיפוש סניף או לקוח'></div>`;
+  h += '<div class="cwrap">';
+  for(const cl of clients()){
+    const g = c.groups[cl];
+    const gl = S.lines.filter(x=>x.client===cl && x.shared);
+    h += `<section class="group" style="--n:${Math.max(1, Math.min(5, liveLines(S.ym).filter(x=>x.client===cl && (!S.af || apprState(x)===S.af)).length))}"><div class="ghead"><h2>${esc(cl)}</h2><span id="g-${esc(cl)}">${groupLine(g)}</span></div>`;
+    if(gl.length>1) h += `<button class="btn grpbtn" data-act="gatt" data-cl="${esc(cl)}">📅 יומן משותף ל-${gl.length} הקווים + PDF אחד</button>`;
+    { const nAll = 0; /* the send-all buttons now sit at the top of the month tab */
+      if(nAll>1) h += `<button class="btn" data-act="call" data-cl="${esc(cl)}" style="width:100%;margin:0 0 8px;font-weight:700;color:var(--brand-dark);border-color:var(--brand)">📑 שלח את כל ${esc(cl)} בקובץ אחד – ${nAll} דפים, כל סניף בדף נפרד</button>`; }
+    h += '<div class="lgrid">';
+    for(const l of liveLines(S.ym).filter(x=>x.client===cl)){
+      if(S.af && apprState(l)!==S.af) continue;
+      const lc = lineCalc(l, S.ym); const k = KIND[l.kind]||KIND.direction;
+      const mtog = `<button class="mtog" data-act="ctog" data-id="${l.id}" aria-label="פתח או סגור את ${esc(l.name)}"><span class="mn">${esc(l.name)}${l.invOnly?"":apprPill(l)}</span><span class="mv" id="mv-${l.id}">${mvLabel(l, lc)}</span><i aria-hidden="true">⌄</i></button>`;
+      const opn = S.open && S.open[l.id] ? " open" : "";
+      if(l.invOnly){ h += `<div class="card${opn}">${mtog}<div class="cbody"><div class="lt"><b>${esc(l.name)}</b><small>לפי חשבונית בלבד · ${lc.units} ${unitWord(l)}</small></div>${invLineHTML(l, lc)}<div class="nums" id="n-${l.id}">${lineNums(lc)}</div></div></div>`; continue; }
+      h += `<div class="card${opn}">${mtog}<div class="cbody">
+        <div class="lt"><b>${esc(l.name)}${apprPill(l)}</b><small>${ils(l.price)} ל${k.unit}${num(l.disc)?` · <span style="color:var(--neg)">הנחה ${num(l.disc)}%</span>`:""} · ${num(l.perDay)} ${k.perLabel} · ${PATTERN[l.pattern]||""}</small></div>
+        <div class="fields" style="grid-template-columns:1fr">
+          <div class="f"><span style="font-size:12px;color:var(--muted)">ימי עבודה${lc.byInv?' <span class="tag">לפי חשבונית</span>':lc.edited?' <span class="tag">עודכן</span>':' <span class="tag">לפי לוח שנה</span>'}</span>
+            <button class="btn daysbtn" data-act="att" data-id="${l.id}"><span id="d-${l.id}">${daysLabel(l,lc)}</span></button></div>
+        </div>
+        <button class="btn daysbtn discbtn${lc.disc&&lc.discN?" on":""}" data-act="disc" data-id="${l.id}"><span id="dc-${l.id}">${discLabel(l,lc)}</span></button>
+        ${driversBlock(l, lc)}
+        ${apprHTML(l, lc)}
+        ${invLineHTML(l, lc)}
+        <div class="nums" id="n-${l.id}">${lineNums(lc)}</div>
+      </div></div>`;
+    }
+    h += `</div></section>`;
+  }
+  const md = monthDoc(S.ym); const ex = md && md.expenses || []; h += '</div>' + invTableHTML(S.ym) + '<div class="pgrid">';
+  for(const p of PAYERS){
+    const rows = ex.filter(e=>payerOf(e)===p.id);
+    h += `<section class="group"${EXP_OFF?' style="display:none"':''}><div class="ghead"><h2>${p.name}</h2><span id="g-pay-${p.id}">${ils(c.byPayer[p.id])}</span></div><div class="card">`;
+    if(!rows.length) h += '<p class="note" style="margin:0 0 8px">דלק, מוסך, נהגים, ביטוח וכד׳.</p>';
+    for(const e of rows){
+      const cat = e.cat || "";
+      h += `<div class="exp" style="grid-template-columns:110px 1fr 100px 32px">
+        <select data-e="cat" data-id="${e.id}">${CATS.map(x=>`<option${x===cat?" selected":""}>${x}</option>`).join("")}</select>
+        <input data-e="name" data-id="${e.id}" value="${esc(e.name)}" placeholder="פירוט (לא חובה)">
+        <input type="number" inputmode="decimal" data-e="amount" data-id="${e.id}" value="${e.amount||""}" placeholder="₪">
+        <button class="btn ghost" data-act="edel" data-id="${e.id}" aria-label="מחק">✕</button></div>`;
+    }
+    h += `<button class="btn small" data-act="eadd" data-payer="${p.id}">+ הוסף הוצאה</button></div></section>`;
+  }
+  h += '</div>';
+  h += `<section class="group"${DRIVERS_OFF?' style="display:none"':''}><div class="ghead"><h2>🚐 מי שילם לנהגים</h2><span id="drv-tot">${drvTot(c)}</span></div><div class="card">`;
+  if(!c.drv.length) h += '<p class="note" style="margin:0">עדיין אין נהגים. מוסיפים נהג ליד כל סניף למעלה.</p>'; h += '<div class="dgrid">';
+  for(const x of c.drv){
+    h += `<div class="prow"><div class="pn"><b>${esc(x.d.name||"ללא שם")}</b><small>${esc(x.line.client)} · ${esc(x.line.name)} · <span id="pd-${x.key.replace(":","_")}">${x.days} ימים</span></small></div>
+      <b class="pc" id="pc-${x.key.replace(":","_")}">${ils(x.cost)}</b>
+      <div class="pseg">${PAYERS.map(p=>`<button data-act="paid" data-key="${x.key}" data-p="${p.id}" class="${x.paid===p.id?"on":""}">${p.id==="shuaib"?"שעיב – הכל":"זוהיר – הכל"}</button>`).join("")}<button data-act="paid" data-key="${x.key}" data-p="split" class="${isSplit(x.paid)?"on":""}">חלק / חלק</button></div>
+      ${isSplit(x.paid)?`<div class="psplit"><label>זוהיר שילם ₪<input type="number" inputmode="decimal" min="0" data-pz="${x.key}" value="${num(x.paid.z)||""}" placeholder="0"></label>
+        <div>שעיב שילם<b id="ps-${x.key.replace(":","_")}">${ils(paidParts(x).s)}</b></div></div>`:""}</div>`;
+  }
+  h += '</div>';
+  if(c.drv.length) h += `<div class="dtot">
+      <div class="sl"><span>סה״כ תשלום לנהגים</span><b id="dt-base">${ils(c.drvBase)}</b></div>
+      <label class="dtp">תוספת אחוזים<span><input type="number" inputmode="decimal" min="0" max="100" step="0.1" data-drvpct="1" value="${c.drvPct||""}" placeholder="0"> %</span></label>
+      <div id="dt-add">${drvAddHTML(c)}</div></div>`;
+  if(c.drv.length) h += `<p class="note" style="margin:8px 0 0">בחר מי שילם לכל נהג – הסכום נכנס להחזר של אותו שותף בחלוקת הרווח. לחיצה נוספת מבטלת.</p>`;
+  h += `</div></section>`;
+  h += `<section class="group"${EXP_OFF?' style="display:none"':''}><div class="ghead"><h2>חלוקת רווח – שעיב / זוהיר</h2></div><div id="split">${splitHTML(splitOf(c.profit, c.paidS, c.paidZ), "לחודש")}</div></section>`;
+  if(!EXP_OFF) h += `<button class="btn primary" data-act="settle" style="width:100%;padding:14px;font-size:15px;margin:4px 0 24px">📤 שלח סיכום מסודר – הכנסות, הוצאות, מי שילם ומה מגיע לכל אחד</button>`;
+  return h;
+}
+/* ---------- invoices: shuttle rows read from the invoices issued to clients, kept per month in months/<ym>.inv ---------- */
+function monthInv(ym){ const md = monthDoc(ym); return md && Array.isArray(md.inv) ? md.inv : []; }
+function invOfLine(id, ym){ let tot = 0; const nos = [];
+  for(const v of monthInv(ym)) for(const r of (v.rows||[])) if(rowLine(v,r)===id){ tot += num(r.total); if(!nos.includes(v.no)) nos.push(v.no); }
+  return nos.length ? {tot, nos} : null; }
+function invLineHTML(l, lc){ const x = invOfLine(l.id, S.ym); if(!x) return "";
+  if(l.invOnly) return `<div class="sl" style="border-top:1px dashed var(--line);margin-top:6px;padding-top:6px"><span>🧾 חויב בחשבונית ${esc(x.nos.join(" + "))}</span><b>${ils(x.tot)}</b></div>`;
+  const diff = lc.journal && lc.jUnits!=null && lc.jUnits!==lc.units;
+  return `<div class="sl" style="border-top:1px dashed var(--line);margin-top:6px;padding-top:6px"><span>🧾 לפי חשבונית ${esc(x.nos.join(" + "))}</span><b>${ils(x.tot)}</b></div>`
+    + (diff ? `<div style="font-size:12px;font-weight:700"><span class="gapw">ביומן מסומנים ${lc.jUnits}, בחשבונית ${lc.units} – לתקן את הימים ביומן</span></div>` : ""); }
+function invTableHTML(ym){ const list = monthInv(ym); if(!list.length) return "";
+  let tot = 0, rows = "";
+  for(const v of list){ const t = (v.rows||[]).reduce((a,r)=>a+num(r.total),0); tot += t;
+    rows += `<tr><td data-label="חשבונית"><span>${esc(v.no)}</span></td><td data-label="לקוח"><span>${esc(v.client||"")}</span></td><td data-label="שורות הסעה"><span>${(v.rows||[]).map(r=>esc(r.desc||"")+(num(r.qty)!==1 ? ` · ${num(r.qty)} × ${ils(r.price)}` : "")).join("<br>")}</span></td><td data-label="סכום"><span><b>${ils(t)}</b></span></td></tr>`; }
+  return `<section class="group"><div class="ghead"><h2>🧾 חשבוניות הסעות – ${monthName(ym)}</h2><span>${ils(tot)}</span></div><div class="card" style="overflow:auto"><table class="invt"><thead><tr><th>חשבונית</th><th>לקוח</th><th>שורות הסעה</th><th>סכום</th></tr></thead><tbody>${rows}<tr class="tot"><td colspan="3" data-label="סה״כ חויב בחשבוניות (לפני מע״מ)"><span class="dsk">סה״כ חויב בחשבוניות (לפני מע״מ)</span></td><td><span>${ils(tot)}</span></td></tr></tbody></table></div><p class="note">נמשך מהחשבוניות שיצאו ללקוחות. רק שורות הסעה – אספקת עובדים ושאר השורות לא נכללות. בפוקס – רק החשבונית שנשלחת לאנדריי.</p></section>`; }
+function apprHTML(l, lc){
+  const mdA = monthDoc(S.ym); const mlA = mdA && mdA.lines && mdA.lines[l.id] || {};
+  const a = mlA.appr==='yes' ? 'yes' : mlA.appr==='no' ? 'no' : '';
+  const amt = mlA.apprAmt!=null ? mlA.apprAmt : '';
+  return `<div class='apr'><div class='al'>אישור הסניף ל${monthName(S.ym)}</div>
+    <button class='y${a==='yes'?' on':''}' data-act='appr' data-id='${l.id}' data-v='yes'>✓ אושר</button>
+    <button class='n${a==='no'?' on':''}' data-act='appr' data-id='${l.id}' data-v='no'>✗ לא אושר</button>
+    ${a==='yes'?`<label>סכום שאושר ₪<input type='number' inputmode='decimal' min='0' data-m='apprAmt' data-id='${l.id}' value='${amt}' placeholder='${Math.round(lc.rev)} (לפי החישוב)'></label><div class='agap' id='ag-${l.id}'>${apprGap(l, lc)}</div>`:''}</div>`;
+}
+function apprState(l, ym){ const md = monthDoc(ym||S.ym); const ml = md && md.lines && md.lines[l.id] || {};
+  return ml.appr==='yes' ? 'yes' : ml.appr==='no' ? 'no' : 'wait'; }
+function apprPill(l){ const s = apprState(l);
+  return s==='yes' ? ` <span class='pill ok'>אושר</span>` : s==='no' ? ` <span class='pill bad'>לא אושר</span>` : ` <span class='pill wait'>ממתין</span>`; }
+function apprGap(l, lc){ const md = monthDoc(S.ym); const ml = md && md.lines && md.lines[l.id] || {};
+  if(ml.appr!=='yes' || ml.apprAmt==null || ml.apprAmt==='') return '';
+  const d = num(ml.apprAmt) - lc.rev;
+  if(Math.abs(d)<0.5) return `<span class='p-pos'>תואם לחישוב</span>`;
+  return `<span class='gapw'>פער מול החישוב: ${d>0?'+':'−'}${ils(Math.abs(d))}</span>`; }
+function apprStats(ym){ const s = {n:0, y:0, no:0, wait:0, amt:0, calc:0, calcAll:0}; const md = monthDoc(ym);
+  for(const l of liveLines(ym)){ const ml = md && md.lines && md.lines[l.id] || {}; const rev = lineCalc(l, ym).rev; s.n++; s.calcAll += rev;
+    if(ml.appr==='yes'){ s.y++; s.calc += rev; s.amt += (ml.apprAmt!=null && ml.apprAmt!=='') ? num(ml.apprAmt) : rev; }
+    else if(ml.appr==='no') s.no++; else s.wait++; }
+  return s; }
+function apprBarInner(ym){ const s = apprStats(ym), f = S.af||'';
+  const chip = (v,t,n)=>`<button class='chip${f===v?' on':''}' data-act='af' data-v='${v}'>${t} <b>${n}</b></button>`;
+  const w = x => s.n ? (x/s.n*100).toFixed(1) : 0;
+  const d = s.amt - s.calc;
+  return `<div class='abh'><b>אישורי סניפים – ${monthName(ym)}</b><span>${s.y} מתוך ${s.n} אושרו</span></div>
+    <div class='abt'><i class='y' style='width:${w(s.y)}%'></i><i class='n' style='width:${w(s.no)}%'></i></div>
+    <div class='abs'><span>סכום שאושר <b>${ils(s.amt)}</b> מתוך <b>${ils(s.calcAll)}</b></span>${Math.abs(d)>=0.5?`<span class='gapw'>פער מול החישוב בסניפים שאושרו: ${d>0?'+':'−'}${ils(Math.abs(d))}</span>`:''}</div>
+    <div class='chips'>${chip('','הכל',s.n)}${chip('wait','ממתין',s.wait)}${chip('yes','אושר',s.y)}${chip('no','לא אושר',s.no)}</div>`; }
+function apprBarHTML(ym){ return S.lines.length ? `<div class='card abar' id='abar'>${apprBarInner(ym)}</div>` : ''; }
+function prevYm(ym){ let [y,m] = ym.split('-').map(Number); m--; if(m<1){ m=12; y--; } return y+'-'+String(m).padStart(2,'0'); }
+function trendInner(ym, c){ const p = prevYm(ym); if(!S.months[p]) return '';
+  const pc = monthCalc(p), d = c.profit - pc.profit, name = MONTHS[+p.slice(5)-1];
+  if(Math.abs(d)<0.5) return `הכנסות זהות ל${name}`;
+  const pct = Math.abs(pc.profit)>=1 ? Math.round(Math.abs(d)/Math.abs(pc.profit)*100) : null;
+  return `<span class='${d>0?'p-pos':'p-neg'}'>${d>0?'▲':'▼'} ${ils(Math.abs(d))}${pct!=null?` (${d>0?'+':'−'}${pct}%)`:''}</span> הכנסות מול ${name}`; }
+function trendHTML(ym, c){ return `<div class='trend' id='trend'>${trendInner(ym, c)}</div>`; }
+function yearBarsHTML(y){ const ps = [];
+  for(let m=1; m<=12; m++){ const ym = y+'-'+String(m).padStart(2,'0'); ps.push({ym, m, p: monthCalc(ym).profit, saved: !!S.months[ym]}); }
+  const max = Math.max(1, ...ps.map(x=>Math.abs(x.p)));
+  return `<div class='card ybars'><div class='abh'><b>הכנסות לפי חודש – ${y}</b><span>לחיצה על עמודה פותחת את החודש</span></div><div class='ybw'>${ps.map(x=>`<button class='yb${x.p<0?' neg':''}${x.saved?'':' fc'}' data-act='goto' data-ym='${x.ym}' title='${MONTHS[x.m-1]}: ${ils(x.p)}'><i style='height:${Math.max(2, Math.round(Math.abs(x.p)/max*100))}px'></i><small>${MONTHS[x.m-1].slice(0,3)}</small></button>`).join('')}</div></div>`; }
+function alertsInner(ym, c){ const s = apprStats(ym), it = []; const md = monthDoc(ym); let gaps = 0; const losing = [];
+  for(const l of liveLines(ym)){ const ml = md && md.lines && md.lines[l.id] || {}; const lc = lineCalc(l, ym);
+    if(lc.profit < -0.5) losing.push(l);
+    if(ml.appr==='yes' && ml.apprAmt!=null && ml.apprAmt!=='' && Math.abs(num(ml.apprAmt)-lc.rev)>=0.5) gaps++; }
+  if(s.wait) it.push(`<button class='al-i warn' data-act='af' data-v='wait'><b>${s.wait}</b> ${s.wait===1?'סניף ממתין':'סניפים ממתינים'} לאישור</button>`);
+  if(s.no) it.push(`<button class='al-i bad' data-act='af' data-v='no'><b>${s.no}</b> ${s.no===1?'סניף לא אישר':'סניפים לא אישרו'}</button>`);
+  if(gaps) it.push(`<button class='al-i warn' data-act='af' data-v='yes'><b>${gaps}</b> ${gaps===1?'אישור':'אישורים'} בסכום שונה מהחישוב</button>`);
+  if(c.drvPaid && c.drvPaid.none>0.5) it.push(`<button class='al-i warn' data-act='jump' data-to='drv-tot'>לא סומן מי שילם לנהגים: <b>${ils(c.drvPaid.none)}</b></button>`);
+  if(losing.length) it.push(`<span class='al-i bad'><b>${losing.length}</b> ${losing.length===1?'קו':'קווים'} בהפסד: ${losing.slice(0,3).map(l=>esc(l.name)).join(', ')}${losing.length>3?'…':''}</span>`);
+  return `<b class='al-t'>דורש טיפול</b>` + (it.length ? it.join('') : `<span class='al-i ok'>הכל מסודר לחודש הזה</span>`); }
+function alertsHTML(ym, c){ return S.lines.length ? `<div class='alerts' id='alerts'>${alertsInner(ym, c)}</div>` : ''; }
+function applySearch(){ const q = (S.q||'').trim().toLowerCase();
+  document.querySelectorAll('.cwrap>.group').forEach(g=>{ const h2 = g.querySelector('h2'), cn = h2 ? h2.textContent : ''; let any = false;
+    g.querySelectorAll('.lgrid>.card').forEach(cd=>{ const b = cd.querySelector('.lt b'); const ok = !q || (cn+' '+(b ? b.textContent : '')).toLowerCase().includes(q);
+      cd.style.display = ok ? '' : 'none'; if(ok) any = true; });
+    g.style.display = (any || !q) ? '' : 'none'; }); }
+function yearClientsHTML(y){ const agg = {};
+  for(let m=1; m<=12; m++){ const g = monthCalc(y+'-'+String(m).padStart(2,'0')).groups || {};
+    for(const cl in g){ const a = agg[cl] || (agg[cl] = {rev:0, exp:0}); a.rev += g[cl].rev; a.exp += g[cl].exp; } }
+  const rows = Object.keys(agg).map(cl=>({cl, rev:agg[cl].rev, exp:agg[cl].exp, p:agg[cl].rev-agg[cl].exp})).sort((a,b)=>b.p-a.p);
+  if(!rows.length) return '';
+  const max = Math.max(1, ...rows.map(r=>Math.abs(r.p)));
+  return `<div class='card'><div class='abh'><b>הכנסות לפי לקוח – ${y}</b><span>כולל חודשי צפי</span></div><table class='yc'><thead><tr><th>לקוח</th><th>הכנסות</th><th>עלות נהגים</th><th>רווח</th><th></th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.cl||'ללא לקוח')}</td><td>${ils(r.rev)}</td><td>${ils(r.exp)}</td><td class='${r.p>=0?'p-pos':'p-neg'}'><b>${ils(r.p)}</b></td><td class='ycb'><i class='${r.p<0?'neg':''}' style='width:${Math.max(2, Math.round(Math.abs(r.p)/max*100))}%'></i></td></tr>`).join('')}</tbody></table></div>`; }
+function drvAddHTML(c){
+  if(!c.drvPct) return `<p class="note" style="margin:6px 0 0">אפשר להוסיף אחוז על סך התשלום לנהגים. התוספת נרשמת כהוצאה ומתחלקת חצי-חצי בין זוהיר לשעיב.</p>`;
+  return `<div class="sl"><span>תוספת ${c.drvPct}%</span><b>${ils(c.drvAdd)}</b></div>
+    <div class="sl"><span>מתוכה: שעיב ${ils(c.drvAdd/2)} · זוהיר ${ils(c.drvAdd/2)}</span><b></b></div>
+    <div class="sl tot"><span>סה״כ נהגים כולל תוספת</span><b>${ils(c.drvBase+c.drvAdd)}</b></div>`;
+}
+function drvTot(c){ return `שעיב ${ils(c.drvPaid.shuaib)} · זוהיר ${ils(c.drvPaid.zohir)}${c.drvPaid.none?` · <span style="color:var(--neg)">לא סומן ${ils(c.drvPaid.none)}</span>`:""}`; }
+function splitOf(profit, paidS, paidZ){
+  const half = profit/2;
+  return {profit, half, paidS, paidZ, toS: half+paidS, toZ: half+paidZ, diff: (paidS-paidZ)/2};
+}
+function splitHTML(sp, label){
+  const who = sp.diff>0.5 ? `זוהיר צריך להעביר לשעיב <b>${ils(sp.diff)}</b>` : sp.diff<-0.5 ? `שעיב צריך להעביר לזוהיר <b>${ils(-sp.diff)}</b>` : "ההוצאות מאוזנות – אין העברה בין השותפים";
+  const col = (name, paid, to) => `<div class="pcard">
+      <div class="l" style="font-weight:700;color:var(--brand-dark);font-size:14px">${name}</div>
+      <div class="sl"><span>חצי רווח</span><b>${ils(sp.half)}</b></div>
+      <div class="sl"><span>+ החזר הוצאות</span><b>${ils(paid)}</b></div>
+      <div class="sl tot"><span>מגיע לו</span><b>${ils(to)}</b></div></div>`;
+  return `<div class="card split">
+    <div class="sl" style="font-size:14px"><span>רווח נקי ${label}</span><b class="${sp.profit>=0?"p-pos":"p-neg"}">${ils(sp.profit)}</b></div>
+    <div style="display:flex;gap:8px;margin:8px 0">${col("שעיב", sp.paidS, sp.toS)}${col("זוהיר", sp.paidZ, sp.toZ)}</div>
+    <div class="banner" style="margin:0">⚖️ איזון בין השותפים: ${who}</div>
+    <p class="note" style="margin:8px 2px 0">החישוב: הרווח הנקי (אחרי כל ההוצאות) מתחלק חצי-חצי, וכל שותף מקבל בחזרה את מה ששילם מכיסו. סה״כ למשיכה: ${ils(sp.toS+sp.toZ)}.</p></div>`;
+}
+function discLabel(l, lc){
+  if(!lc.disc) return "🏷️ הוסף הנחה";
+  if(!lc.discN) return `🏷️ הנחה ${lc.disc}% · לא סומנו ${unitWord(l)}`;
+  return `🏷️ הנחה ${lc.disc}% · ${lc.discN} ${unitWord(l)} · <b style="color:var(--neg)">−${ils(lc.discAmt)}</b>`; }
+function openDisc(lineId){
+  const line = S.lines.find(x=>x.id===lineId); if(!line) return;
+  const lc0 = lineCalc(line, S.ym), u = (KIND[line.kind]||KIND.direction).unit, uw = unitWord(line);
+  const m = document.createElement("div");
+  m.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:45;display:flex;align-items:flex-end;justify-content:center";
+  m.innerHTML = `<div class="card" style="width:100%;max-width:480px;margin:0;border-radius:18px 18px 0 0;padding:18px">
+    <div class="lt" style="margin-bottom:12px"><b style="font-size:17px">🏷️ הנחה – ${esc(line.name)}</b><button class="btn ghost" data-x aria-label="סגור">✕</button></div>
+    <label class="f">כמה אחוז הנחה?<input id="ds-p" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="${num(line.disc)||""}" placeholder="לדוגמה: 10"></label>
+    <div class="row" style="margin-top:6px;gap:6px">${[5,10,15,20].map(x=>`<button class="btn small" data-p="${x}">${x}%</button>`).join("")}</div>
+    <label class="f" style="margin-top:12px">כמה ${uw} קיבלו את ההנחה ב${monthName(S.ym)}?<input id="ds-n" type="number" inputmode="numeric" min="0" value="${lc0.discN||""}" placeholder="מתוך ${lc0.units}"></label>
+    <button class="btn small" data-all style="margin-top:6px">כל ה${uw} (${lc0.units})</button>
+    <div class="banner" id="ds-sum" style="margin:12px 0 0"></div>
+    <div class="row" style="margin-top:10px"><button class="btn primary" data-save style="flex:1">שמור הנחה</button><button class="btn" data-clear style="color:var(--neg)">בטל הנחה</button></div></div>`;
+  document.body.appendChild(m);
+  const P = m.querySelector("#ds-p"), N = m.querySelector("#ds-n");
+  const calc = ()=>{ const p=Math.min(100,Math.max(0,num(P.value))), n=Math.min(lc0.units,Math.max(0,Math.round(num(N.value))));
+    const per = num(line.price)*p/100, tot = per*n;
+    m.querySelector("#ds-sum").innerHTML = p ? `מחיר ל${u}: ${ils(line.price)} → <b>${ils(num(line.price)-per)}</b> (הנחה ${ils(per)})<br>${n} ${uw} × ${ils(per)} = <b style="color:var(--neg)">−${ils(tot)}</b><br>הכנסה: ${ils(lc0.gross)} → <b>${ils(lc0.gross-tot)}</b>` : "כתוב אחוז הנחה";
+    return {p,n}; };
+  calc(); setTimeout(()=>P.focus(),50);
+  m.addEventListener("input", calc);
+  const save = (p, n)=>{
+    S.lines = S.lines.map(l=>l.id!==lineId ? l : Object.assign({}, l, {disc:p}));
+    saveLines();
+    cloneMonth(S.ym); const mo = ensureMonth(); const ml = mo.lines[lineId] = Object.assign({}, mo.lines[lineId]);
+    ml.discN = n || null; saveMonth();
+    m.remove(); render(); };
+  m.addEventListener("click", e=>{
+    if(e.target===m || e.target.closest("[data-x]")){ m.remove(); return; }
+    const pb = e.target.closest("[data-p]"); if(pb){ P.value = pb.dataset.p; calc(); N.focus(); return; }
+    if(e.target.closest("[data-all]")){ N.value = lc0.units; calc(); return; }
+    if(e.target.closest("[data-clear]")){ save(0, 0); return; }
+    if(e.target.closest("[data-save]")){ const v = calc(); save(v.p, v.n); }
+  });
+}
+function groupLine(g){ g=g||{rev:0,exp:0}; if(DRIVERS_OFF) return ils(g.rev); const p=g.rev-g.exp; return `${ils(g.rev)} · רווח <b class="${p>=0?"p-pos":"p-neg"}">${ils(p)}</b>`; }
+function mvLabel(l, lc){ return `<small>${lc.units} ${unitWord(l)}</small><b>${ils(lc.rev)}</b>`; }
+function lineNums(lc){
+  if(DRIVERS_OFF) return `<div>הכנסה<b>${ils(lc.rev)}</b></div>`;
+  return `<div>הכנסה<b>${ils(lc.rev)}</b></div><div>עלות נהגים<b>${ils(lc.exp)}</b></div><div>רווח<b class="${lc.profit>=0?"p-pos":"p-neg"}">${ils(lc.profit)}</b></div>`;
+}
+function updateMonthNumbers(){
+  if(S.tab!=="month") return;
+  const c = monthCalc(S.ym);
+  const set=(id,v)=>{const el=document.getElementById(id); if(el) el.innerHTML=v;};
+  set("k-rev",ils(c.rev)); set("k-exp",ils(c.exp)); set("k-pro",ils(c.profit));
+  set("k-mar",(c.rev?Math.round(c.profit/c.rev*100):0)+"%");
+  const pb=document.getElementById("k-pbox"); if(pb){pb.classList.toggle("pos",c.profit>=0);pb.classList.toggle("neg",c.profit<0);}
+  for(const cl of clients()) set("g-"+cl, groupLine(c.groups[cl]));
+  for(const p of PAYERS) set("g-pay-"+p.id, ils(c.byPayer[p.id]));
+  set("abar", apprBarInner(S.ym)); set("alerts", alertsInner(S.ym, c)); set("trend", trendInner(S.ym, c)); set("drv-tot", drvTot(c)); set("dt-base", ils(c.drvBase)); set("dt-add", drvAddHTML(c));
+  for(const x of c.drv){ const k=x.key.replace(":","_"); set("pc-"+k, ils(x.cost)); set("ps-"+k, ils(paidParts(x).s)); set("pd-"+k, x.days+" ימים"); }
+  set("split", splitHTML(splitOf(c.profit, c.paidS, c.paidZ), "לחודש"));
+  for(const l of S.lines){ const lc=lineCalc(l,S.ym); set("n-"+l.id, lineNums(lc)); set("mv-"+l.id, mvLabel(l, lc)); set("ag-"+l.id, apprGap(l, lc)); set("dc-"+l.id, discLabel(l,lc)); set("d-"+l.id, daysLabel(l,lc)); for(const d of driversOf(l)) set("dn-"+d.id, drvSum(d,lc)); }
+}
+function renderYear(){
+  const y = S.year; let tr=0,te=0, ap=0, aS=0, aZ=0, nAct=0;
+  let h = `<div class="monthbar"><button class="btn" data-act="yprev">→</button><b>${y}</b><button class="btn" data-act="ynext">←</button></div>`;
+  let rows = "";
+  for(let m=1;m<=12;m++){
+    const ym = y+"-"+String(m).padStart(2,"0"); const c = monthCalc(ym); const saved = !!S.months[ym];
+    tr+=c.rev; te+=c.exp;
+    if(saved){ ap+=c.profit; aS+=c.paidS; aZ+=c.paidZ; nAct++; }
+    rows += `<tr data-act="goto" data-ym="${ym}" style="cursor:pointer"><td>${MONTHS[m-1]}${saved?"":' <span class="tag">צפי</span>'}</td><td>${ils(c.rev)}</td><td>${ils(c.exp)}</td><td class="${c.profit>=0?"p-pos":"p-neg"}">${ils(c.profit)}</td></tr>`;
+  }
+  h += kpis({rev:tr,exp:te,profit:tr-te}); h += yearBarsHTML(y); h += yearClientsHTML(y);
+  h += `<div class="card"><table class="yt"><thead><tr><th>חודש</th><th>הכנסות</th><th>הוצאות</th><th>רווח</th></tr></thead><tbody>${rows}
+    <tr class="tot"><td>סה״כ</td><td>${ils(tr)}</td><td>${ils(te)}</td><td class="${tr-te>=0?"p-pos":"p-neg"}">${ils(tr-te)}</td></tr></tbody></table></div>
+    <p class="note">"צפי" = חודש שעוד לא נערך, מחושב לפי ימי לוח השנה והעלויות הקבועות. לחיצה על חודש פותחת אותו.</p>
+    <section class="group"${EXP_OFF?' style="display:none"':''}><div class="ghead"><h2>חלוקת רווח שנתית – שעיב / זוהיר</h2><span>${nAct} חודשים שנערכו</span></div>
+    ${nAct ? splitHTML(splitOf(ap, aS, aZ), `ל-${y} (חודשים שנערכו)`) : '<div class="card"><p class="note" style="margin:0">עדיין אין חודשים שנערכו בשנה הזו.</p></div>'}</section>`;
+  return h;
+}
+/* ---------- drivers tab: what each driver is owed, advance received, balance ---------- */
+function drvKey(n){ return String(n||"").trim().replace(/\s+/g," ") || "ללא שם"; }
+const sgn = v => v < -0.5 ? "−" + ils(-v) : ils(v);
+function driversSummary(ym){
+  const c = monthCalc(ym), map = {}, out = [];
+  for(const x of c.drv){ const k = drvKey(x.d.name);
+    let o = map[k]; if(!o){ o = map[k] = {name:k, cost:0, days:0, lines:[]}; out.push(o); }
+    o.cost += x.cost; o.days += x.days;
+    o.lines.push({t:(x.line.client ? x.line.client+" · " : "")+x.line.name, days:x.days, cost:x.cost, daily:x.d.mode==="day", rate:num(x.d.rate)}); }
+  const md = monthDoc(ym), advs = md && Array.isArray(md.advs) ? md.advs : [];
+  for(const o of out){ o.advs = []; advs.forEach((a,ix)=>{ if(a && a.name===o.name) o.advs.push({ix, amt:num(a.amt), note:a.note||"", by:a.by||""}); });
+    o.adv = o.advs.reduce((s,a)=>s+a.amt, 0); o.left = o.cost - o.adv; }
+  return out;
+}
+function drvTotals(list){ return list.reduce((t,o)=>{ t.cost+=o.cost; t.adv+=o.adv; t.left+=o.left; if(o.adv>0) t.n++;
+  for(const a of o.advs) t[a.by==="shuaib"?"s":a.by==="zohir"?"z":"u"] += a.amt; return t; }, {cost:0, adv:0, left:0, n:0, s:0, z:0, u:0}); }
+const GIVERS = [["","מי נתן?"],["shuaib","שעיב"],["zohir","זוהיר"]];
+const giver = by => by==="shuaib" ? "שעיב" : by==="zohir" ? "זוהיר" : "לא סומן מי נתן";
+function byLine(t){ if(!(t.adv>0)) return "";
+  return `מפרעות: שעיב נתן <b>${ils(t.s)}</b> · זוהיר נתן <b>${ils(t.z)}</b>` + (t.u>0.5 ? ` · <span class="gapw">לא סומן מי נתן ${ils(t.u)}</span>` : ""); }
+function advBy(o){ if(!(o.adv>0)) return ""; const t = {s:0, z:0, u:0};
+  for(const a of o.advs) t[a.by==="shuaib"?"s":a.by==="zohir"?"z":"u"] += a.amt;
+  const p = []; if(t.s) p.push("שעיב "+ils(t.s)); if(t.z) p.push("זוהיר "+ils(t.z)); if(t.u) p.push(`<span class="gapw">לא סומן ${ils(t.u)}</span>`);
+  return `<span>סה״כ מפרעות · ${p.join(" · ")}</span><b>${ils(o.adv)}</b>`; }
+function advRows(o){ const dis = S.readOnly ? " disabled" : "";
+  return `<div class="dh" style="margin:10px 0 6px">מפרעות${o.advs.length ? " ("+o.advs.length+")" : ""}</div>` + o.advs.map(a=>`<div class="vrow">
+      <input type="number" inputmode="decimal" min="0" data-ai="${a.ix}" data-af="amt" value="${a.amt||""}" placeholder="סכום ₪" aria-label="סכום המפרעה"${dis}>
+      <select data-ai="${a.ix}" data-af="by" aria-label="מי נתן את המפרעה"${dis}>${GIVERS.map(g=>`<option value="${g[0]}"${a.by===g[0]?" selected":""}>${g[1]}</option>`).join("")}</select>
+      <button class="btn ghost" data-act="advdel" data-ai="${a.ix}" aria-label="מחק מפרעה"${dis}>✕</button>
+      <input class="vn" data-ai="${a.ix}" data-af="note" value="${esc(a.note)}" placeholder="תאריך / הערה (לא חובה)" aria-label="תאריך או הערה"${dis}></div>`).join("")
+    + (S.readOnly ? "" : `<button class="btn small" data-act="advadd" data-name="${esc(o.name)}" style="margin-bottom:8px">+ הוסף מפרעה</button>`); }
+function advPill(o){ const n = o.advs.filter(a=>a.amt>0).length; return o.adv>0 ? `<span class="pill ok">${n>1 ? "קיבל "+n+" מפרעות · " : "קיבל מפרעה "}${ils(o.adv)}</span>` : `<span class="pill wait">לא קיבל מפרעה</span>`; }
+function leftHTML(o){
+  if(o.left < -0.5) return `<span>קיבל יותר ממה שמגיע לו</span><b class="p-neg">${ils(-o.left)}</b>`;
+  if(o.left < 0.5 && o.cost > 0) return `<span>שולם במלואו</span><b class="p-pos">✓</b>`;
+  return `<span>נותר לשלם לו</span><b>${ils(o.left)}</b>`; }
+/* ---------- fuel link: which TEN device / card each driver holds (figures copied in from the fuel report tool) ---------- */
+const meansWord = t => t==="הת" ? "התקן" : t==="כר" ? "כרטיס" : "אמצעי";
+function allMeans(){ const map = {};
+  for(const ym of Object.keys(S.fuel||{}).sort()){ for(const x of ((S.fuel[ym]||{}).means||[])){ const k = String(x.no);
+    const o = map[k] || (map[k] = {no:k, type:x.type||"", plates:[]}); o.type = x.type || o.type;
+    for(const p of (x.plates||[])) if(!o.plates.includes(p)) o.plates.push(p); } }
+  return Object.keys(map).map(k=>map[k]).sort((a,b)=>a.type===b.type ? a.no.localeCompare(b.no) : (a.type==="הת" ? -1 : 1)); }
+function drvMeans(name){ const r = (S.dfuel||[]).find(x=>x.name===name); return r && Array.isArray(r.means) ? r.means.map(String) : []; }
+function setDrvMeans(name, list){ S.dfuel = (S.dfuel||[]).filter(x=>x.name!==name); if(list.length) S.dfuel.push({name, means:list}); schedule("config/drvFuel", ()=>({by:S.dfuel})); }
+function drvFuel(name, ym){ const doc = (S.fuel||{})[ym]; if(!doc) return null; const mine = drvMeans(name); let amt = 0, lit = 0;
+  for(const x of (doc.means||[])) if(mine.includes(String(x.no))){ amt += num(x.amt); lit += num(x.liters); }
+  const k = num(doc.total) > 0 && num(doc.beforeVat) > 0 ? num(doc.beforeVat)/num(doc.total) : 1/1.18;
+  return {amt, lit, noVat: amt*k}; }
+function meansLabel(x){ return `${meansWord(x.type)} ${x.no}${x.plates.length ? " · רכב "+x.plates.join(", ") : ""}`; }
+function fuelBlock(name){
+  const all = allMeans(), mine = drvMeans(name), dis = S.readOnly ? " disabled" : "";
+  let h = `<div class="dh" style="margin:10px 0 6px">⛽ התקן / כרטיס תדלוק</div>`;
+  if(!all.length && !mine.length) return h + `<p class="note" style="margin:0 0 8px">עדיין לא הועברו נתונים מדוח הדלק TEN.</p>`;
+  h += mine.map(no=>{ const x = all.find(a=>a.no===no) || {no, type:"", plates:[]};
+    return `<span class="fchip">${esc(meansLabel(x))}${S.readOnly ? "" : `<button data-act="fdel" data-name="${esc(name)}" data-no="${esc(x.no)}" aria-label="הסר ${esc(meansLabel(x))}">✕</button>`}</span>`; }).join("");
+  const rest = all.filter(a=>!mine.includes(a.no));
+  if(rest.length) h += `<select data-fadd="${esc(name)}" aria-label="הוסף התקן או כרטיס תדלוק" style="margin:2px 0 8px"${dis}><option value="">+ בחר התקן או כרטיס…</option>${rest.map(a=>`<option value="${esc(a.no)}">${esc(meansLabel(a))}</option>`).join("")}</select>`;
+  if(mine.length){ const f = drvFuel(name, S.ym);
+    h += f ? `<div class="sl"><span>דלק ב${monthName(S.ym)} · ${Math.round(f.lit)} ליטר</span><b>${ils(f.noVat)} בלי מע״מ</b></div><div class="sl" style="font-size:11.5px"><span>כולל מע״מ: ${ils(f.amt)} · לפי חשבונית TEN</span></div>`
+           : `<div class="sl"><span>אין עדיין חשבונית TEN ל${monthName(S.ym)}</span></div>`; }
+  return h; }
+function renderDrivers(){
+  const [y,m] = S.ym.split("-").map(Number);
+  const list = driversSummary(S.ym), t = drvTotals(list);
+  let h = `<div class="monthbar">
+    <button class="btn" data-act="mprev" aria-label="חודש קודם">→</button>
+    <b>${MONTHS[m-1]} ${y}</b>
+    <button class="btn" data-act="mnext" aria-label="חודש הבא">←</button></div>`;
+  h += `<div class="kpis">
+    <div class="kpi"><div class="l">מגיע לנהגים</div><div class="v" id="vk-cost">${ils(t.cost)}</div></div>
+    <div class="kpi"><div class="l">מפרעות ששולמו</div><div class="v" id="vk-adv">${ils(t.adv)}</div></div>
+    <div class="kpi"><div class="l">נותר לשלם</div><div class="v" id="vk-left">${sgn(t.left)}</div></div>
+    <div class="kpi"><div class="l">קיבלו מפרעה</div><div class="v" id="vk-n">${t.n} מתוך ${list.length}</div></div></div>`;
+  h += `<div class="trend" id="vk-by">${byLine(t)}</div>`;
+  if(!list.length) return h + '<div class="empty">עדיין אין נהגים. מוסיפים נהג ליד כל סניף בלשונית "חודשי".</div>';
+  h += `<div class="row" style="margin:-4px 0 12px"><button class="btn" data-act="dpdf">📄 שלח / הורד רשימת נהגים PDF</button><button class="btn" data-act="dwa" style="background:#128C4B;color:#fff;border-color:#128C4B;font-weight:700">💬 שלח את הטבלה בוואטסאפ</button></div>`;
+  h += '<p class="note">כל נהג מופיע פעם אחת, גם אם הוא נוהג בכמה סניפים. הסכום שמגיע לו מחושב אוטומטית מהימים והתעריף בלשונית החודשית. לכל נהג אפשר להוסיף כמה מפרעות, ולכל מפרעה לסמן מי נתן אותה (שעיב / זוהיר) – והיתרה לתשלום מתעדכנת. המפרעה לא משנה את הרווח, רק את מה שנשאר לשלם לנהג.</p>';
+  h += '<div class="vgrid">';
+  list.forEach((o,i)=>{
+    h += `<div class="card">
+      <div class="vh"><b>🚐 ${esc(o.name)}</b><span id="vp-${i}">${advPill(o)}</span></div>
+      ${o.lines.map(l=>`<div class="sl"><span>${esc(l.t)} · ${l.daily ? l.days+" ימים × "+ils(l.rate) : "חודשי"}</span><b>${ils(l.cost)}</b></div>`).join("")}
+      <div class="sl tot"><span>מגיע לו ל${MONTHS[m-1]}</span><b>${ils(o.cost)}</b></div>
+      ${fuelBlock(o.name)}
+      <div class="va">${advRows(o)}</div>
+      <div class="sl" id="vb-${i}">${advBy(o)}</div>
+      <div class="vleft" id="vl-${i}">${leftHTML(o)}</div></div>`;
+  });
+  return h + '</div>';
+}
+function updateDrivers(){
+  if(S.tab!=="drivers") return;
+  const list = driversSummary(S.ym), t = drvTotals(list);
+  const set=(id,v)=>{const el=document.getElementById(id); if(el) el.innerHTML=v;};
+  set("vk-cost", ils(t.cost)); set("vk-adv", ils(t.adv)); set("vk-left", sgn(t.left)); set("vk-n", `${t.n} מתוך ${list.length}`);
+  set("vk-by", byLine(t));
+  list.forEach((o,i)=>{ set("vp-"+i, advPill(o)); set("vl-"+i, leftHTML(o)); set("vb-"+i, advBy(o)); });
+}
+function driversHTML(ym){
+  const list = driversSummary(ym), t = drvTotals(list);
+  const td = 'style="padding:6px 10px;border-bottom:1px solid #e3e9ec;text-align:right"';
+  const tn = 'style="padding:6px 10px;border-bottom:1px solid #e3e9ec;text-align:left;font-weight:700;white-space:nowrap"';
+  const th = 'style="padding:7px 10px;background:#13495A;color:#fff;text-align:right;font-size:12px"';
+  const thn = 'style="padding:7px 10px;background:#13495A;color:#fff;text-align:left;font-size:12px"';
+  let h = `<div style="display:flex;align-items:center;gap:12px;border-bottom:4px solid #1F7A94;padding-bottom:10px;margin-bottom:14px">${logoSrc()?`<img src="${logoSrc()}" style="width:62px;height:62px;border-radius:50%">`:""}
+    <div><div style="font-size:22px;font-weight:800;color:#13495A">נהגים – תשלומים ומפרעות – ${monthName(ym)}</div>
+    <div style="font-size:12px;color:#555">ש.ז האחים זוהיר פרוייקטים בע״מ · הסעות ולוגיסטיקה</div></div></div>
+    <table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr><th ${th}>נהג</th><th ${th}>סניפים</th><th ${th}>ימים</th><th ${thn}>מגיע לו</th><th ${thn}>מפרעה</th><th ${thn}>נותר לשלם</th><th ${th}>פירוט מפרעות – מי נתן</th></tr></thead><tbody>`;
+  for(const o of list) h += `<tr><td ${td}><b>${esc(o.name)}</b></td><td style="padding:6px 10px;border-bottom:1px solid #e3e9ec;text-align:right;font-size:11.5px;color:#555">${o.lines.map(l=>esc(l.t)).join("<br>")}</td><td ${td}>${o.days}</td><td ${tn}>${ils(o.cost)}</td><td ${tn}>${o.adv>0?ils(o.adv):"—"}</td><td ${tn}><span style="color:${o.left<-0.5?"#b42318":"#13495A"}">${sgn(o.left)}</span></td><td style="padding:6px 10px;border-bottom:1px solid #e3e9ec;text-align:right;font-size:11.5px">${o.advs.filter(a=>a.amt>0).map(a=>ils(a.amt)+" · "+giver(a.by)+(a.note ? " · "+esc(a.note) : "")).join("<br>")}</td></tr>`;
+  h += `<tr style="background:#E4F2F6;font-weight:800"><td ${td} colspan="3">סה״כ – ${list.length} נהגים</td><td ${tn}>${ils(t.cost)}</td><td ${tn}>${ils(t.adv)}</td><td ${tn}>${sgn(t.left)}</td><td ${td}></td></tr></tbody></table>`;
+  return h;
+}
+function driversPdfCfg(ym){
+  return {title:`רשימת נהגים – ${monthName(ym)}`, html:()=>driversHTML(ym), file:`נהגים-תשלומים-ומפרעות-${ym}.pdf`,
+    subject:`נהגים – תשלומים ומפרעות – ${monthName(ym)}`,
+    body:()=>{ const list = driversSummary(ym), t = drvTotals(list);
+      return `מצורפת רשימת הנהגים לחודש ${monthName(ym)}.\n\n` + list.map(o=>`• ${o.name}: מגיע ${ils(o.cost)}${o.adv>0?`, מפרעה ${ils(o.adv)}`:", ללא מפרעה"}, נותר ${sgn(o.left)}`).join("\n") + `\n\nסה"כ מגיע: ${ils(t.cost)}\nמפרעות: ${ils(t.adv)}\nנותר לשלם: ${sgn(t.left)}\n\nש.ז האחים זוהיר פרוייקטים בע"מ`; }};
+}
+function renderLines(){
+  let h = '<p class="note">כאן מגדירים כל קו: לקוח, שם, מחיר ללקוח, כמה פעמים ביום וימי עבודה.</p>';
+  for(const l of S.lines){
+    const k = KIND[l.kind]||KIND.direction;
+    h += `<div class="card"><div class="cfg">
+      <label class="f">לקוח<input data-c="client" data-id="${l.id}" value="${esc(l.client)}" list="cl"></label>
+      <label class="f">שם הקו<input data-c="name" data-id="${l.id}" value="${esc(l.name)}"></label>
+      <label class="f">סוג תמחור<select data-c="kind" data-id="${l.id}">
+        <option value="direction"${l.kind==="direction"?" selected":""}>לכיוון</option>
+        <option value="trip"${l.kind==="trip"?" selected":""}>להסעה</option>
+        <option value="day"${l.kind==="day"?" selected":""}>ליום (לוגיסטיקר)</option></select></label>
+      <label class="f">מחיר ללקוח ₪<input type="number" inputmode="decimal" data-c="price" data-id="${l.id}" value="${l.price}"></label>
+      <label class="f">${k.perLabel}<input type="number" inputmode="decimal" data-c="perDay" data-id="${l.id}" value="${l.perDay}"></label>
+      <label class="f">ימי עבודה<select data-c="pattern" data-id="${l.id}">
+        <option value="5"${l.pattern==="5"?" selected":""}>א׳–ה׳</option>
+        <option value="6"${l.pattern==="6"?" selected":""}>א׳–ו׳</option></select></label>
+      <label class="f" style="flex-direction:row;align-items:center;gap:6px;color:var(--ink)"><input type="checkbox" data-c="shared" data-id="${l.id}" ${l.shared?"checked":""} style="width:auto"> ביומן משותף של הלקוח</label>
+      <div class="f" style="justify-content:flex-end"><button class="btn small" data-act="ldel" data-id="${l.id}">מחק קו</button></div>
+    </div></div>`;
+  }
+  h += `<datalist id="cl">${clients().map(c=>`<option value="${esc(c)}">`).join("")}</datalist>
+    <button class="btn primary" data-act="ladd">+ הוסף קו</button>`;
+  return h;
+}
+
+/* ---------- saving ---------- */
+const timers = {}; const writing = {}; const pending = {};
+function schedule(path, getBody){
+  if(!db || S.readOnly) return;
+  pending[path] = getBody;
+  clearTimeout(timers[path]);
+  timers[path] = setTimeout(()=>flush(path), 1500);
+  status();
+}
+let failed = false;
+function status(){
+  const el = document.getElementById("sv"); if(!el) return;
+  const busy = Object.keys(pending).length || Object.values(writing).some(Boolean);
+  if(!db || S.offline){ el.className="svst bad"; el.textContent="השמירה לא זמינה"; return; }
+  if(S.readOnly){ el.className="svst"; el.textContent="צפייה בלבד"; return; }
+  if(failed){ el.className="svst bad"; el.textContent="לא נשמר – נסה שוב"; return; }
+  if(busy){ el.className="svst"; el.textContent="יש שינויים…"; return; }
+  el.className="svst ok"; el.textContent="✓ נשמר";
+}
+async function flush(path){
+  if(writing[path]){ timers[path]=setTimeout(()=>flush(path),300); return; }
+  const g = pending[path]; if(!g) return; delete pending[path]; clearTimeout(timers[path]);
+  writing[path] = true; status();
+  try{ await db.doc(path).set(JSON.parse(JSON.stringify(g()))); failed=false; }
+  catch(e){
+    if(e && e.code==="invalid_argument"){ S.readOnly=true; render(); }
+    else if(e && e.code==="unavailable"){ pending[path]=g; setTimeout(()=>flush(path), 800+Math.random()*800); }
+    else { pending[path]=g; failed=true; if(e && e.code==="quota_exceeded") alertBanner("המאגר מלא – לא ניתן לשמור."); }
+  }
+  finally{ writing[path] = false; status(); }
+}
+async function saveAll(){
+  const b = document.getElementById("savebtn");
+  if(!db || S.readOnly){ status(); return; }
+  failed=false;
+  if(!Object.keys(pending).length){ status(); b.textContent="✓ נשמר"; setTimeout(()=>b.textContent="💾 שמור",1500); return; }
+  b.disabled=true; b.textContent="שומר…";
+  await Promise.all(Object.keys(pending).map(p=>flush(p)));
+  b.disabled=false; b.textContent = failed ? "💾 שמור" : "✓ נשמר";
+  setTimeout(()=>b.textContent="💾 שמור",1500);
+}
+document.getElementById("savebtn").addEventListener("click", saveAll);
+window.addEventListener("pagehide", ()=>{ for(const p of Object.keys(pending)) flush(p); });
+function alertBanner(t){ const b=document.createElement("div"); b.className="banner"; b.textContent=t; app.prepend(b); }
+const saveLines = () => schedule("config/lines", ()=>({lines:S.lines}));
+function ensureMonth(){ if(!S.months[S.ym]) S.months[S.ym] = {ym:S.ym, lines:{}, expenses:[]};
+  const m = S.months[S.ym]; m.lines = m.lines||{}; m.expenses = m.expenses||[]; return m; }
+const saveMonth = (ym=S.ym) => schedule("months/"+ym, ()=>S.months[ym]);
+function cloneMonth(ym){ S.months[ym] = JSON.parse(JSON.stringify(S.months[ym]||{ym, lines:{}, expenses:[]})); }
+
+/* ---------- events ---------- */
+document.querySelector(".tabs").addEventListener("click", e=>{
+  const t = e.target.closest(".tab"); if(!t) return; S.tab=t.dataset.tab; render();
+});
+app.addEventListener("input", e=>{
+  const el = e.target, id = el.dataset.id;
+  if(el.dataset.q){ S.q = el.value; applySearch(); return; }
+  if(el.dataset.fadd!=null){
+    if(S.readOnly || !el.value) return;
+    const nm = el.dataset.fadd, cur = drvMeans(nm).slice();
+    if(!cur.includes(el.value)) cur.push(el.value);
+    setDrvMeans(nm, cur); render(); return;
+  }
+  if(el.dataset.ai!=null && el.dataset.af){
+    if(S.readOnly) return;
+    cloneMonth(S.ym); const mo = ensureMonth(); const ix = +el.dataset.ai, f = el.dataset.af;
+    if(!Array.isArray(mo.advs) || !mo.advs[ix]) return;
+    mo.advs[ix] = Object.assign({}, mo.advs[ix], {[f]: f==="amt" ? Math.max(0, num(el.value)) : el.value});
+    updateDrivers(); saveMonth(); return;
+  }
+  if(el.dataset.m){
+    cloneMonth(S.ym); const m = ensureMonth();
+    const ml = m.lines[id] = Object.assign({}, m.lines[id]);
+    ml[el.dataset.m] = el.value===""? null : num(el.value);
+    updateMonthNumbers(); saveMonth();
+  } else if(el.dataset.e){
+    cloneMonth(S.ym); const m = ensureMonth();
+    m.expenses = m.expenses.map(x=>x.id===id? Object.assign({},x,{[el.dataset.e]: el.dataset.e==="amount"? num(el.value): el.value}) : x);
+    updateMonthNumbers(); saveMonth();
+  } else if(el.dataset.drvpct){
+    cloneMonth(S.ym); const m = ensureMonth();
+    m.drvPct = Math.min(100, Math.max(0, num(el.value)));
+    updateMonthNumbers(); saveMonth();
+  } else if(el.dataset.pz){
+    cloneMonth(S.ym); const m = ensureMonth(); m.drPaid = Object.assign({}, m.drPaid||{});
+    m.drPaid[el.dataset.pz] = {z: num(el.value)};
+    updateMonthNumbers(); saveMonth();
+  } else if(el.dataset.dd){
+    cloneMonth(S.ym); const m = ensureMonth();
+    const ml = m.lines[id] = Object.assign({}, m.lines[id]);
+    ml.drDays = Object.assign({}, ml.drDays||{}); if(el.value==="") delete ml.drDays[el.dataset.dd]; else ml.drDays[el.dataset.dd] = num(el.value);
+    updateMonthNumbers(); saveMonth();
+  } else if(el.dataset.dr){
+    const f = el.dataset.dr, did = el.dataset.did;
+    S.lines = S.lines.map(l=>l.id!==id ? l : Object.assign({}, l, {drivers: driversOf(l).map(d=>d.id!==did ? d : Object.assign({}, d, {[f]: f==="rate" ? num(el.value) : el.value}))}));
+    saveLines(); updateMonthNumbers();
+  } else if(el.dataset.c){
+    S.lines = S.lines.map(l=>l.id===id? Object.assign({}, l, {[el.dataset.c]: el.type==="checkbox" ? el.checked : ["price","perDay","unitCost","disc"].includes(el.dataset.c)? num(el.value) : el.value}) : l);
+    saveLines();
+    if(el.tagName==="SELECT") render(); else updateMonthNumbers();
+  }
+});
+app.addEventListener("click", e=>{
+  const b = e.target.closest("[data-act]"); if(!b) return;
+  const a = b.dataset.act;
+  if(a==="ctog"){ const cd = b.closest(".card"); S.open = S.open || {}; S.open[b.dataset.id] = cd.classList.toggle("open"); return; }
+  const shift = (d)=>{ let [y,m]=S.ym.split("-").map(Number); m+=d; if(m<1){m=12;y--;} if(m>12){m=1;y++;} S.ym=y+"-"+String(m).padStart(2,"0"); };
+  if(a==="mprev") shift(-1);
+  else if(a==="mnext") shift(1);
+  else if(a==="yprev") S.year--;
+  else if(a==="ynext") S.year++;
+  else if(a==="pdf"){ openPdf(); return; }
+  else if(a==="dpdf"){ openPdf(driversPdfCfg(S.ym)); return; }
+  else if(a==="dwa"){ openPdf(driversPdfCfg(S.ym), true); return; }
+  else if(a==="fdel"){ if(S.readOnly) return; setDrvMeans(b.dataset.name, drvMeans(b.dataset.name).filter(x=>x!==b.dataset.no)); }
+  else if(a==="advadd"){ if(S.readOnly) return; cloneMonth(S.ym); const mo = ensureMonth(); mo.advs = (Array.isArray(mo.advs) ? mo.advs : []).concat([{name:b.dataset.name, amt:0, note:"", by:""}]); saveMonth(); }
+  else if(a==="advdel"){ if(S.readOnly) return; cloneMonth(S.ym); const mo = ensureMonth(); const di = +b.dataset.ai; mo.advs = (Array.isArray(mo.advs) ? mo.advs : []).filter((_,i)=>i!==di); saveMonth(); }
+  else if(a==="settle"){ openPdf(settleCfg(S.ym)); return; }
+  else if(a==="att"){ openAtt(b.dataset.id); return; }
+  else if(a==="disc"){ openDisc(b.dataset.id); return; }
+  else if(a==="gatt"){ openGroupAtt(b.dataset.cl); return; }
+  else if(a==="call"){ openPdf(clientPdfCfg(b.dataset.cl, S.ym)); return; }
+  else if(a==="goto"){ S.ym=b.dataset.ym; S.tab="month"; }
+  else if(a==="eadd"){ cloneMonth(S.ym); ensureMonth().expenses.push({id:uid(),payer:b.dataset.payer||"shuaib",cat:CATS[0],name:"",amount:0}); saveMonth(); }
+  else if(a==="edel"){ cloneMonth(S.ym); const m=ensureMonth(); m.expenses=m.expenses.filter(x=>x.id!==b.dataset.id); saveMonth(); }
+  else if(a==="ladd"){ S.lines = S.lines.concat([{id:uid(),client:"",name:"קו חדש",kind:"direction",price:0,perDay:2,pattern:"5",unitCost:0}]); saveLines(); }
+  else if(a==="paid"){ cloneMonth(S.ym); const mo = ensureMonth(); mo.drPaid = Object.assign({}, mo.drPaid||{});
+    const k = b.dataset.key, cur = mo.drPaid[k];
+    if(b.dataset.p==="split"){ if(isSplit(cur)) delete mo.drPaid[k];
+      else { const x = monthCalc(S.ym).drv.find(y=>y.key===k); mo.drPaid[k] = {z: x ? Math.round(x.cost/2) : 0}; } }
+    else if(cur===b.dataset.p) delete mo.drPaid[k]; else mo.drPaid[k]=b.dataset.p;
+    saveMonth(); }
+  else if(a==="jump"){ const t = document.getElementById(b.dataset.to); if(t) t.scrollIntoView({behavior:"smooth", block:"center"}); return; }
+  else if(a==="af"){ S.af = b.dataset.v; }
+  else if(a==="appr"){ cloneMonth(S.ym); const mo = ensureMonth(); const ml = mo.lines[b.dataset.id] = Object.assign({}, mo.lines[b.dataset.id]);
+    ml.appr = ml.appr===b.dataset.v ? null : b.dataset.v; saveMonth(); }
+  else if(a==="dradd"){ openDriver(b.dataset.id); return; }
+  else if(a==="dredit"){ openDriver(b.dataset.id, b.dataset.did); return; }
+  else if(a==="ldel"){ const l=S.lines.find(x=>x.id===b.dataset.id);
+    if(b.dataset.sure){ S.lines=S.lines.filter(x=>x.id!==b.dataset.id); saveLines(); }
+    else { b.dataset.sure="1"; b.textContent="בטוח? לחץ שוב"; return; } }
+  else return;
+  render();
+});
+
+/* ---------- PDF report ---------- */
+const LIBS = ["https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js",
+              "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"];
+function loadScript(src){ return new Promise((res,rej)=>{ const s=document.createElement("script"); s.src=src; s.onload=res; s.onerror=()=>rej(new Error("load")); document.head.appendChild(s); }); }
+async function libs(){ if(!window.html2canvas) await loadScript(LIBS[0]); if(!(window.jspdf && window.jspdf.jsPDF)) await loadScript(LIBS[1]); }
+function monthName(ym){ const [y,m]=ym.split("-").map(Number); return MONTHS[m-1]+" "+y; }
+function reportHTML(ym){
+  const c = monthCalc(ym); const md = monthDoc(ym); const ex = md && md.expenses || [];
+  const pc = v => `color:${v>=0?"#0f7a3d":"#b42318"}`;
+  const td = 'style="padding:6px 8px;border-bottom:1px solid #ddd;text-align:right"';
+  const th = 'style="padding:6px 8px;border-bottom:2px solid #111;text-align:right;font-size:12px;color:#555"';
+  let h = `<div style="display:flex;justify-content:space-between;align-items:flex-end;border-bottom:4px solid #1F7A94;padding-bottom:10px;margin-bottom:16px">
+    <div style="display:flex;align-items:center;gap:14px"><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCADAAMADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD65yaAaQ9aUdaoBwNOzTRTqAFyaXPFNpQe1MBRThnOBzXB+Mvif4f8PiSGCRdRu0YoyxviKNv7rPzk/wCyoY+wryHWviH408XSvb6Ykq2zHG2JfLiH15+b8S3+6K2jh5NXeiOSeLgnyw95+R9A614r8PaMrHUNWto2XqitvYfUDp+OK4LW/jt4WstwtIbi6x/F0H6cfrXmNh8Oda1RxNqt9IR/cToPxPT8AK2b3wB4b0DSp9U1basNuhd3fLscdhnqT2FaKNGOm5DeJmr6RX3j9T/aLumJXT9HX243fy3VkTftAeMT/qdIGP8Arif8BVp5fCVjDayXEdnZx3KB4ftVyFZ1OMEKAfX1rQ8Vw6HpHh0ajDpyTzPIkSxsflBYgZJHUYOeOtbOKjb3DljKNS/71uxhJ+0D43U5fSUI9PJNaNj+0jqUTj+0tDGO5AK/zUfzq34j0vRdL0VLhrKGa6muVtoUClVLMwGTyTgAk1lT6H4Vudfl0BdRtF1SPrbKWR+m7jPB4OetCjGX2BSko2/ePU7nQP2hvC98wS9t57UnqcZA/ImvRvD/AI28M67GG0/VYZM9tw4+uOn44r5l8W/D/TrF7UTTwK15IIrcMvzOx6AY5rmr/wAG65ok32m0lu7d0OQyknH48MKzdKlJaaG6nXg7XUj7hVldA6MGU9CDkGjJFfH/AIS+L3jHwxMqanuv7ZThmY4bH+8B/wChA1778Pviz4d8VJHCtwsN2w/1L/LIfoOjf8BJPsKxnh5R1WqN6eLjJ2loz0MNxzSg5pkbxzRiSJ1dD0KnINOHHasLHUmLS0lFKwx1FJRQO5nUopKKYh1KG45phIArI8S69p2g6TPqep3AgtoVyzdST2VR3YngDvTim9EJtRV2Xda1bT9H06bUdSuorW1hGXkkOAPQe5PYDk14R44+I+ueK7x9G8P29xb2rZXyUJWaUeszA/Iv/TMEH+8R0rP1PUPEfxM8TBIg1ra27ZSPOY7FT3PZpyO/8PQdzXZpY+Hfh/oiyNGzySHairgzXL4z17DuSeB/PtjBUna15fkeZOpLEpyvy0117/8AAOa8N/DneyXWvSrO6jiIcRIPTHAx7cD271q3fiTQtP8ADWpX3h+FL6SzQpbkL+6lcHHGDkqD34zjj1rnZPihDqd/JpMr2saTqY/LhQkL7Bz94/l9K5DwlO3h3xVPot6P9BvGLRA9AxHb2I5H4VqqE5O9Qw+vUoRtQVkt9Nbd0emfCDxBdeL9aju5bu4iEEjI8c2AHwuWVUXCqMkc8nArb+Ndk0vhe5RRxtPH4V5Ro13ceDviNiJZTaXpEkRjQt845UgDrkcV9A+LNPk1zw8B5DwyXEIby5BhkJGcEeorKukpRkjpwTbjOm9fPvc+frvSofFnwv06bYGvLa3McZxliQcFR/3yDXUWeja1rvw00+wS2ZdTigiLxz5QgowHP4CotN8E6poVoLO98Xw6Vb72ZYw6xt8xyevzGu08BW3hjw5cT339parq17NH5Zl8iaQBc5OMjHYVtOomny6nHTouEkqjSSv111OZ8TW2pQReHLDV5YJb+XUllkECbUUDkKPXAHWs7xTokQ+IfhXVIhtubi6aaVh1IAb+gFdp4z0zQvFV1byXMetxRxEn93bYPP41V8U6Faalf6SdK1G90aHT4xFG72cu5VwB1wRnHqe9RCbVro1qQpyvyNWtZamb8TtMtNStNKimvvsj2cH2+e4AB8iMEnP1PP5H0qxDdReIF0O7t2S5srgGe3ix89zKy4VdvoPmY54HfpSy+GtW1zWtc3XthNo00CoI1IeZwi7UXjoOpOR3PHNY3wb8QW/hoTaFqVrco2lpcv55i+RIfvct25GPfIFNNclluTOEnUTeiehV+Iel+FNL1200W9vYdPuJ4Gf7RID5e4YAHHTJz16AVwXiPwVqOjTLdQEIjjzIpoW3RSDsQR/MV6hrmj2Xizw1fatqX2aUshu5pxhvLLD5IlbsFUcj1+tanww8Oz/8IVp2h3oMvkwPPIH58sSMdifXGT+FL4I36o0v7SaVvdexyfwy+M+qaHdR6Z4mMs8PQXH35APU/wDPRff749T0r6U0DWrDW7CK7sZ4pY5E3qUfcGHqD3H6joQDXzR8Rfh8kG6SGPKs3yr33f7PvXK+AvG+t+AdYVJHkn06ST5492AT6g9Fkx36N0OR0zcI1VdaM15p4d2eq/I+0cn6UorB8F+J9O8T6RDfWNwkqyLkEDGcdQR/Cw7r29wQa3c1xuLTszvhNSV0PpKRaDUlmfmkZgBSMcDNUry4CKeaoBup38NrbyTzyrFFGpZ3Y4Cgckmvn3WdX1X4neMILXTi0WnxktZBhxFGDhrpx/ePRBWh8cfFT394vhKzdzDgS6iYzyy5wsI92bArrvDWn6f8PvBc+p6oo+2yIst2YwNxbgJCnsMhQPXJrtpx9lDn+09jzK8vrFR07+5HWX+RLqcmifDbwRLPDAWitkyqZ+eeQ8ZJ9Sep7CvN9QvdM8YQxeItUuZZ2srck2duxRZc+h6hScA9xWH4w8fPreotaa5MRbF8fZ4VxFAT0BfGSw9T+Q6V03wm8BaRdG6uU1Y3MYQtHZ427WP8Z55GOw4zzWqpeyi5T37o53ivrFSMKei7NaNd0cNLY2vifQDc6fAlrqFsxZoYl27MdlHbb+o565rq/CHgzV/G2l251e3fThbMALsj53IOfkX075PQk4611Xg74V2+leJptX1C6Z7dTuS3BwjEchnPcD0/Om+LPHE+ryS6T4SuDa2EbFLnVEHzOe6Qf1f8qaqSqvlpf8MTOjTw69piXtt3Zvy3vhPwa0Wm2Vs+raxCpIiRg8qk8lpJDxGP8gVja34r1u+jeXVNVj02z7wWT+UoHo0x+Zvw2iuFn1a30of2Xo9t9ouicsBlvm7l26s3t+ZFQR+F9c1mZZ9SnfPYcEr9Oy/gM+9U4U6WstWYRq4rGaU1ywNC48Z6Hpm5rC2MrnrIihN31kf5m/Wsq4+Jl/IcW1lbn6mSY/oAK37P4dxj5mi3P3ZvmJ/E1cbwDxwCKh4ldDohlVvidziW+I3iQHK28AH/AF4t/wDFVPbfFrV7Zx9otLJvqkkJ/PJrobvwJOoJQsDWDqPhTUYAcxeYvoRS9umW8AlsdJpHxc0m9Kpq2nzxf9NABcIPxGHH4Cu10270LxDpdylhc2t3a3KhZ1LeYpHox++n45+lfP2o6JCrESW7W8n95Pl/+tWZG+r6LdC8sbmbenSaFikij3x1H5/Sn7sjP2VWnqnc+k/FOjN/whdt4a8I2dvZu0yv5LnKTEHLYbo+SBkdcDpivQ/CelXGl6Ciai0MmoTfvLpoQQm/GNq552gAAfj618+fD74sQ3IWw8SmJd+ALsLiNj28xf4T/tDj6V65ruraneeEryysrwrJNAViut2XhBHUn+Jcfx9R3z96salOVuXodNCvBy5pLW1jm/H88Oo63Bq8MuoNFpUjfY47KTa11P0Yj1UAFc9D83bGeP8AFfhi71zRRrFzoa6ZNOCZLXfuJGfvEAYUn0H1rudBmt/A+naVZ+J7+3vNXvAYonJEcUMSjOM9z057nHYc9Rr9/p/9lW8ioJJLuESww5wdp/iY9l9+/aiTatGC0KpqN5TqvXqux83/AA88X6l8PfEyxTPLJp0zjeueTjoR/wBNFH/fQyD14+wfDesWuu6VDfWkqSLIitlDwQRww9j/AIjqDXyp8QtAg1aze7swzKST5ygBHYH70Y67V6Z6H1NaP7OPj250XWv+EW1RzhnItwx43HkoPZ+o9G/3jVVaftI36oilVVKV18L/AAPqw8UZpsUkc8CTRMGR1DKR3Bpa4T1EzGuZQoPNcZ468QRaLol1fyuAIkJXJ74/yfwrf1W52Kea8I+NOqHUtSsfD6yYill3T4P8Cjc/6AD8TW9CnzzSMMVW9jSciz8EdBm1/XpfEOpoX8pxeSlud0zZ8pP+Ar831IrvvH/hO48Vtb2U13LDZJIJHWP7zEdOa2vhppI0fwVZJJHsuLofapxjo0nIX8F2r+FYPxd8USaVop0/T5fKvr8mCN1PMYI+dx9Fzz64rScpVa1o+iOelCOGwzlU9Wc941+GFjNpwj0+2WJo02quM5+vrnvUHwU8B6poOotqOrXJW2gybW2DEtvPdj/dHUL64z0rvfhyL9/A9lPqs7zSTAyQh+qQ8CME9yQN3/Aq5n4weLzoGiG0sDm+u/3cQXqM8Z+p/wAT2qYupzOmnuaSjSdNVpxtbX0ML4p+LpNev5fC2jXLR2EXGpXEZ5k/6ZKfQ9/8OvFSX0QvoPD2nXdpYHb+9mkkCJbp6DP8RqrHNa6DpkbXEjM0knzsq5aSQ8k/T/61L/wl9qq7UMyDrgWif4V7EKSpQ5IuzPj62KqYqv7WUW4rZdD0zwrpXg/TYFVNb0kvj55HvI9zH3Oa6+1u/CqAAa/o3/gbH/jXgg8bW8Z5mnH1tU/wp6+P7Qdbp/xtI/8ACuSWBUndzPWjnVWKsqLPoiLUfDA/5j+j/wDgbH/jUv8AaHhsjjXtIP8A2+x/4186D4g2He6/Ozi/wqRPiDpP8U6H/tyi/wAKn6gv5i1nlR/8umfQUl14eYca1pJ/7fI/8ao3f9gSKR/a2ln/ALe4/wDGvEk+IGgn77RH/twi/wAKmHxA8K4+cW5+unRf4VLwSX2jVZvUf/Ls9A13RNAu42A1DTjn0uY/8a8z8R+G47R2ks7y1lT+6J1P9a6Pw34i0DXpnj02wgn8v/WSHTIwiexbbjPtVzVIn1HUrXw7odtZ217dZkubmG0jV7a3H3mBC5DHoPc0ew5Fe445i6slFQ1PFdX0ws7S2+I5x1HZvr/jXW/CX4iT6BOmlavLJ/ZwbarNy1o3/wAR6jt24rq/GvgpbWPfZRbEjUKqjsBXkviLTpEY3MSETRffXH3lpU6ilozor4d7rc+nZ9J0XWL2xvNRt4bmG3/4992GSIsQRx0KE4x6HjoRjhdT17XdU/t2bSo4b7UodTRJraYAg2gBXYB6f4msT4JeMPOgHhu+cSJsJsy5+8n8UR+g5Ht9K6G/8E6qfEEureHL4wXfBL5/1iN0LDoehB91PtVK1N3ZyXnXiqa3X4lu2a9uLPym02HT/NQB7W3n82RwBwJJMYjQegyx7Yrybx9pJsNUTWtPnV0jba0sOdvB5we+09x7+le7aN4K1/UoAviXUxLD/Fb20flI/wDvEcke3A9c1B8UPC0LaD5MMCqkMe1VC4AGOn0rJ14qSsddLCVOV8ysu2/4nYfAjxkvibwzEs7j7UgIkX0kGN34HIcf7zelejHg18d/AXXbnw34zOnO52u4jCk/eYZMZ/Ebk/4FX2DDNHPBHPE26ORQ6n1BGRWOIp8srrZnRhKjlHklujzXxLfpBBJI7YVQSx9h1rwvw/byeKfiaySZKl4bU+3mvvk/JAw/CvRPiXfFdLmhVsGZliH/AAJgD+ma5j9nKD7Z4sm1BhnddXdxn2RBGv8A6MreguWEpGONfPOFPuz37VJ1iiZhhQBwPQV8/wCtGXxh8Tl09XPlLIlmpH8Ib5pW/BBXsHjq/FnpFxMWwFQmvLPgHbG71u71qblo4ZJsn+/K+0f+Oq1ThvdjKp2Hj/3koUe719Fqet61eQWVmQu2KGJMADoigcD8AK+cdU1ObxJ4zuL+XJhtTtiX0dug/BcfiTXpfxh1z7Jo0sQbBmOw/wC6AWb9AR+NeUeFLe4fSoggzd3bbh/10lYBfy3D8q3wNNXc30OPPKz9mqMd5OxLf6Dda5MLjyfMtIyUhB6Njgt+Jz+VRL4Jl7WMf5V9C2Hhq1sbGCyijGyCNY1464GM/j1qcaJCP+WY/KuWpiHKTZ6OHwcKNNQXQ+dT4ImI/wCPCL8qqX3gt4IXlltLeONBlnfACj1JNfR19ZWVnbvNMEREUszHoAOprwPXNYPjTxJPkEaJYybYbfoszj+Jx3+natKCnWlZGWNq0sLSc5HIWXh1tT3Np2mpcRA4M5Aji/B2wDV9fh7dSjn+wUPo18mf0q34j8TLZXBtraD7TMnGMZC+wA6D8hWN/wAJlracrZqB6eT/APZV3OnSjo2eHHEY6t70IJIuN8Lr2UfK/h//AMDl/wAKqz/BvXJHVoJfDmAclW1BQG9uKjHxF1mOZIRZFpXOFRYASx9huq+vjzxiDtXw3fZ99PP+NTy0+hftMYtJJfgbGn+Fvipp1lHY6dqXhu1tY/uRQ6kFUfhXq3wv+0eG9OuJdWsodQ1q8Km6u11SAKVUfKi7jnaOTz1J9hXlFn4w8TSwq0lvHC/8Ub2Ryp9D81Wl8V+Iu7Wy/Wwf+jVM1GSs2VS+sU5c0YantWrax9siZToqAEck6pb4H615R4q0yK90+PWrGIiCUttOQwdQSNwI6g4OD3q/4QsvFPjSY2Hn266c7BL2aO1eJkjJ+YKzHG4jIwPWvUfE+iW39mi1ggSOGKMRxoo4VQMAD8K5KnJBpRPXwrr1U3VPlMefpOtxyWrmJ94mt2H8Dg9P89jX0z8PPEdve2mna0MCKRQJ1/uqxCyD/gLAN/wE+teCfETSmspXIUgxPvU+3f8ASut+CuqL5d7pkrZjJFwq/wCw42yD8x+tbxtUhZnHiE6NRTR7x8YPEF/4Y8G3d7pARbtCAHZA2wZ+YgdCcZxmuc8C6xJ4q8IpLeStNcSxFnLNk+Yp2yAex+VgP9qtjW4Tr/w8Vbj55fIaGXPd0JQn8dufxry34E37Weo3ejzNj7PdLwf7rZib/wBkNc9OmnCUeqO2vVcalOon7r0+84bx9ZTaF4zjuLcmNnbCsOzqdyH8xX1d8KtZTW/BtrcqegBA9FYBgPwyR+FeDftB6UY4DfIvzQsJP++Tn+Wa7b9lzVvO0u400tnZvCj2Vg6/pIfyqpe/Rv2F/CxS8zi/ijfEXVpCD1mZ/wDvlGNaP7LkaixE3c2czf8AfU0f+Fcn8Spt+u2qZ/hm/wDQa6j9mKbFjBFn71jOv4rLEf61aX7hmVaX+1w/rodH8c7823ha7AbBZCo/GqfwXhWz8JX84GC0kUQ+ix5/m9Z37Qsp/sby/wC84H61p+AHEPgWbHGbpj/5DjqIq2HfqaTd8bFdkzzr40ag1xe/ZVb7sLce7sF/kDXQ/CjTUuvFukwlQUhmMpHtFGxH6la4Dx/cef4pmUnOBAP/AB9q9Z+BiBvFULEdLe6I+uIh/WuqHu4aTPNxX7zMKafQ9lEIHaoLnaimr0vFY2ry7Ymwa8hH0p5l8adZaHQWs4n2m5lSJsf3SckfkMV5F8P0P9hq6DdI7SyfVhn/AArq/jbcSvaq8ZJaGUS49dp5/TNcf4Hv1t7l7eJgNr/abfPRkJyR+ByCK9fA2SZ81nqlJJ9EbVh4Ckl0+C8yWNxGsrN6lgDn9ayfFHhuLRtNlvbpyqIOAOrE9APc16/oGv6faeH5BcW8j2VohZZIl3tAnXZIvXC9A4yCMZwa80168Txtrqyw7l0i35UdCQf/AGZh/wB8r7msI0qkqnKzseNw8cOqkX8jm/hl4XMl7/wkuop+83f6Mh7Y7/Qfqa9OabVtcnfSbG8u1RADezLM3yqekYOep7+1Uoorqa4ttM0mFXvbg+XbxgfKijq59FUV7F4T8J2+i6VHZwozt9+aVh80rnqx+tb4ipGlHljucGAoTxlV1qmx5hB4DYYAyB9K3dG8AweYpmTd9a9Rj0xB1SrUFkqfw15jmz6VQSKXh/S4NOs1ggjVFHYDFJq9uHjYEVtLHtXiqN+uVNZlnz98WtIDJJIF9RXn3wuuDBr9gScCVJbdvfjcP1WvcviVZiSzkOO1eFeF4/s+sWBHGzVCv57hXoYV3PIzOPuXPpzwNOLvw/qNsxyYpw4+jxqf5q1eMWStpPxa1OBPlE8Ejr9Qocfqler/AAqk3z6xFnj7Pbt/49KK818bx/ZvjBZOBjzVKn8Vcf1pwVq8kYzlz4CMu3+Z3Xxgsk1DQZnCgiaLcP8AgS5/rXEfsvXrQeJYYGPEojyPcpJGf1C16V4jj+0+DLJyMlrKI/8Ajgrx/wCBbm18dWSDjE+38rlR/wCzGooq8JROnGOzpz80UPiC+PEFm56eYyH8Vrd/ZuuxBdW9uzYMd1Nbn/gaNj/x5FrnfiQp80TDrFMrfrj+tVvhnfyad4p1CKL/AFgkW7hX1ZSJAPx2kfjW1Fc1NxObHS9nWhU7M9D/AGhQTpqkdmBqfwTch/BFwAfuzBv++o1/+JNWPjnAl54fF1Ad0TqJI2HdSMg/kRXN/DK683w5eWxbkwqwHupIP6OKzhrQa7G1V8uNg+6aPNvF8v8AxVFyx7xKw/4CxNe0/A+dU8U2wz98zxD/AIFFuH/os14n43TbriSH7rM0TH/eHH8q9A+FWr/Zb+wvieYjFM3/AAA4cf8AfJkrpguag4nm4qXs8ZTqPa59NXHQ1ga0C0bCuhuV5ODkdj61j6jFuQivHR9Rc8G+KFu3mZYZU147qMFzpsqyWhdoUbemw4eE/wCz6j2r6Y8a6RHdwOrr29K8B8Y6dKNTGlWcm52bEm3queg+p/QV2UJNu0TgxcYKLc9jOg1LV/F3kaZCVS2DH7XIqlQwHr7ew/8A1d+GsdC0dpDiK2t1JOSAWP8Aif8APSqWgaZbaNpwiiCLgZlfoDj+grI1+3l8QIocyx2anMSDjf8A7R+vpXpzkqUbyep8rTp/W6vJTVooj8H67q1/4ifxBLqR06zB2xxLOYmmT0yCGC/T+degL4zWM5GpsP8AuLz/APxyvLpvDqDlpbgn3b/61Z11o6KCBcXA/wCBf/WrmVeHVHpzwNVvSdl2PfNE+IF9E26C/uZEB58u+aUfism8fyr1TwV4zttZ8uC5aJZXIRJVXYGY9EdSTsY9sEq3Yg8V8MTtfaTMl1FcOyK33wdrr+Ir1j4ceKHvIlnmb54yEnC8b0PIYeh4z7MtEqVOutFZkqricBJOUuaJ9euMCqF7ypqHwnqh1rw1aX7sGlIMcxHeRCVY/jjP41NeD5TXkuNnZn08JKcVJdTgPHUYazkHsa+f9Jj/AOJvp4A+/qbv+C7jX0B8QJlt9MuJnOFRGY/gK8O8PxZ12yUjm3tnmf2Z+B/M13YNXZ5ObzUaR7b8HQXu9dk7JDbR/iTK1cF8SsD4pWD/ANxGY/grn+lek/B232eGtUvyP+Pq/ZVPqsSKn/oW6vL/AB27XXxMuRHyYLNwMf3mAUfq9XB3xLZhKPJl0V3/AFZ6rqaFfBenqeosYf8A0WteLfCRCfiHYBf4rv8Andp/hXuvjJFtNF8nOFghCfgq4/pXjfwMtTc/EPTePutG5/KWU/yWsqD0kzrxqsqcfNGR44tvtEd1EByynH17Vwun372Ov6bqcR2l0Ck/7SnI/pXpvieLbeuMda8t1m1aIXdsBh7eTz4v93v+hP5VrhpWZOY0eeme7yzx638PJrRDl7Jf3Y7mFstH+XzJ/wAArz34cXv2PVntZDhN5Q5P8L/KfyJU/hVv4a+IVFqocllWNllQcloTy4HupG8fRx3rnteQ6L4tYfehkJGVPDKehB91J/KtlT5ZuPRnmuu50YVPtQeo34h2L/aLuMKRIp3L9RzUXgLU1j2MfmEbeZt/vI33h/6EPxroPE6m7hgvSQzsuyVvVgB834jDfjXn9rI2ja4YyD5TEuvup+8Pw6/hSw8uV8rLx9P21Pmj6o+0fAOqLqvhe3LSiSa1At5G/vYA2P8A8CQqfzq/egAGvGvgz4mTT73ybiUC2kQRynPATPyP/wABYkH/AGX/ANmvUvFusW2kaVd6hOdyW8TSFEI3NgZwPc1xYii4VLHq5filiKCk91ucT8UNdttE0x2MiC5kU+Wp5wO7Eeg9O5wK8U0u3ZZXvpw3nyknDHLKDycn+8ep/KsPxx471PX9bOofY1RAwZUklU9Ogx6DsPqeprIPjDWO8MH5rXfhYwpK73PHzT6xiny017p6LNbteRxj7bYwxLIGliuPNzKBzj5FPy/jWt9qcj/XeHVHoI7nj/xyvI/+Ew1j/nnB+a0v/CYa1/zzh/Nf8K0qeyqO8jlw9LG0I8sEkeqzN5g5vNAX6QXR/wDZayNS0eO8Ug6ro0Z9UtrnI/8AHa8+fxlrY/gh/Nf8KafGmuAcJD/47/8AE1n7Oj5m7nj3u0anjXw5b6Z4du7648SWUhVMRwJayhpWPRQWAA+ppnwgEz2dxM4IBQKPfkms6TTfEnjVod0D/Z4jl5Su2GMepbAH9fTNdtbpZ+H9FWCH5vKGFOMGV/p/nitaUEpcy2MMXXnKkqUtZM7TwN8Yr/RtfufBVvp1s0EUhmN5KXbazKpI2r2GPc5NdtP8TNQkBH2jSR/26Tn+tfNGnR6xY3l1fxyILq6Yl3wDxnoMj6U+61/xRDki5hP1x/8AE1hy0G7tHbbHRSjTdkke3eKddu/EFhLaS6tYQJIMMY7GXOPTk1yVlAdHm1C+uLqK68zawaONkG1V4XDc5zn8xXB+CNc8SeINVaOS4MVnbnM0qgc8/dHHevYvh9ow8SeNLKxkTfZ2hF7e+hVD8iH/AHnx+ANbJU6UHOJwVHia9dUKju3+B7J4V099B8AaZYXHyzx2we4z/wA9Hy7/AJFiPwrxvwXH/wAJB8TpLnG6O41Jf+/UOZW/kor1T4w66ujeD724L/vZF8qMDqWbjj9a5H9n/R2iF7qky/8AHtELVG7GV8SSkfQbF/E159F8sJ1Ge/iYqVWlh47LV+iOi+Ll4YPDN+4PzmIovuzfKP1Ncr+zdp4m8U3l9j5LaKTaf++Yl/RZKd8cdTCRW1mp3MWNwyjuE4Ufi5X8q7D9njRzp3hCW8kHz3U2xW9UiG3P4uZDUx9yg33NK37zFQj21PN/GdsUmL4715r4stzFLDfquQp8uUeqnp/n3r2rxlZeZE+Bz1Fea6lapPBJBKuVcFSKmlK2p1VYcyaOB0O8l0bWdsUjKAwkhb9R/n2NdZ4tt49R0BNStCBCmB8vP2Zuuw/7GeVPple1cdqNrIpe2ckXFqcowHLL1z/X8xWv4U1+bT3Z1iSaJx5dzavyrg9RjuD1H6c16SfPE+arQdCpzL5mn4a1OO/0V7aVgJYhtdSemO/4Z/75bP8ADWT4h0x7qHMY23MLbkPuO1acXhlm1E+IvB0/2i1IzdWDnM0OO4H8YHTPccHBq/mK6i82BcMvysmclSP4f8D3HuDU1YP418y8NVSfsn8v8jn/AAh4gNkEZ5lt5IT+7L9PQoQevcYPUHFdG3jCJjkzaRz2+zJiue1DR7Ged5jDh3OWwxGT+BqqNCsyeIW/76b/ABprERtqiJZe224yaudC/iDTXOTDoBPr9gh/+JoGv6aOiaEPpYQ//E1iReH4D0tnP4tV638PRdrU/maPrMP5Sf7Nn/Oy+PEVgOjaMPpYQ/8AxFPXxNZjpNpI+lhD/wDEVDH4dj/59P51Ovh2M/8ALmv60vrMf5R/2ZP+dh/wlVsOl1po+ljD/wDEUp8Wwj7t7Z5/2bGP+kdKPDQY4WzWtnRvAvnyq00IC+gFS8VFfZLjlMpfbZhya5qWuypa2cWoapKP9WgUpGnvzhV/Kuv8P/Dydoft+uSJPelSEij/ANVAD2GfvN6t+Vd74Y8N29jEqRwqoHoK6qOxGwALXLWxcpqy0R62EyulQfM9X5njcvgSHn90MV538Q9MtYbyPw9pkCyX8xAcjqgPOPY459hzXtvxA8U2ulq2maRtu9UkBACYIjx1JPTI7k8Dv6HyDZBYG4vbidZbuUE3NySSADyVUnnGep6sfQcVphqMpvmlsYZjj4UFyU9ZMbp1ja6DpMVlaIZSCASg+aeU8AKPrwB/jX0X8KPDLeF/DX+mBTql4wnvmHOGx8sY9kHH1ye9cL8HvB00lzD4o1u3aN1G7TrWQcxgj/XOOzkdB2HPU8dh8UvFn/COaILWyKvqt4DHbR5+76ufQDnmjE1fbSVOGwsuwiwtN4it8TPPvi5rT6/4wj0qzU3EGnSKojU5866YgIg/HH5V654c0mPw54VtNKRw8kSFppB/y0lY5dvxYn8MV5r8DvDBnu/+Eiu8yQWzuto79Z5zkSTfQcqvvu9BXWfFnxAmlaG9ukpSe5Vl3L1jjH33+uDtHuwrOu9qMOn5nThE/exVTS+3kjyzxPc3HijxysViDIZZ0ith2IDFY/wLln+iV9NaFp1vpOj2el2v+ptIViQ+uB1+pOT+NeNfAHw28+pT+JryIKluWhtl7eaRtYj2jTCD3L17gvArPESStTXQ0wUXLmrS+1t6HmOu2okjYYryvxFZG2u2IHysa9s1CAMp4rhfFWliWNsL9Kyg7HdJXPG/E+mvOgu7Yf6RF2H8S+n+FckY8utxbBct8uw9Gz/Afr/Cex49K9OuoGikaNxyK5DxJpZt5HvLeMNC+fPjx+Z/x/Ou2jUs7M83F4f2kbrczrC+nRxc2UlzHMh4eFts8behB4c/k3pmteLxXe6ixF9Y6XrTDhpY2+zXXHZuVOfqWrB2Cd1dZAlyRtSRhlZx/ckH970Pf69WzG3uCkd7bwGX7oS7YoTjsk45H+6/T1rvTvqj52cOWXKzpJtWgC5/4R3xPGfSORpB+flt/Oqv9rgn934S8V3H+88w/wDQYxWLPBYWYBnuNf0lexO2aL8HGAf++qajWcozbeOJD/10gb/2WQ0tB3l1b+9m0/iWKx+e78GazbIOryT3aY/E8Vq6N498N3DKkd5qWntn/lqyXcf4hgrfk2a5u3Ovx86X4ts7g/3DcyQk/wDfQx+tV9UvrqPavi7w3DPG/C3RQKx/3Z0PJ/4EfpSlZ7jg2n7r+5nuGhajplzAJbkW8tt3vbMl40/66Ifni+pBX3rsrTw/aXESzW/lzxsMq8ZDAj6ivmHR2vdIkXVvBuo3N1HF8z2bn/SYh3244kHqAAfVSOa6CDW7nVbJ9d8HTG31Jf3l5pyMViuQPvOgBG1vUAj1HHA5p4ZS1TsehRzGUNJq/wCB9FQ+HI1P+p/StODSo7dN8irGo6lvlH61896V8RJLzT1nM15E33XifV512MOowTn9agvfFlpPzLHYyH1nmmuD+TuR+lQsDJ9TR51COig7/wBeR77f+L/C2kuYDqCXl0OlvZjznJ/4DwK4Txh8QdTvo3tbbGj2rcFVIkuXHuBwv4kfQ15fL4lnnTyLX7Q6HjyraERIfwAAP61Y0nQ9f1iUIdmnW56lRvkx/IVoqFGjrJ3ZhLGY3F+7TXKhL3UUjk+zW0MjTTkAQx5knnPbcep+mAo7Cu++HfgOaW6h1fxJGjzIQ9vZA7o4T2Zz0d/boPc1s+BPBNhpC77e33Tv/rJ5Dukf6n+grV8U+MdM8MxvZ2ix3+qgf6hW+SH3lb+Ee3U9hWVTETrPkpo6sNl9LCL21Z3ZueKfEVh4U0j7Xd5luJPlt7ZPvzP6Aenqa8h0DTdX8f8Ai2e4vJm2lh9uuUPywR9RBEf7xGOew+b+7mHSbHXfH2uyXUl1I0bHZcagUwqL3igU8f0HfJ+WvcdB0rS/DGgrDCsdpZ2yFmZj07lmJ5JJ6nqTUvlw6stZP8DaKnjpKUlamunf/gFmaTT/AA9oH3UtrK0iCqiLwqjhVUdz0AHc14lcHU/HvjaO3tm2PLJnd95beNDgt7rHnj+9IfQVa+IXiu78U6vFpWkRzyQeb5NvDHxJPJjnHo2OrdI1z/EePU/hh4Qh8M6URIYpdQuApupkXC8D5Y09I16D15J5NQv3EeZ/EzSb+tz9nH4Fv5+R1fh7TLTSNJtdNsYvLtraMRxr3wO5Pck5JPck1pCmJwMUoPNcbdz0krKyObuI8g1harZh0IxXTSpkVQuocg8U0M8l8UaQcmRF+YVyE0R5VhyO1e06tp4kU/LXA+IdEYM0ka4NaxkZyieUa5orQl57OIPE3+sgx/If0/KstJ4pYvLuXO3GBOw3YH92Uc7h6PgkdwRXoU0JUlXGCKwtY0OO4cz258ifrkdG+o/rXXSruO55uKwUay03OdEEunuBby3lkWXer2j+ZG6/3vLzhl90OPYdKhkW9vV3Cy0LXB/1yjWX9drZ+hNTv9r05jbyxJ5TNuMEoJhdv7ykco3+0uD6iiSKz1CQfKhuD0hupBFMf9ycYWT6Pg/WuxSjI8OdGpRfvIx54NCSbydR0jUdEuD0MLsR/wB8SZz+BFXbJdcsI3k0LUYtbsyP3sCDMhX0eFs7h9Nwq0z6hZsbFbxueunatCBn6EjafrgfWs2e308XStLDc+HrzOUkXLwMfbnI/wCAkj2otYFJPf8Ar9SO3FlqMwvPD8qaRqqHJtGfEEpHZSf9WfY/L/u1as7ia41R7/Tg2meJIHzc2jnyxcMO4z92T36N3weSmqRiVVfxFAQzECLWLLDZPbeRw/0bDe4qC/jbyIf7b/fwJ8trrNnyYx2Vs9v9h8exHWgdr/1/V/zOiFnpfjG4fULOAWmtIdt7Y4MfmsOpVeMP6r37eg3NB8HfaIw8SKyZwSM8H0PofauHneRBHdaixcxgLDrViM4HZZlPb2bGP4Wrt/Dvja4t49+qvLll2rrGmsGJHbzFIwf+BgH0Y1E4OS0ZpRqqm9Vdfid3oHglYl3vFhV5LEYArZbWfC+ixsq3S388fWGyxJtP+0+di/iwrz++t9V16FZ9K1vTdcyPlS4uWEh9/LlJTP8AuioLHw1q8ky/2/Dq8Ean7kWnyOg+hUEflisfqy3m7+h1/wBpSfu0opebZt+IPiFq+pE2GmhrOJ/lEFi2+Z/96XHA9kH/AAKrXg/4d32rsk2tj7PZ53CziONxP99upz37nuTW14eHh3RIt1noGvXcvcrpjrn6s+KTxD8TLixgZI/7O0BBxunmFxc/hGmQD9SPrQ+e3LSjZDToJ8+Inzvstj0GWTQ/COkLJdvDawxJiOJQASB2UcYHvwK8r8ZeLtX8W6nFo+nW0+2Q7oLKFtsjj/no7H/Vp/ttg/3R/FWRp1v4j8YXouLcXVtbs2W1TUl3TN7ww/dX2Y5x2NeueBPCenaBaNFZQsZJTunuJW3yzt/edjyf5Cud8lHXeR2r22L0tyw/FkPwx8DQeHovtdyY7nVJUCSTIuI4U6+VEP4U9T1Y8mvSIECqKr2kQVRVxRiuSc3J3Z6FOnGnFRitB9ApM0A1FyzLccVXlTNWjUTCmBm3MIYdKw9S09ZAflrqJI81UmhBzxVAeX69oAclkXB9a5G+sprdysinHrXtd5ZKwPFc7quipKDlBWkZEuNzyW6tYp4ykqK6nqCMiuf1Dw4jK32VwqnrHINymvTdT8POhJiBrCudOuIiQ0ZrWM2tjGdJS0kjz1otW0+D7O6edaD/AJYToLiD8AeV/DFRRXlgVMbQXlkjfeS3YXUB+sUnzD8GrungI6qRVO50y1n/ANdbRufUrz+ddMcQ+qPPq5bTlrHQ5G3gtEkZtL1qxgL8PEWaFXHo0Uo2/gGxVq30XUYyZrCzaJ2GGbT5UlikH+1FuIx7A49q1pvDljIMbJFHoHJH5HNVG8H2W7KtIp9gP6CtViYdTjlllVbMzBoerRTmS20XUrKbvJYxPGrfWJlK/kRUf/COa75vnRaRcJIOfNjt5LNz9duUP5VtL4WVPu396o9Fcj+tSL4Ut3/1kt3N/vSmj6zTJWW131Rz72Gt2zn7QLO3PUvc3EKH8SpBP5U6zvdeRtlprcsjf3bJZGA/4EdorsdO8H2oYeXYr9WGa7DRfCgXbmMAegFRLGJbI2hlDb9+R53puieLNYwt3qVzHE3XzJS7fl0/WvRPBfw802ykS4kgNzcjnzZ/mI+g6D8K7bRvD8cYX5AK6vT9OWMDC1x1MTOeh6dDAUaOqWpV0fS1jUfLXS2luEAwKS3gCAcVbQYrlbO0kQAU8U0HFLmgB1JSZ5pc0gP/2Q==" style="width:72px;height:72px;border-radius:50%"><div><div style="font-size:24px;font-weight:800;color:#13495A">דוח רווח והפסד – ${monthName(ym)}</div>
+    <div style="font-size:13px;color:#555">ש.ז האחים זוהיר פרוייקטים בע״מ · הסעות ולוגיסטיקה · לפני מע״מ</div></div></div>
+    <div style="font-size:12px;color:#777">הופק ${new Date().toLocaleDateString("he-IL")}</div></div>
+    <div style="display:flex;gap:10px;margin-bottom:18px">${[["הכנסות",c.rev],["הוצאות",c.exp],["רווח",c.profit]].map(([l,v],i)=>`
+      <div style="flex:1;border:1px solid #ddd;border-radius:10px;padding:10px 12px;${i===2?`background:${c.profit>=0?"#e6f5ec":"#fdecea"}`:""}">
+      <div style="font-size:12px;color:#555">${l}</div><div style="font-size:22px;font-weight:800;${i===2?pc(v):""}">${ils(v)}</div></div>`).join("")}
+      <div style="flex:1;border:1px solid #ddd;border-radius:10px;padding:10px 12px"><div style="font-size:12px;color:#555">אחוז רווח</div>
+      <div style="font-size:22px;font-weight:800">${c.rev?Math.round(c.profit/c.rev*100):0}%</div></div></div>
+    <table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr>
+      <th ${th}>לקוח</th><th ${th}>קו</th><th ${th}>ימים</th><th ${th}>הכנסה</th><th ${th}>הוצאות</th><th ${th}>רווח</th></tr></thead><tbody>`;
+  for(const cl of clients()){
+    for(const l of liveLines(ym).filter(x=>x.client===cl)){
+      const lc = lineCalc(l, ym);
+      h += `<tr><td ${td}>${esc(cl)}</td><td ${td}>${esc(l.name)}</td><td ${td}>${lc.days}</td><td ${td}>${ils(lc.rev)}</td><td ${td}>${ils(lc.exp)}</td><td ${td}><b style="${pc(lc.profit)}">${ils(lc.profit)}</b></td></tr>`;
+    }
+    const g = c.groups[cl];
+    h += `<tr style="background:#E4F2F6;font-weight:700"><td ${td} colspan="3">סה״כ ${esc(cl)}</td><td ${td}>${ils(g.rev)}</td><td ${td}>${ils(g.exp)}</td><td ${td}><span style="${pc(g.rev-g.exp)}">${ils(g.rev-g.exp)}</span></td></tr>`;
+  }
+  h += `</tbody></table>`;
+  for(const p of PAYERS){
+    const rows = ex.filter(e=>payerOf(e)===p.id);
+    h += `<div style="font-size:16px;font-weight:800;margin:18px 0 6px">${p.name} – ${ils(c.byPayer[p.id])}</div>`;
+    if(!rows.length){ h += `<div style="font-size:13px;color:#777">אין הוצאות</div>`; continue; }
+    h += `<table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr><th ${th}>קטגוריה</th><th ${th}>פירוט</th><th ${th}>סכום</th></tr></thead><tbody>`;
+    for(const e of rows) h += `<tr><td ${td}>${esc(e.cat||"")}</td><td ${td}>${esc(e.name||"")}</td><td ${td}>${ils(e.amount)}</td></tr>`;
+    h += `</tbody></table>`;
+  }
+  if(c.drv.length){
+    h += `<div style="font-size:16px;font-weight:800;margin:18px 0 6px">נהגים</div><table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr><th ${th}>נהג</th><th ${th}>סניף</th><th ${th}>ימים</th><th ${th}>סכום</th><th ${th}>שילם</th></tr></thead><tbody>`;
+    for(const x of c.drv) h += `<tr><td ${td}>${esc(x.d.name||"")}</td><td ${td}>${esc(x.line.client)} – ${esc(x.line.name)}</td><td ${td}>${x.days}</td><td ${td}>${ils(x.cost)}</td><td ${td}>${paidWho(x)}</td></tr>`;
+    h += `<tr><td ${td} colspan="3"><b>סה״כ תשלום לנהגים</b></td><td ${td}><b>${ils(c.drvBase)}</b></td><td ${td}></td></tr>`;
+    if(c.drvAdd) h += `<tr><td ${td} colspan="3">תוספת ${c.drvPct}%</td><td ${td}>${ils(c.drvAdd)}</td><td ${td}>חצי-חצי</td></tr><tr><td ${td} colspan="3"><b>סה״כ כולל תוספת</b></td><td ${td}><b>${ils(c.drvBase+c.drvAdd)}</b></td><td ${td}></td></tr>`;
+    h += `</tbody></table>`;
+  }
+  h += `<div style="margin-top:20px;border-top:2px solid #111;padding-top:10px;display:flex;justify-content:space-between;font-size:16px;font-weight:800">
+    <span>רווח נקי לחודש</span><span style="${pc(c.profit)}">${ils(c.profit)}</span></div>
+    ${(()=>{ const sp = splitOf(c.profit, c.paidS, c.paidZ);
+      const cell = (n,paid,to)=>`<div style="flex:1;border:1px solid #d6e5eb;border-radius:10px;padding:8px 12px;font-size:13px">
+        <div style="font-weight:800;color:#13495A;font-size:15px;margin-bottom:4px">${n}</div>
+        <div style="display:flex;justify-content:space-between"><span>חצי רווח</span><b>${ils(sp.half)}</b></div>
+        <div style="display:flex;justify-content:space-between"><span>+ החזר הוצאות</span><b>${ils(paid)}</b></div>
+        <div style="display:flex;justify-content:space-between;border-top:1px solid #ddd;margin-top:4px;padding-top:4px;font-size:15px;color:#13495A"><span>מגיע לו</span><b>${ils(to)}</b></div></div>`;
+      const who = sp.diff>0.5 ? `זוהיר מעביר לשעיב ${ils(sp.diff)}` : sp.diff<-0.5 ? `שעיב מעביר לזוהיר ${ils(-sp.diff)}` : "מאוזן – אין העברה";
+      return `<div style="font-size:16px;font-weight:800;margin:18px 0 6px;color:#13495A">חלוקת רווח – חצי / חצי</div>
+        <div style="display:flex;gap:10px">${cell("שעיב",sp.paidS,sp.toS)}${cell("זוהיר",sp.paidZ,sp.toZ)}</div>
+        <div style="margin-top:8px;background:#E4F2F6;border-radius:8px;padding:6px 10px;font-size:13px">⚖️ איזון בין השותפים: <b>${who}</b></div>`; })()}`;
+  return h;
+}
+/* PDFs go out without the "produced on" date line */
+function shrink(c, k){ if(k>=1) return c; const s = document.createElement("canvas"); s.width = Math.round(c.width*k); s.height = Math.round(c.height*k);
+  const x = s.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(c, 0, 0, s.width, s.height); return s; }
+function noDate(html){ return String(html).replace(/<div style="font-size:1[12]px;color:#777">הופק [^<]*<\/div>/g, ""); }
+async function makePdfPages(pages, maxBytes){
+  await libs();
+  if(document.fonts && document.fonts.ready) await document.fonts.ready;
+  const shots = [];
+  for(let i=0; i<pages.length; i++){
+    const box = document.createElement("div");
+    box.style.cssText = "position:absolute;right:-10000px;top:0;width:794px;padding:36px;background:#fff;color:#111;direction:rtl;font-family:Heebo,Arial,sans-serif;line-height:1.4";
+    box.innerHTML = noDate(pages[i]); document.body.appendChild(box);
+    let canvas;
+    try{ canvas = await html2canvas(box, {scale:2.2, backgroundColor:"#ffffff", useCORS:true}); }
+    finally{ box.remove(); }
+    shots.push(canvas);
+  }
+  /* keep the whole file small enough to go out as a mail attachment */
+  /* full quality by default; step down only when a small size limit is asked for */
+  const LIMIT = maxBytes || 8000000, QS = [[1,0.92],[1,0.82],[0.8,0.8],[0.64,0.8],[0.64,0.62],[0.64,0.48],[0.64,0.35]];
+  let pdf = null;
+  for(let qi=0; qi<QS.length; qi++){
+    pdf = new window.jspdf.jsPDF({unit:"pt", format:"a4", compress:true});
+    const pw = pdf.internal.pageSize.getWidth(), ph = pdf.internal.pageSize.getHeight(), mg = 18;
+    shots.forEach((canvas, i)=>{
+      const r = Math.min((pw-2*mg)/canvas.width, (ph-2*mg)/canvas.height);
+      const w = canvas.width*r, hh = canvas.height*r;
+      if(i) pdf.addPage();
+      pdf.addImage(shrink(canvas, QS[qi][0]).toDataURL("image/jpeg", QS[qi][1]), "JPEG", (pw-w)/2, mg, w, hh);
+    });
+    if(pdf.output("arraybuffer").byteLength <= LIMIT) break;
+  }
+  return pdf;
+}
+async function makePdf(html, opts){
+  if(Array.isArray(html)) return makePdfPages(html, (opts||{}).maxBytes);
+  opts = opts||{};
+  await libs();
+  const box = document.createElement("div");
+  box.style.cssText = "position:absolute;right:-10000px;top:0;width:794px;padding:36px;background:#fff;color:#111;direction:rtl;font-family:Heebo,Arial,sans-serif;line-height:1.4";
+  box.innerHTML = noDate(html); document.body.appendChild(box);
+  try{
+    if(document.fonts && document.fonts.ready) await document.fonts.ready;
+    const canvas = await html2canvas(box, {scale:opts.onePage?2.2:1.6, backgroundColor:"#ffffff", useCORS:true});
+    const pdf = new window.jspdf.jsPDF({unit:"pt", format:"a4", compress:true});
+    const pw = pdf.internal.pageSize.getWidth(), ph = pdf.internal.pageSize.getHeight();
+    if(opts.onePage){
+      const mg = 18, maxW = pw-2*mg, maxH = ph-2*mg;
+      const r = Math.min(maxW/canvas.width, maxH/canvas.height);
+      const w = canvas.width*r, hh = canvas.height*r;
+      pdf.addImage(canvas.toDataURL("image/jpeg", 0.9), "JPEG", (pw-w)/2, mg, w, hh);
+      return pdf;
+    }
+    const sliceH = Math.floor(canvas.width * ph / pw);
+    for(let y=0, i=0; y<canvas.height; y+=sliceH, i++){
+      const part = document.createElement("canvas"); part.width = canvas.width; part.height = Math.min(sliceH, canvas.height-y);
+      const ctx = part.getContext("2d"); ctx.fillStyle="#fff"; ctx.fillRect(0,0,part.width,part.height);
+      ctx.drawImage(canvas, 0, y, canvas.width, part.height, 0, 0, canvas.width, part.height);
+      if(i) pdf.addPage();
+      pdf.addImage(part.toDataURL("image/jpeg", 0.85), "JPEG", 0, 0, pw, part.height*pw/canvas.width);
+    }
+    return pdf;
+  } finally { box.remove(); }
+}
+function settleData(ym){
+  const c = monthCalc(ym), md = monthDoc(ym), ex = md && md.expenses || [];
+  const cats = {}; // cat -> {s,z}
+  for(const e of ex){ const k = e.cat||"אחר"; const o = cats[k] || (cats[k]={s:0,z:0}); o[payerOf(e)==="zohir"?"z":"s"] += num(e.amount); }
+  const drvTotal = c.drv.reduce((a,x)=>a+x.cost,0) + c.drvAdd;
+  const sp = splitOf(c.profit, c.paidS, c.paidZ);
+  return {c, cats, drvTotal, sp};
+}
+function settleHTML(ym){
+  const {c, cats, drvTotal, sp} = settleData(ym);
+  const pc = v => `color:${v>=0?"#0f7a3d":"#b42318"}`;
+  const td = 'style="padding:6px 10px;border-bottom:1px solid #e3e9ec;text-align:right"';
+  const tn = 'style="padding:6px 10px;border-bottom:1px solid #e3e9ec;text-align:left;font-weight:700;white-space:nowrap"';
+  const th = 'style="padding:7px 10px;background:#13495A;color:#fff;text-align:right;font-size:12px"';
+  const thn = 'style="padding:7px 10px;background:#13495A;color:#fff;text-align:left;font-size:12px"';
+  const tot = 'style="background:#E4F2F6;font-weight:800"';
+  const H = (n,t)=>`<div style="font-size:16px;font-weight:800;color:#13495A;margin:18px 0 6px">${n}. ${t}</div>`;
+  let h = `<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:4px solid #1F7A94;padding-bottom:10px;margin-bottom:6px">
+    <div style="display:flex;align-items:center;gap:12px">${logoSrc()?`<img src="${logoSrc()}" style="width:62px;height:62px;border-radius:50%">`:""}
+    <div><div style="font-size:22px;font-weight:800;color:#13495A">סיכום וחלוקה בין השותפים – ${monthName(ym)}</div>
+    <div style="font-size:12px;color:#555">ש.ז האחים זוהיר פרוייקטים בע״מ · שעיב / זוהיר · לפני מע״מ</div></div></div>
+    <div style="font-size:11px;color:#777">הופק ${new Date().toLocaleDateString("he-IL")}</div></div>`;
+  // 1 revenue
+  h += H(1,"הכנסות") + `<table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr><th ${th}>לקוח</th><th ${thn}>הכנסה</th></tr></thead><tbody>`;
+  for(const cl of clients()) h += `<tr><td ${td}>${esc(cl)}</td><td ${tn}>${ils(c.groups[cl].rev)}</td></tr>`;
+  h += `<tr ${tot}><td ${td}>סה״כ הכנסות</td><td ${tn}>${ils(c.rev)}</td></tr></tbody></table>`;
+  // 2 expenses + who paid
+  h += H(2,"הוצאות ומי שילם") + `<table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr><th ${th}>הוצאה</th><th ${thn}>שעיב שילם</th><th ${thn}>זוהיר שילם</th><th ${thn}>סה״כ</th></tr></thead><tbody>`;
+  if(!DRIVERS_OFF) h += `<tr><td ${td}>נהגים${c.drvPaid.none?` <span style="color:#b42318;font-size:11px">(לא סומן מי שילם: ${ils(c.drvPaid.none)})</span>`:""}</td><td ${tn}>${ils(c.drvPaid.shuaib)}</td><td ${tn}>${ils(c.drvPaid.zohir)}</td><td ${tn}>${ils(drvTotal-c.drvAdd)}</td></tr>`;
+  if(c.drvAdd) h += `<tr><td ${td}>תוספת ${c.drvPct}% על תשלום הנהגים</td><td ${tn}>${ils(c.drvAdd/2)}</td><td ${tn}>${ils(c.drvAdd/2)}</td><td ${tn}>${ils(c.drvAdd)}</td></tr>`;
+  for(const k of Object.keys(cats)){ const o = cats[k]; h += `<tr><td ${td}>${esc(k)}</td><td ${tn}>${ils(o.s)}</td><td ${tn}>${ils(o.z)}</td><td ${tn}>${ils(o.s+o.z)}</td></tr>`; }
+  h += `<tr ${tot}><td ${td}>סה״כ הוצאות</td><td ${tn}>${ils(c.paidS)}</td><td ${tn}>${ils(c.paidZ)}</td><td ${tn}>${ils(c.exp)}</td></tr></tbody></table>`;
+  // 3 profit
+  h += H(3,"רווח נקי") + `<div style="display:flex;gap:10px">${[["הכנסות",c.rev,""],["הוצאות",c.exp,""],["רווח נקי",c.profit,"p"]].map(([l,v,k])=>`<div style="flex:1;border:1px solid #d6e5eb;border-radius:10px;padding:8px 12px;${k?`background:${v>=0?"#e6f5ec":"#fdecea"}`:""}"><div style="font-size:12px;color:#555">${l}</div><div style="font-size:20px;font-weight:800;${k?pc(v):""}">${ils(v)}</div></div>`).join("")}</div>`;
+  // 4 split
+  h += H(4,"כמה מגיע לכל אחד") + `<table style="width:100%;border-collapse:collapse;font-size:14px"><thead><tr><th ${th}></th><th ${thn}>שעיב</th><th ${thn}>זוהיר</th></tr></thead><tbody>
+    <tr><td ${td}>חצי מהרווח הנקי</td><td ${tn}>${ils(sp.half)}</td><td ${tn}>${ils(sp.half)}</td></tr>
+    <tr><td ${td}>+ החזר על מה ששילם מכיסו</td><td ${tn}>${ils(sp.paidS)}</td><td ${tn}>${ils(sp.paidZ)}</td></tr>
+    <tr style="background:#13495A;color:#fff;font-weight:800"><td style="padding:8px 10px;text-align:right">מגיע לו בסוף</td><td style="padding:8px 10px;text-align:left;font-size:16px">${ils(sp.toS)}</td><td style="padding:8px 10px;text-align:left;font-size:16px">${ils(sp.toZ)}</td></tr></tbody></table>`;
+  const who = sp.diff>0.5 ? `זוהיר מעביר לשעיב <b>${ils(sp.diff)}</b>` : sp.diff<-0.5 ? `שעיב מעביר לזוהיר <b>${ils(-sp.diff)}</b>` : "<b>ההוצאות מאוזנות – אין העברה בין השותפים</b>";
+  h += `<div style="margin-top:12px;border:2px solid #1F7A94;background:#E4F2F6;border-radius:10px;padding:10px 14px;font-size:15px">⚖️ איזון בין השותפים: ${who}</div>
+    <div style="margin-top:8px;font-size:11.5px;color:#555">החישוב: הרווח הנקי (הכנסות פחות כל ההוצאות) מתחלק חצי-חצי, וכל שותף מקבל בחזרה את מה ששילם מכיסו על נהגים והוצאות. סה״כ למשיכה: ${ils(sp.toS+sp.toZ)}.</div>`;
+  return h;
+}
+function settleText(ym){
+  const {c, cats, drvTotal, sp} = settleData(ym);
+  const L = [];
+  L.push(`סיכום וחלוקה בין השותפים – ${monthName(ym)}`, "");
+  L.push("הכנסות:"); for(const cl of clients()) L.push(`• ${cl}: ${ils(c.groups[cl].rev)}`); L.push(`סה"כ הכנסות: ${ils(c.rev)}`, "");
+  L.push("הוצאות (שעיב / זוהיר):");
+  if(!DRIVERS_OFF) L.push(`• נהגים: ${ils(drvTotal-c.drvAdd)} (שעיב ${ils(c.drvPaid.shuaib)} / זוהיר ${ils(c.drvPaid.zohir)}${c.drvPaid.none?` / לא סומן ${ils(c.drvPaid.none)}`:""})`);
+  if(c.drvAdd) L.push(`• תוספת ${c.drvPct}% על תשלום הנהגים: ${ils(c.drvAdd)} (שעיב ${ils(c.drvAdd/2)} / זוהיר ${ils(c.drvAdd/2)})`);
+  for(const k of Object.keys(cats)){ const o=cats[k]; L.push(`• ${k}: ${ils(o.s+o.z)} (שעיב ${ils(o.s)} / זוהיר ${ils(o.z)})`); }
+  L.push(`סה"כ הוצאות: ${ils(c.exp)}`, `שעיב שילם בסה"כ: ${ils(c.paidS)}`, `זוהיר שילם בסה"כ: ${ils(c.paidZ)}`, "");
+  L.push(`רווח נקי: ${ils(c.profit)}`, "");
+  L.push("מגיע לכל אחד:");
+  L.push(`• שעיב: חצי רווח ${ils(sp.half)} + החזר ${ils(sp.paidS)} = ${ils(sp.toS)}`);
+  L.push(`• זוהיר: חצי רווח ${ils(sp.half)} + החזר ${ils(sp.paidZ)} = ${ils(sp.toZ)}`, "");
+  L.push(sp.diff>0.5 ? `איזון: זוהיר מעביר לשעיב ${ils(sp.diff)}` : sp.diff<-0.5 ? `איזון: שעיב מעביר לזוהיר ${ils(-sp.diff)}` : "איזון: אין העברה בין השותפים");
+  L.push("", 'ש.ז האחים זוהיר פרוייקטים בע"מ');
+  return L.join("\n");
+}
+function settleCfg(ym){
+  return {title:`סיכום וחלוקה – ${monthName(ym)}`, html:()=>settleHTML(ym), opts:{onePage:true}, file:`סיכום-חלוקה-${ym}.pdf`,
+    subject:`סיכום וחלוקה בין השותפים – ${monthName(ym)}`, body:()=>settleText(ym)};
+}
+const pdfName = ym => `רווח-והפסד-${ym}.pdf`;
+function monthPdfCfg(){
+  const ym = S.ym;
+  return {title:`דוח ${monthName(ym)} – PDF`, html:()=>reportHTML(ym), file:`רווח-והפסד-${ym}.pdf`, subject:`דוח רווח והפסד – ${monthName(ym)}`,
+    body:()=>{ const c=monthCalc(ym); return `מצורף דוח רווח והפסד לחודש ${monthName(ym)}.\n\nהכנסות: ${ils(c.rev)}\nהוצאות: ${ils(c.exp)}\nרווח: ${ils(c.profit)}\n\nש.ז האחים זוהיר פרוייקטים בע"מ`; }};
+}
+/* copies of files sent to a client are named: הכנסות_<month>_<client>_<file> */
+function saveName(cfg, ym){ return cfg.mailKey ? `הכנסות_${monthName(ym)}_${cfg.mailKey}_${cfg.file}`.replace(/\s+/g,"-") : cfg.file; }
+function openPdf(cfg, wa){
+  cfg = cfg || monthPdfCfg();
+  const mk = cfg.mailKey || "_report";
+  let last = (S.mails||{})[mk] || "";
+  if(!last && !cfg.mailKey){ try{ last = localStorage.getItem("pnl-mail")||""; }catch(_){} }
+  const m = document.createElement("div"); m.id="pdfm";
+  m.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40;display:flex;align-items:flex-end;justify-content:center";
+  m.innerHTML = `<div class="card" style="width:100%;max-width:480px;margin:0;border-radius:18px 18px 0 0;padding:18px">
+    <div class="lt" style="margin-bottom:10px"><b style="font-size:17px">${esc(cfg.title)}</b><button class="btn ghost" id="pm-x" aria-label="סגור">✕</button></div>
+    <label class="f">${cfg.mailKey?`המייל של ${esc(cfg.mailKey)} – נשמר לחברה הזו`:"כתובת מייל"} (אפשר כמה, מופרדות בפסיק)<input id="pm-to" type="email" multiple inputmode="email" dir="ltr" value="${esc(last)}" placeholder="name@example.com"></label>
+    <div class="row" style="margin-top:12px">
+      <button class="btn primary" id="pm-send" style="flex:1">✉️ שלח במייל</button>
+      <button class="btn" id="pm-dl" style="flex:1">⬇️ הורד PDF</button></div>
+    <label class="f" style="margin-top:14px">מספר וואטסאפ (אפשר כמה, מופרדים בפסיק)<input id="pm-wa" type="tel" inputmode="tel" dir="ltr" value="${esc((S.mails||{})["wa_"+mk]||"")}" placeholder="05X-XXXXXXX"></label>
+    <button class="btn" id="pm-was" style="width:100%;margin-top:8px;background:#128C4B;color:#fff;border-color:#128C4B;font-weight:700">💬 שלח בוואטסאפ (GREEN-API)</button>
+    <p class="note" id="pm-msg" style="margin:10px 0 0">${cfg.note?esc(cfg.note)+" ":""}המייל יישלח מחשבון ה-Gmail שלך, עם הדוח מצורף כקובץ PDF.</p></div>`;
+  document.body.appendChild(m);
+  const msg = t => document.getElementById("pm-msg").textContent = t;
+  if(wa){ /* WhatsApp-only sheet: hide the mail field and the mail / download buttons */
+    const to = document.getElementById("pm-to"), sb = document.getElementById("pm-send"), wi = document.getElementById("pm-wa");
+    if(to && to.parentElement) to.parentElement.style.display = "none";
+    if(sb && sb.parentElement) sb.parentElement.style.display = "none";
+    if(wi && wi.parentElement) wi.parentElement.style.marginTop = "0";
+    msg("הטבלה תישלח כקובץ PDF בוואטסאפ, דרך GREEN-API.");
+    setTimeout(()=>{ if(wi) wi.focus(); }, 50);
+  }
+  const close = ()=>m.remove();
+  m.addEventListener("click", e=>{ if(e.target===m) close(); });
+  document.getElementById("pm-x").onclick = close;
+  document.getElementById("pm-to").addEventListener("change", e=>{
+    const v = e.target.value.split(/[,;\s]+/).map(s=>s.trim()).filter(Boolean);
+    if(v.length && v.every(s=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(s)) && !S.readOnly) saveMail(mk, v.join(", "));
+  });
+  const ym = S.ym;
+  document.getElementById("pm-dl").onclick = async (ev)=>{
+    const b = ev.currentTarget; b.disabled=true; msg("מכין PDF…");
+    try{
+      const dl = await claude.use("downloads");
+      const pdf = await makePdf(cfg.html(), cfg.opts);
+      if(!dl){ msg("ההורדה לא זמינה בתצוגה הזו – נסה לשלוח במייל."); return; }
+      await dl.save({filename: saveName(cfg, ym), data: pdf.output("blob")});
+      msg("✓ הקובץ מוכן להורדה.");
+    }catch(e){ msg(e && e.message==="load" ? "לא הצלחתי לטעון את רכיב ה-PDF. בדוק חיבור ונסה שוב." : "ההורדה בוטלה או נכשלה."); }
+    finally{ b.disabled=false; }
+  };
+  /* WhatsApp through the GREEN-API connector: the PDF goes as a file, with the subject as its caption */
+  const waId = s => { let d = String(s).replace(/\D/g,""); if(d.startsWith("00")) d = d.slice(2); if(d.startsWith("0")) d = "972"+d.slice(1); return d.length>=10 && d.length<=15 ? d+"@c.us" : ""; };
+  document.getElementById("pm-was").onclick = async (ev)=>{
+    const raw = document.getElementById("pm-wa").value.split(/[,;\n]+/).map(s=>s.trim()).filter(Boolean);
+    const ids = raw.map(waId);
+    if(!ids.length || ids.some(x=>!x)){ msg("נא להזין מספר וואטסאפ תקין, לדוגמה 058-1234567."); return; }
+    if(!S.readOnly) saveMail("wa_"+mk, raw.join(", "));
+    const b = ev.currentTarget; b.disabled = true; msg("מכין PDF…");
+    try{
+      const mcp = await claude.use("mcp");
+      if(!mcp){ msg("שליחה בוואטסאפ לא זמינה בתצוגה הזו – אפשר להוריד את הקובץ ולשלוח ידנית."); return; }
+      let pdf = await makePdf(cfg.html(), cfg.opts);
+      let b64 = pdf.output("datauristring").split(",")[1];
+      if(b64.length >= 1000000){ pdf = await makePdf(cfg.html(), Object.assign({}, cfg.opts, {maxBytes:700000})); b64 = pdf.output("datauristring").split(",")[1]; }
+      if(b64.length >= 1000000){ msg("הקובץ גדול מדי לשליחה בוואטסאפ מהדף – אפשר להוריד אותו ולשלוח ידנית."); return; }
+      m._wa = m._wa || {};
+      for(let i=0; i<ids.length; i++){ if(m._wa[ids[i]]) continue;
+        msg(ids.length>1 ? `שולח בוואטסאפ ${i+1} מתוך ${ids.length}…` : "שולח בוואטסאפ…");
+        await mcp.callTool("GREEN-API", "whatsapp_send_file_by_upload", {chat_id: ids[i], file_base64: b64, filename: cfg.file, caption: cfg.subject});
+        m._wa[ids[i]] = 1; }
+      msg(ids.length>1 ? `✓ הקובץ נשלח בוואטסאפ ל-${ids.length} מספרים.` : "✓ הקובץ נשלח בוואטסאפ.");
+    }catch(e){
+      const code = e && e.code;
+      if(code==="server_not_connected") msg("GREEN-API לא מחובר. חבר אותו בהגדרות שרת הכלים ונסה שוב.");
+      else if(code==="needs_reauth") msg("צריך לחבר מחדש את GREEN-API בהגדרות שרת הכלים.");
+      else if(code==="approval_required" || code==="not_in_manifest" || code==="consent_required") msg("צריך לאשר לדף לשלוח בוואטסאפ. לחץ שוב ואשר.");
+      else if(code==="server_unavailable" || code==="upstream_error") msg("לא בטוח שהקובץ נשלח – בדוק בוואטסאפ לפני שתשלח שוב.");
+      else if(code==="tool_error") msg("GREEN-API דחה את השליחה: " + String(e.message||"").slice(0,140));
+      else if(e && e.message==="load") msg("לא הצלחתי לטעון את רכיב ה-PDF. בדוק חיבור ונסה שוב.");
+      else msg("השליחה בוואטסאפ נכשלה" + (code ? " (קוד: "+code+")" : "") + ". אפשר להוריד את הקובץ ולשלוח ידנית.");
+      try{ console.error("whatsapp send failed", e); }catch(_){}
+    } finally { b.disabled = false; }
+  };
+  document.getElementById("pm-send").onclick = async (ev)=>{
+    const to = document.getElementById("pm-to").value.split(/[,;\s]+/).map(s=>s.trim()).filter(Boolean);
+    if(!to.length || !to.every(s=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(s))){ msg("נא להזין כתובת מייל תקינה."); return; }
+    if(!S.readOnly) saveMail(mk, to.join(", "));
+    const b = ev.currentTarget; b.disabled=true; msg("מכין PDF…");
+    try{
+      const mcp = await claude.use("mcp");
+      if(!mcp){ msg("שליחת מייל לא זמינה בתצוגה הזו – אפשר להוריד את הקובץ ולצרף ידנית."); return; }
+      /* a company button sends one mail per branch; anything else is a single part */
+      const parts = cfg.parts ? cfg.parts() : [cfg]; m._done = m._done || {}; m._tot = parts.length;
+      for(let pi=0; pi<parts.length; pi++){ if(m._done[pi]) continue; const cfg = parts[pi];
+      if(parts.length>1) msg(`מכין קובץ ${pi+1} מתוך ${parts.length}…`);
+      const pdf = await makePdf(cfg.html(), cfg.opts);
+      msg(parts.length>1 ? `שולח ${pi+1} מתוך ${parts.length}…` : "שולח…");
+      let fileArgs = false; try{ fileArgs = !!(await mcp.listTools()).fileArgs; }catch(_){}
+      const smallPdf = ()=>makePdf(cfg.html(), Object.assign({}, cfg.opts, {maxBytes:700000}));
+      let pdfS = pdf;
+      if(!fileArgs && pdf.output("arraybuffer").byteLength > 700000) pdfS = await smallPdf();
+      const blob = pdf.output("blob");
+      let inline = pdfS.output("datauristring").split(",")[1];
+      const send = (content)=>mcp.callTool("Gmail", "send_message", {
+        to, subject: cfg.subject, body: cfg.body(),
+        attachments: [{content, filename: cfg.file, mimeType: "application/pdf"}]
+      });
+      if(fileArgs){
+        try{ await send({$file:{data: blob, name: "report.pdf", type:"application/pdf"}}); }
+        catch(e1){
+          const c1 = e1 && e1.code;
+          if(["bad_request","capability_disabled","capability_removed","transform_error"].includes(c1) ){
+            if(inline.length >= 1000000){ pdfS = await smallPdf(); inline = pdfS.output("datauristring").split(",")[1]; }
+            if(inline.length < 1000000) await send(inline); else throw e1;
+          }
+          else throw e1;
+        }
+      } else await send(inline);
+      msg("✓ המייל נשלח עם הדוח מצורף.");
+      m._done[pi] = 1; if(parts.length>1) continue;
+      if(cfg.mailKey){
+        const nm = saveName(cfg, ym);
+        try{
+          const dl = await claude.use("downloads");
+          if(!dl) msg("✓ המייל נשלח. שמירת עותק במחשב לא זמינה בתצוגה הזו.");
+          else { await dl.save({filename: nm, data: blob}); msg("✓ המייל נשלח, ועותק ירד למחשב בשם: " + nm); }
+        }catch(_){ msg("✓ המייל נשלח. העותק לא נשמר במחשב – אפשר ללחוץ על ״הורד PDF״ כדי לשמור אותו."); }
+      }
+      } /* end of parts loop */
+      if(parts.length>1) msg(`✓ נשלחו ${parts.length} מיילים – מייל נפרד לכל סניף.`);
+    }catch(e){
+      const code = e && e.code;
+      if(code==="server_not_connected") msg("Gmail לא מחובר. חבר אותו בהגדרות שרת הכלים ונסה שוב.");
+      else if(code==="needs_reauth") msg("צריך לחבר מחדש את Gmail בהגדרות שרת הכלים.");
+      else if(code==="approval_required" || code==="not_in_manifest" || code==="consent_required") msg("צריך לאשר לדף לשלוח מייל. לחץ שוב ואשר.");
+      else if(code==="server_unavailable" || code==="upstream_error") msg("לא בטוח שהמייל נשלח – בדוק בתיבת 'נשלח' ב-Gmail לפני שתשלח שוב.");
+      else if(code==="tool_error") msg("Gmail דחה את השליחה: " + (e.message||""));
+      else if(e && e.message==="load") msg("לא הצלחתי לטעון את רכיב ה-PDF. בדוק חיבור ונסה שוב.");
+      else if(code==="selection_required") msg("יש יותר מחשבון Gmail אחד מחובר – Claude יבקש לבחור חשבון. בחר zoher@zsibling.com ונסה שוב.");
+      else if(code==="blocked_by_policy") msg("הגדרות הארגון חוסמות שליחה מהדף. אפשר להוריד את הקובץ ולצרף ידנית.");
+      else if(code==="not_granted"||code==="capability_disabled"||code==="capability_removed") msg("שליחת מייל לא זמינה בתצוגה הזו. פתח את הכלי בדפדפן (claude.ai) ונסה שוב, או הורד את הקובץ.");
+      else msg("השליחה נכשלה" + (code? " (קוד: "+code+")" : "") + (e && e.message && e.message!=="load" ? " – " + String(e.message).slice(0,140) : "") + ". אפשר להוריד את הקובץ ולצרף ידנית.");
+      try{ console.error("send failed", e); }catch(_){}
+    } finally { b.disabled=false;
+      const dn = Object.keys(m._done||{}).length;
+      if(m._tot>1 && dn<m._tot){ const el = document.getElementById("pm-msg"); if(el) el.textContent = `נשלחו ${dn} מתוך ${m._tot}. לחיצה נוספת על ״שלח במייל״ תשלח רק את מה שנשאר. ` + el.textContent; } }
+  };
+}
+
+/* ---------- day log per branch ---------- */
+const unitWord = l => l.kind==="day" ? "ימי עובד" : l.kind==="trip" ? "הסעות" : "כיוונים";
+function daysLabel(l, lc){ return lc.byInv ? `🧾 ${lc.units} ${unitWord(l)}${lc.journal ? ` · ${lc.days} ימים ביומן` : ""}` : `📅 ${lc.days} ימים · ${lc.units} ${unitWord(l)}`; }
+function logoSrc(){ const i=document.querySelector("#logo img"); return i ? i.src : ""; }
+function stampHTML(){
+  return `<div style="display:flex;justify-content:center"><div style="border-radius:14px;padding:3px;background:linear-gradient(135deg,#13495A,#1F7A94 55%,#5FC2DC)"><div style="display:flex;align-items:center;gap:10px;border-radius:11px;padding:7px 12px;background:linear-gradient(135deg,#13495A,#1F7A94 70%,#2E95B0);border:1.5px solid #9BDCEC;color:#fff;direction:rtl">${logoSrc()?`<div style="flex:none;border:2px solid #5FC2DC;border-radius:50%;padding:2px;background:#fff;line-height:0"><img src="${logoSrc()}" style="width:64px;height:64px;border-radius:50%;display:block"></div>`:""}<div style="text-align:center;line-height:1.25;white-space:nowrap"><div style="font-size:17px;font-weight:800;color:#fff">ש.ז האחים זוהיר</div><div style="font-size:11px;font-weight:700;color:#BFE6F0">פרוייקטים בע״מ</div><div style="display:flex;justify-content:center;margin:4px 0 3px"><div style="background:#fff;color:#13495A;border-radius:999px;padding:1px 12px;font-size:13px;font-weight:800">ח.פ 516981099</div></div><div style="font-size:8.5px;font-weight:500;color:#E4F3F8">אלפורקאן 104, רהט 8535700 · טל׳ 058-4188-666</div></div></div></div></div>`; }
+function signRow(){ return `<span style="align-self:flex-end">חתימת מנהל הסניף: ____________________</span><div style="text-align:center"><div style="margin-bottom:4px">חתימה – ש.ז האחים זוהיר:</div>${stampHTML()}</div>`; }
+function openAtt(id){
+  const line = S.lines.find(x=>x.id===id); if(!line) return;
+  const ym = S.ym;
+  const m = document.createElement("div"); m.id="attm";
+  m.style.cssText="position:fixed;inset:0;background:var(--bg);z-index:30;overflow:auto";
+  const draw = ()=>{
+    const lc = lineCalc(line, ym), cols = colLabels(line), ds = driversOf(line), sd = slotDrv(line), multi = ds.length>1 && !sd;
+    let h = `<div style="position:sticky;top:0;background:linear-gradient(135deg,var(--brand-dark),var(--brand));color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;z-index:2">
+      <div style="min-width:0"><b style="font-size:16px">${esc(line.client)} – ${esc(line.name)}</b><div style="font-size:12px;color:#BFE6F0">${monthName(ym)} · לחץ על משבצת לסמן / לבטל V</div></div>
+      <button class="btn small" id="at-x" style="background:#fff;color:var(--brand-dark);border-color:#fff;font-weight:800">סגור</button></div>
+      <div style="padding:12px 14px;max-width:640px;margin:0 auto">
+      <div class="kpis" style="grid-template-columns:repeat(3,1fr)">
+        <div class="kpi"><div class="l">ימי עבודה</div><div class="v">${lc.days}</div></div>
+        <div class="kpi"><div class="l">${unitWord(line)}</div><div class="v">${lc.units}</div></div>
+        <div class="kpi"><div class="l">הכנסה</div><div class="v">${ils(lc.rev)}</div></div></div>
+      <div class="row" style="margin-bottom:10px"><button class="btn primary" id="at-pdf" style="flex:1">📄 PDF של הסניף</button><button class="btn" id="at-reset">איפוס לפי לוח שנה</button></div>
+      ${ds.length>1?`<label class="note" style="display:flex;gap:8px;align-items:center;margin:0 2px 10px;color:var(--ink)"><input type="checkbox" id="at-sd" ${sd?"checked":""} style="width:auto"> כל ${line.kind==="trip"?"הסעה":"כיוון"} – נהג אחר (עמודה לכל נהג, לפי סדר הנהגים)</label>`:""}
+      <div class="card" style="padding:0;overflow:hidden"><table class="att"><thead><tr><th>תאריך</th><th>יום</th>${cols.map(c=>`<th class="c">${c}</th>`).join("")}${XCOLS.map(c=>`<th class="c xc">${c}</th>`).join("")}${multi?"<th>נהג</th>":""}</tr></thead><tbody>`;
+    for(const d of dayList(ym)){
+      const mk = marksOf(line, ym, d), xm = xMarksOf(line, ym, d), off = !isWorkDay(line,d);
+      const note = d.hol ? `<span class="hol">${d.hol}</span>` : d.erev ? `<span class="erev">${d.erev}</span>` : "";
+      h += `<tr class="${d.hol?"r-hol":d.dow===6?"r-sat":off?"r-off":""}"><td>${String(d.d).padStart(2,"0")}/${String(d.m).padStart(2,"0")}</td><td>${DOW[d.dow]}${note}</td>${mk.map((v,i)=>`<td class="c"><button class="vx${v?" on":""}" data-d="${d.iso}" data-i="${i}" aria-label="${cols[i].replace(/<[^>]+>/g," ").replace(/"/g,"")} ${d.d}">${v?"V":""}</button></td>`).join("")}${xm.map((v,i)=>`<td class="c xc"><button class="vx${v?" on":""}" data-d="${d.iso}" data-x="${i}" aria-label="${XCOLS[i]} ${d.d}">${v?"V":""}</button></td>`).join("")}${multi?`<td>${mk.some(Boolean)||xm.some(Boolean)?`<select class="dsel" data-d="${d.iso}" aria-label="נהג ${d.d}">${ds.map(x=>`<option value="${x.id}"${driverOn(line,ym,d.iso).id===x.id?" selected":""}>${esc(x.name||"ללא שם")}</option>`).join("")}</select>`:""}</td>`:""}</tr>`;
+    }
+    h += `</tbody></table></div>${multi?`<div class="row" style="margin:10px 2px 0;font-size:13px;color:var(--muted)">${ds.map(x=>`🚐 ${esc(x.name||"ללא שם")}: <b style="color:var(--ink)">${lc.dDays[x.id]||0}</b> ימים`).join(" · ")}</div>`:""}<p class="note">חגים מסומנים אוטומטית כימים בלי עבודה. ערבי חג נחשבים ימי עבודה. אפשר לשנות כל משבצת – ההכנסה מתעדכנת לפי הסימונים.</p></div>`;
+    const top = m.scrollTop; m.innerHTML = h; m.scrollTop = top;
+  };
+  draw(); document.body.appendChild(m);
+  m.addEventListener("change", e=>{
+    if(e.target.id==="at-sd" && !S.readOnly){ const v = e.target.checked;
+      S.lines = S.lines.map(l=>l.id!==id ? l : Object.assign({}, l, {slotDrv: v})); Object.assign(line, {slotDrv: v}); saveLines(); draw(); return; }
+    const sel = e.target.closest(".dsel"); if(!sel || S.readOnly) return;
+    cloneMonth(ym); const mo = ensureMonth();
+    const ml = mo.lines[id] = Object.assign({}, mo.lines[id]);
+    ml.dd = Object.assign({}, ml.dd||{}); ml.dd[sel.dataset.d] = sel.value;
+    saveMonth(ym); draw();
+  });
+  m.addEventListener("click", e=>{
+    if(e.target.closest("#at-x")){ m.remove(); render(); return; }
+    if(e.target.closest("#at-pdf")){ openPdf(branchPdfCfg(line, ym)); return; }
+    if(S.readOnly) return;
+    if(e.target.closest("#at-reset")){
+      cloneMonth(ym); const mo=ensureMonth(); const ml = mo.lines[id] = Object.assign({}, mo.lines[id]);
+      delete ml.att; delete ml.xatt; delete ml.days; saveMonth(ym); draw(); return; }
+    const b = e.target.closest(".vx"); if(!b) return;
+    const day = dayList(ym).find(x=>x.iso===b.dataset.d);
+    if(b.dataset.x!=null){ const xa = xMarksOf(line, ym, day).slice(), j = +b.dataset.x; xa[j] = xa[j]?0:1;
+      cloneMonth(ym); const mo = ensureMonth(); const ml = mo.lines[id] = Object.assign({}, mo.lines[id]);
+      ml.xatt = Object.assign({}, ml.xatt||{}); ml.xatt[day.iso] = xa; delete ml.days;
+      saveMonth(ym); draw(); return; }
+    const arr = marksOf(line, ym, day).slice(); const i = +b.dataset.i; arr[i] = arr[i]?0:1;
+    cloneMonth(ym); const mo = ensureMonth();
+    const ml = mo.lines[id] = Object.assign({}, mo.lines[id]);
+    ml.att = Object.assign({}, ml.att||{}); ml.att[day.iso] = arr; delete ml.days;
+    saveMonth(ym); draw();
+  });
+}
+function branchHTML(line, ym){
+  const lc = lineCalc(line, ym), cols = colLabels(line), k = KIND[line.kind]||KIND.direction;
+  const sums = cols.map(()=>0), xsums = XCOLS.map(()=>0), ds = [], multi = false;
+  const td = 'style="padding:2px 8px;border-bottom:1px solid #e3e9ec;text-align:right;line-height:1.25"';
+  const tc = 'style="padding:2px 8px;border-bottom:1px solid #e3e9ec;border-inline-start:1px solid #e3e9ec;text-align:center;font-weight:800;color:#13495A;width:70px;line-height:1.25"';
+  const th = 'style="padding:4px 8px;background:#13495A;color:#fff;text-align:right;font-size:11.5px"';
+  let rows = "";
+  for(const d of dayList(ym)){
+    const mk = marksOf(line, ym, d); mk.forEach((v,i)=>sums[i]+=v);
+    const xm = xMarksOf(line, ym, d); xm.forEach((v,i)=>xsums[i]+=v);
+    const bg = d.hol ? "background:#fdecea;" : d.dow===6 ? "background:#eef4f6;" : "";
+    const note = d.hol ? ` <span style="font-size:10px;color:#b42318;font-weight:700">(${d.hol} – לא עובדים)</span>` : d.erev ? ` <span style="font-size:10px;color:#1F7A94">(${d.erev})</span>` : "";
+    rows += `<tr style="${bg}"><td ${td}>${String(d.d).padStart(2,"0")}/${String(d.m).padStart(2,"0")}/${ym.slice(0,4)}</td><td ${td}>${DOW[d.dow]}${note}</td>${mk.map(v=>`<td ${tc}>${v?"V":""}</td>`).join("")}${xm.map(v=>`<td ${tc}>${v?"V":""}</td>`).join("")}${multi?`<td ${td}>${mk.some(Boolean)?esc(driverOn(line,ym,d.iso).name||""):""}</td>`:""}</tr>`;
+  }
+  return `<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:4px solid #1F7A94;padding-bottom:8px;margin-bottom:10px">
+      <div style="display:flex;align-items:center;gap:12px">${logoSrc()?`<img src="${logoSrc()}" style="width:62px;height:62px;border-radius:50%">`:""}
+      <div><div style="font-size:21px;font-weight:800;color:#13495A">יומן ${line.kind==="day"?"נוכחות":"הסעות"} – ${esc(line.client)} ${esc(line.name)}</div>
+      <div style="font-size:12px;color:#555">ש.ז האחים זוהיר פרוייקטים בע״מ · חודש ${monthName(ym)}</div></div></div>
+      <div style="font-size:11px;color:#777">הופק ${new Date().toLocaleDateString("he-IL")}</div></div>
+    <table style="width:100%;border-collapse:collapse;font-size:11.5px;border:1px solid #d6e5eb"><thead><tr><th ${th}>תאריך</th><th ${th}>יום</th>${cols.concat(XCOLS).map(c=>`<th ${th.replace("text-align:right","text-align:center")}>${c}</th>`).join("")}${multi?`<th ${th}>נהג</th>`:""}</tr></thead>
+    <tbody>${rows}<tr style="background:#E4F2F6;font-weight:800"><td ${td} colspan="2">סה״כ</td>${sums.concat(xsums).map(x=>`<td ${tc}>${x}</td>`).join("")}${multi?`<td ${td}></td>`:""}</tr></tbody></table>
+    ${ds.length?`<div style="margin-top:8px;font-size:12px;color:#13495A"><b>נהגים:</b> ${ds.map(x=>`${esc(x.name||"ללא שם")} – ${lc.dDays[x.id]||0} ימים`).join(" · ")}</div>`:""}
+    <div style="display:flex;gap:8px;margin-top:10px">
+      ${[["ימי עבודה",lc.days],["סה״כ "+unitWord(line),lc.units]].map(([l,v],i)=>`
+      <div style="flex:1;border:1px solid #d6e5eb;border-radius:10px;padding:7px 10px;${i===1?"background:#13495A;color:#fff":""}"><div style="font-size:11px;${i===1?"color:#BFE6F0":"color:#555"}">${l}</div><div style="font-size:18px;font-weight:800">${v}</div></div>`).join("")}</div>
+    <div style="display:flex;justify-content:space-between;margin-top:18px;font-size:12px;color:#333">
+      ${signRow()}</div>`;
+}
+/* report page of an invoice-only branch: the shuttle rows of its invoice for that month */
+function invBranchHTML(line, ym){
+  const td = 'style="padding:6px 8px;border-bottom:1px solid #e3e9ec;text-align:right"', th = 'style="padding:6px 8px;background:#13495A;color:#fff;text-align:right;font-size:12px"';
+  let rows = "", tot = 0, q = 0; const nos = [];
+  for(const v of monthInv(ym)) for(const r of (v.rows||[])) if(rowLine(v,r)===line.id){ tot += num(r.total); q += num(r.qty); if(!nos.includes(v.no)) nos.push(v.no);
+    rows += `<tr><td ${td}>${esc(v.no)}</td><td ${td}>${esc(r.desc||"הסעה")}</td><td ${td}>${num(r.qty)}</td><td ${td}>${ils(r.price)}</td><td ${td}><b>${ils(r.total)}</b></td></tr>`; }
+  return `<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:4px solid #1F7A94;padding-bottom:8px;margin-bottom:14px">
+      <div style="display:flex;align-items:center;gap:12px">${logoSrc()?`<img src="${logoSrc()}" style="width:62px;height:62px;border-radius:50%">`:""}
+      <div><div style="font-size:21px;font-weight:800;color:#13495A">דוח הסעות – ${esc(line.client)} ${esc(line.name)}</div>
+      <div style="font-size:12px;color:#555">ש.ז האחים זוהיר פרוייקטים בע״מ · חודש ${monthName(ym)}</div></div></div>
+      <div style="font-size:11px;color:#777">הופק ${new Date().toLocaleDateString("he-IL")}</div></div>
+    <table style="width:100%;border-collapse:collapse;font-size:13px;border:1px solid #d6e5eb"><thead><tr><th ${th}>חשבונית</th><th ${th}>פירוט</th><th ${th}>כמות</th><th ${th}>מחיר</th><th ${th}>סה״כ</th></tr></thead>
+    <tbody>${rows}<tr style="background:#E4F2F6;font-weight:800"><td ${td} colspan="2">סה״כ (לפני מע״מ)</td><td ${td}>${q}</td><td ${td}></td><td ${td}>${ils(tot)}</td></tr></tbody></table>`;
+}
+function invPdfCfg(line, ym){
+  const name = `${line.client} – ${line.name}`;
+  return {title:`דוח הסעות ${name} – ${monthName(ym)}`, html:()=>invBranchHTML(line, ym), mailKey: baseClient(line.client), opts:{onePage:true}, file:`דוח-${line.name}-${ym}.pdf`.replace(/\s+/g,"-"),
+    subject:`דוח הסעות – ${name} – ${monthName(ym)}`,
+    body:()=>{ const lc=lineCalc(line,ym); return `שלום רב,\n\nמצורף דוח הסעות לחודש ${monthName(ym)} – ${name}.\n\nסה"כ ${unitWord(line)}: ${lc.units}\n\nבברכה,\nש.ז האחים זוהיר פרוייקטים בע"מ`; }};
+}
+function branchPdfCfg(line, ym){
+  const name = `${line.client} – ${line.name}`;
+  return {title:`יומן ${name} – ${monthName(ym)}`, html:()=>branchHTML(line, ym), mailKey: baseClient(line.client), opts:{onePage:true}, file:`יומן-${line.name}-${ym}.pdf`.replace(/\s+/g,"-"),
+    subject:`יומן ${line.kind==="day"?"נוכחות":"הסעות"} – ${name} – ${monthName(ym)}`,
+    body:()=>{ const lc=lineCalc(line,ym); return `שלום רב,\n\nמצורף יומן ${line.kind==="day"?"נוכחות":"הסעות"} לחודש ${monthName(ym)} – ${name}.\n\nימי עבודה: ${lc.days}\nסה"כ ${unitWord(line)}: ${lc.units}\n\nבברכה,\nש.ז האחים זוהיר פרוייקטים בע"מ`; }};
+}
+
+/* ---------- all branches of one client in one file, a page per branch ---------- */
+function baseClient(cl){ return clients().find(c=>c && c!==cl && String(cl||"").startsWith(c+" ")) || cl; }
+function saveMail(k, v){
+  S.mails = Object.assign({}, S.mails||{}, {[k]: v});
+  if(k==="_report"){ try{ localStorage.setItem("pnl-mail", v); }catch(_){} }
+  schedule("config/mails", ()=>({by:S.mails}));
+}
+function isSubClient(cl){ return clients().some(c=>c && c!==cl && cl.startsWith(c+" ")); }
+function clientPages(cl, ym){ ym = ym || S.ym;
+  const out = [];
+  for(const c of clients().filter(c=>c===cl || c.startsWith(cl+" "))){
+    const all = S.lines.filter(x=>x.client===c && !x.invOnly), inv = liveLines(ym).filter(x=>x.client===c && x.invOnly), sh = all.filter(x=>x.shared), grouped = sh.length>1;
+    if(grouped) out.push({cfg:ym=>groupPdfCfg(c, ym), html:ym=>groupHTML(c, ym), sum:ym=>`${c}: `+sh.map(l=>{ const lc = lineCalc(l, ym); return `${l.name} – ${lc.units} ${unitWord(l)}`; }).join(", ")});
+    for(const l of all){ if(grouped && l.shared) continue;
+      out.push({cfg:ym=>branchPdfCfg(l, ym), html:ym=>branchHTML(l, ym), sum:ym=>{ const lc = lineCalc(l, ym); return `${c===cl ? l.name : c+" – "+l.name}: ${lc.days} ימים, ${lc.units} ${unitWord(l)}`; }}); }
+    for(const l of inv) out.push({cfg:ym=>invPdfCfg(l, ym), html:ym=>invBranchHTML(l, ym), sum:ym=>{ const lc = lineCalc(l, ym); return `${l.name}: ${lc.units} ${unitWord(l)} (לפי חשבונית)`; }});
+  }
+  return out;
+}
+function clientPdfCfg(cl, ym){
+  const n = clientPages(cl, ym).length;
+  return {title:`כל ${cl} בקובץ אחד – ${monthName(ym)}`, html:()=>clientPages(cl, ym).map(p=>p.html(ym)), mailKey: cl,
+    parts: n>1 ? ()=>clientPages(cl, ym).map(p=>p.cfg(ym)) : null,
+    file:`יומנים-${cl}-כל-הסניפים-${ym}.pdf`.replace(/\s+/g,"-"),
+    note: n>1 ? `בשליחה במייל יוצאים ${n} מיילים – מייל נפרד עם קובץ נפרד לכל סניף. בהורדה יורד קובץ אחד עם כל הסניפים.` : "",
+    subject:`יומנים – ${cl} – כל הסניפים – ${monthName(ym)}`,
+    body:()=>{ const rows = clientPages(cl, ym).map(p=>p.sum(ym));
+      return `שלום רב,\n\nמצורף קובץ אחד עם היומנים של כל סניפי ${cl} לחודש ${monthName(ym)} – כל סניף בדף נפרד.\n\n${rows.join("\n")}\n\nבברכה,\nש.ז האחים זוהיר פרוייקטים בע"מ`; }};
+}
+
+/* ---------- shared log per client (several lines) ---------- */
+function drvNames(l){ return driversOf(l).map(d=>d.name).filter(Boolean).join(", "); }
+function openGroupAtt(cl){
+  const ym = S.ym;
+  const m = document.createElement("div"); m.id="attm";
+  m.style.cssText="position:fixed;inset:0;background:var(--bg);z-index:30;overflow:auto";
+  const draw = ()=>{
+    const gl = S.lines.filter(x=>x.client===cl && x.shared);
+    let tot = 0;
+    const lcs = gl.map(l=>{ const lc = lineCalc(l, ym); tot += lc.rev; return lc; });
+    let h = `<div style="position:sticky;top:0;background:linear-gradient(135deg,var(--brand-dark),var(--brand));color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;z-index:2">
+      <div style="min-width:0"><b style="font-size:16px">${esc(cl)} – יומן משותף</b><div style="font-size:12px;color:#BFE6F0">${monthName(ym)} · לחץ על משבצת לסמן / לבטל V</div></div>
+      <button class="btn small" id="at-x" style="background:#fff;color:var(--brand-dark);border-color:#fff;font-weight:800">סגור</button></div>
+      <div style="padding:12px 10px;max-width:900px;margin:0 auto">
+      <div class="card" style="padding:8px 12px">${gl.map((l,i)=>`<div class="sl"><span><b style="color:var(--ink)">${esc(l.name)}</b>${drvNames(l)?" · 🚐 "+esc(drvNames(l)):""}</span><b>${lcs[i].days} ימים · ${lcs[i].units} ${unitWord(l)} · ${ils(lcs[i].rev)}</b></div>`).join("")}
+        <div class="sl tot"><span>סה״כ ${esc(cl)}</span><b>${ils(tot)}</b></div></div>
+      <div class="row" style="margin-bottom:10px"><button class="btn primary" id="at-pdf" style="flex:1">📄 PDF אחד לכל הקווים</button></div>
+      <div class="card" style="padding:0;overflow:auto"><table class="att gatt"><thead>
+        <tr><th rowspan="2">תאריך</th><th rowspan="2">יום</th>${gl.map(l=>`<th class="ln" colspan="${colLabels(l).length}">${esc(l.name)}${drvNames(l)?`<small>${esc(drvNames(l))}</small>`:""}</th>`).join("")}</tr>
+        <tr>${gl.map(l=>colLabels(l).map((c,i)=>`<th class="c${i===0?" first":""}" style="font-size:11px">${c}</th>`).join("")).join("")}</tr></thead><tbody>`;
+    for(const d of dayList(ym)){
+      const note = d.hol ? `<span class="hol">${d.hol}</span>` : d.erev ? `<span class="erev">${d.erev}</span>` : "";
+      h += `<tr class="${d.hol?"r-hol":d.dow===6?"r-sat":""}"><td>${String(d.d).padStart(2,"0")}/${String(d.m).padStart(2,"0")}</td><td>${DOW[d.dow]}${note}</td>`;
+      for(const l of gl){ const mk = marksOf(l, ym, d); h += mk.map((v,i)=>`<td class="c${i===0?" first":""}"><button class="vx${v?" on":""}" data-l="${l.id}" data-d="${d.iso}" data-i="${i}">${v?"V":""}</button></td>`).join(""); }
+      h += `</tr>`;
+    }
+    h += `</tbody></table></div><p class="note">חגים מסומנים אוטומטית כימים בלי עבודה. ערבי חג – עובדים.</p></div>`;
+    const top = m.scrollTop; m.innerHTML = h; m.scrollTop = top;
+  };
+  draw(); document.body.appendChild(m);
+  m.addEventListener("click", e=>{
+    if(e.target.closest("#at-x")){ m.remove(); render(); return; }
+    if(e.target.closest("#at-pdf")){ openPdf(groupPdfCfg(cl, ym)); return; }
+    if(S.readOnly) return;
+    const b = e.target.closest(".vx"); if(!b) return;
+    const line = S.lines.find(x=>x.id===b.dataset.l); if(!line) return;
+    const day = dayList(ym).find(x=>x.iso===b.dataset.d);
+    const arr = marksOf(line, ym, day).slice(); const i = +b.dataset.i; arr[i] = arr[i]?0:1;
+    cloneMonth(ym); const mo = ensureMonth();
+    const ml = mo.lines[line.id] = Object.assign({}, mo.lines[line.id]);
+    ml.att = Object.assign({}, ml.att||{}); ml.att[day.iso] = arr; delete ml.days;
+    saveMonth(ym); draw();
+  });
+}
+function groupHTML(cl, ym){
+  const gl = S.lines.filter(x=>x.client===cl && x.shared);
+  const lcs = gl.map(l=>lineCalc(l, ym)); const tot = lcs.reduce((a,c)=>a+c.rev,0);
+  const nCols = gl.reduce((a,l)=>a+colLabels(l).length,0);
+  const fs = nCols>8 ? 10.5 : 11.5;
+  const td = `style="padding:2px 6px;border-bottom:1px solid #e3e9ec;text-align:right;line-height:1.25;white-space:nowrap"`;
+  const tc = (first)=>`style="padding:2px 3px;border-bottom:1px solid #e3e9ec;border-inline-start:${first?"2px solid #9fc3cf":"1px solid #e3e9ec"};text-align:center;font-weight:800;color:#13495A;line-height:1.25"`;
+  const th = `style="padding:4px 6px;background:#13495A;color:#fff;text-align:right;font-size:${fs}px"`;
+  const thc = (first)=>`style="padding:3px 3px;background:#1F7A94;color:#fff;text-align:center;font-size:${fs-0.5}px;border-inline-start:${first?"2px solid #fff":"1px solid #5aa3b8"}"`;
+  const sums = gl.map(l=>colLabels(l).map(()=>0));
+  let rows = "";
+  for(const d of dayList(ym)){
+    const bg = d.hol ? "background:#fdecea;" : d.dow===6 ? "background:#eef4f6;" : "";
+    const note = d.hol ? ` <span style="font-size:9.5px;color:#b42318;font-weight:700">(${d.hol})</span>` : d.erev ? ` <span style="font-size:9.5px;color:#1F7A94">(${d.erev})</span>` : "";
+    rows += `<tr style="${bg}"><td ${td}>${String(d.d).padStart(2,"0")}/${String(d.m).padStart(2,"0")}</td><td ${td}>${DOW[d.dow]}${note}</td>`;
+    gl.forEach((l,li)=>{ const mk = marksOf(l, ym, d); mk.forEach((v,i)=>{ sums[li][i]+=v; rows += `<td ${tc(i===0)}>${v?"V":""}</td>`; }); });
+    rows += `</tr>`;
+  }
+  return `<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:4px solid #1F7A94;padding-bottom:8px;margin-bottom:10px">
+      <div style="display:flex;align-items:center;gap:12px">${logoSrc()?`<img src="${logoSrc()}" style="width:62px;height:62px;border-radius:50%">`:""}
+      <div><div style="font-size:21px;font-weight:800;color:#13495A">יומן הסעות – ${esc(cl)}</div>
+      <div style="font-size:12px;color:#555">ש.ז האחים זוהיר פרוייקטים בע״מ · חודש ${monthName(ym)} · ${gl.length} קווים</div></div></div>
+      <div style="font-size:11px;color:#777">הופק ${new Date().toLocaleDateString("he-IL")}</div></div>
+    <table style="width:100%;border-collapse:collapse;font-size:${fs}px;border:1px solid #d6e5eb"><thead>
+      <tr><th ${th} rowspan="2">תאריך</th><th ${th} rowspan="2">יום</th>${gl.map(l=>`<th colspan="${colLabels(l).length}" style="padding:4px 4px;background:#13495A;color:#fff;text-align:center;font-size:${fs}px;border-inline-start:2px solid #fff;line-height:1.2">${esc(l.name)}</th>`).join("")}</tr>
+      <tr>${gl.map(l=>colLabels(l).map((c,i)=>`<th ${thc(i===0)}>${c}</th>`).join("")).join("")}</tr></thead>
+    <tbody>${rows}<tr style="background:#E4F2F6;font-weight:800"><td ${td} colspan="2">סה״כ</td>${sums.map(a=>a.map((x,i)=>`<td ${tc(i===0)}>${x}</td>`).join("")).join("")}</tr></tbody></table>
+    <table style="width:100%;border-collapse:collapse;font-size:12px;margin-top:10px;border:1px solid #d6e5eb"><thead><tr>
+      ${["קו","ימי עבודה","סה״כ"].map(x=>`<th style="padding:4px 8px;background:#E4F2F6;color:#13495A;text-align:right">${x}</th>`).join("")}</tr></thead><tbody>
+      ${gl.map((l,i)=>`<tr><td style="padding:3px 8px;border-top:1px solid #e3e9ec">${esc(l.name)}</td><td style="padding:3px 8px;border-top:1px solid #e3e9ec">${lcs[i].days}</td><td style="padding:3px 8px;border-top:1px solid #e3e9ec;font-weight:800">${lcs[i].units} ${unitWord(l)}</td></tr>`).join("")}
+      </tbody></table>
+    <div style="display:flex;justify-content:space-between;margin-top:18px;font-size:12px;color:#333">
+      ${signRow()}</div>`;
+}
+function groupPdfCfg(cl, ym){
+  return {title:`יומן משותף ${cl} – ${monthName(ym)}`, html:()=>groupHTML(cl, ym), mailKey: baseClient(cl), opts:{onePage:true}, file:`יומן-${cl}-${ym}.pdf`.replace(/\s+/g,"-"),
+    subject:`יומן הסעות – ${cl} – ${monthName(ym)}`,
+    body:()=>{ const gl=S.lines.filter(x=>x.client===cl && x.shared); const ls=gl.map(l=>{const lc=lineCalc(l,ym); return `${l.name}: ${lc.days} ימים, ${lc.units} ${unitWord(l)}`;});
+      return `שלום רב,\n\nמצורף יומן הסעות לחודש ${monthName(ym)} – ${cl}.\n\n${ls.join("\n")}\n\nבברכה,\nש.ז האחים זוהיר פרוייקטים בע"מ`; }};
+}
+
+/* ---------- data ---------- */
+function editing(){ const a=document.activeElement; return a && app.contains(a) && (a.tagName==="INPUT"||a.tagName==="SELECT"); }
+function soft(){ if(editing()) { if(S.tab==="month") updateMonthNumbers(); } else render(); }
+(async function init(){
+  try{ db = await claude.use("db"); }catch(_){ db=null; }
+  try{ const u = await claude.use("user"); if(u && u.can){ const w = await u.can("data.write"); if(w===false) S.readOnly=true; } }catch(_){}
+  if(!db){ S.offline=true; S.loaded=true; render(); return; }
+  let gotLines=false, gotMonths=false;
+  const timer = setTimeout(()=>{ S.stale=true; S.loaded=true; render(); }, 10000);
+  const done = (fresh)=>{ if(gotLines && gotMonths){ S.loaded=true; if(fresh){ clearTimeout(timer); S.stale=false; } } };
+  db.doc("config/mails").onSnapshot(snap=>{
+    if(pending["config/mails"] || writing["config/mails"]) return;
+    const d = snap.exists ? snap.data() : null;
+    S.mails = d && d.by ? Object.assign({}, d.by) : {};
+  }, ()=>{});
+  db.collection("fuel").onSnapshot(qs=>{
+    const next = {}; for(const d of qs.docs) next[d.id] = d.data();
+    S.fuel = next; if(S.tab==="drivers") soft();
+  }, ()=>{});
+  db.doc("config/drvFuel").onSnapshot(snap=>{
+    if(pending["config/drvFuel"] || writing["config/drvFuel"]) return;
+    const d = snap.exists ? snap.data() : null;
+    S.dfuel = d && Array.isArray(d.by) ? d.by.map(x=>Object.assign({}, x)) : [];
+    if(S.tab==="drivers") soft();
+  }, ()=>{});
+  db.doc("config/lines").onSnapshot(snap=>{
+    if(!pending["config/lines"] && !writing["config/lines"]){
+      const d = snap.exists ? snap.data() : null;
+      S.lines = d && Array.isArray(d.lines) ? d.lines.map(l=>Object.assign({},l)) : [];
+      for(const x of INV_LINES) if(!S.lines.some(l=>l.id===x.id)) S.lines.push(Object.assign({}, x));
+    }
+    gotLines=true; done(!snap.metadata.fromCache); soft();
+  }, ()=>{ gotLines=true; done(true); soft(); });
+  db.collection("months").onSnapshot(qs=>{
+    const next = {};
+    for(const d of qs.docs){
+      const p = "months/"+d.id;
+      next[d.id] = (pending[p]||writing[p]) && S.months[d.id] ? S.months[d.id] : d.data();
+    }
+    for(const k in S.months){ if(!next[k] && pending["months/"+k]) next[k]=S.months[k]; }
+    S.months = next;
+    gotMonths=true; done(!qs.metadata.fromCache); soft();
+  }, ()=>{ gotMonths=true; done(true); soft(); });
+})();
+</script>
+</body>
+</html>

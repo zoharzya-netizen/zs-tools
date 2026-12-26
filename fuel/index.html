@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#00182B">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="דוח דלק">
+<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
+<link rel="manifest" href="./manifest.json">
+<script src="../zs-cloud-bridge.js" data-tool="fuel" data-title="דוח דלק TEN"></script>
+<meta charset="utf-8"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>דוח דלק TEN</title>
+<meta name="claude:search" content="דוח דלק חודשי לצי רכבים מתוך חשבונית חברת דלק: סיכום לפי רכב, כרטיס תדלוק והתקן, גרף הוצאה יומית, חריגות לבדיקה, ושליחת דוח PDF לכל נהג בוואטסאפ. לוח בקרה בעברית בגווני טורקיז, מותאם למחשב ולטלפון. Fleet fuel report dashboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Rubik:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* Layout: a fleet fuel control desk. Dark petrol command bar on top (month, upload, exports), then one working view at a time. */
+:root{--paper:#f1f5f5;--surface:#ffffff;--ink:#0f2a30;--muted:#566e75;--line:#d4dfe1;--teal:#0b7285;--teal-soft:#dcf0f3;--bar:#0d3a44;--bar-ink:#eaf6f8;--s1:#257de0;--s2:#f47230;--ok:#1a7f45;--warn:#b25504;--crit:#c0392b;--plate:#ffd21f;--wa:#128c4a;--display:"Rubik","Heebo",Arial,sans-serif;--body:"Heebo",Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--paper:#0b1517;--surface:#132226;--ink:#e4eff1;--muted:#8fa6ac;--line:#25393f;--teal:#45bdd1;--teal-soft:#16343b;--bar:#081f25;--bar-ink:#e4eff1;--s1:#338ced;--s2:#e76624;--ok:#57c98a;--warn:#f0a94a;--crit:#f07b6e}}
+:root[data-theme="dark"]{color-scheme:dark;--paper:#0b1517;--surface:#132226;--ink:#e4eff1;--muted:#8fa6ac;--line:#25393f;--teal:#45bdd1;--teal-soft:#16343b;--bar:#081f25;--bar-ink:#e4eff1;--s1:#338ced;--s2:#e76624;--ok:#57c98a;--warn:#f0a94a;--crit:#f07b6e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 15px/1.5 var(--body)}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style id="zs-mobile-guard">
+html,body{max-width:100vw;overflow-x:clip}
+body{padding-bottom:max(56px,calc(46px + env(safe-area-inset-bottom)))}
+@media (max-width:520px){
+  table{max-width:100%}
+}
+</style>
+</head>
+<body>
+
+<style>
+.cmd{background:var(--bar);color:var(--bar-ink)}
+.cmd .wrap{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;padding-top:14px;padding-bottom:14px}
+.brand{display:flex;gap:12px;align-items:center;margin-inline-end:auto}
+.brand img{width:46px;height:46px;border-radius:50%;background:#fff}
+.brand h1{font-size:22px;font-weight:800;line-height:1.1}
+.brand p{margin:0;font-size:13px;opacity:.8}
+.cmd .ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cmd select,.cmd .btn{background:transparent;border:1px solid rgba(255,255,255,.3);color:var(--bar-ink);border-radius:9px;padding:8px 14px;font-weight:500;cursor:pointer}
+.cmd select option{color:#111;background:#fff}
+.cmd .btn.main{background:var(--plate);border-color:var(--plate);color:#111;font-weight:700}
+.btn[hidden]{display:none}
+.sync{font-size:12px;opacity:.75;width:100%}
+.tabs{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:4}
+.tabs .wrap{display:flex;gap:2px;overflow-x:auto}
+.tab{border:0;background:none;padding:13px 16px;font-weight:700;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+.tab[aria-selected="true"]{color:var(--teal);border-bottom-color:var(--teal)}
+.tab .cnt{display:inline-block;min-width:20px;padding:0 6px;margin-inline-start:6px;border-radius:999px;background:var(--warn);color:#fff;font-size:12px;line-height:20px;text-align:center}
+</style>
+<header class="cmd">
+  <div class="wrap">
+    <div class="brand"><img src="icon.svg" alt=""><div><h1>דוח דלק TEN</h1><p id="sub">ש.ז האחים זוהיר פרוייקטים בע"מ</p></div></div>
+    <div class="ctl">
+      <label for="month" class="sr">חודש</label>
+      <select id="month" aria-label="בחירת חודש"></select>
+      <button class="btn main" id="pick" type="button">העלאת חשבונית PDF</button>
+      <button class="btn" id="pdfAll" type="button" hidden>דוח PDF מלא</button>
+      <button class="btn" id="xls" type="button" hidden>אקסל</button>
+      <input type="file" id="file" accept="application/pdf,.pdf" hidden>
+    </div>
+    <div class="sync" id="sync"></div>
+  </div>
+</header>
+<nav class="tabs"><div class="wrap" role="tablist">
+  <button class="tab" role="tab" id="t-o" type="button">סקירה</button>
+  <button class="tab" role="tab" id="t-c" type="button">כרטיסים והתקנים</button>
+  <button class="tab" role="tab" id="t-v" type="button">רכבים</button>
+  <button class="tab" role="tab" id="t-a" type="button">כל התדלוקים</button>
+  <button class="tab" role="tab" id="t-x" type="button">חריגות לבדיקה<span class="cnt" id="xcnt" hidden></span></button>
+</div></nav>
+
+<style>
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.view{display:flex;flex-direction:column;gap:18px;padding-top:20px;padding-bottom:70px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.kpi{padding:16px 18px;border-inline-end:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 -1px -1px 0}
+.kpi small{display:block;color:var(--muted);font-size:13px}
+.kpi b{display:block;font:800 26px/1.25 var(--display)}
+.kpi.lead b{font-size:32px;color:var(--teal)}
+.delta{font-size:13px;font-weight:700}.delta.up{color:var(--warn)}.delta.down{color:var(--ok)}.delta.flat{color:var(--muted)}
+.check{display:inline-flex;gap:8px;align-items:center;font-weight:700;font-size:14px}
+.check.ok{color:var(--ok)}.check.bad{color:var(--warn)}.check.na{color:var(--muted)}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+.box h2{font-size:18px;margin-bottom:4px}
+.box .lede{color:var(--muted);font-size:13px;margin:0 0 12px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:18px}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--muted);margin-bottom:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:6px}
+.chart{position:relative;direction:ltr}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{font:400 11px var(--body);fill:var(--muted)}
+.chart .val{font-weight:700;fill:var(--ink)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--paper);padding:8px 10px;border-radius:8px;font-size:13px;line-height:1.45;white-space:nowrap;direction:rtl;display:none;z-index:3;transform:translate(-50%,-100%)}
+.hb{display:grid;grid-template-columns:auto 1fr auto;gap:8px 12px;align-items:center}
+.hb .track{height:12px}
+.hb .track i{display:block;height:100%;background:var(--teal);border-radius:4px 0 0 4px;min-width:2px}
+.hb .lab{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px}
+.empty{text-align:center;padding:60px 20px;color:var(--muted)}
+.empty h2{color:var(--ink);font-size:22px;margin-bottom:8px}
+</style>
+<style>
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-weight:700;color:var(--muted);font-size:13px;white-space:nowrap}
+th.sort{cursor:pointer;user-select:none}th.sort:hover{color:var(--teal)}
+tfoot td{font-weight:700;border-bottom:0;border-top:2px solid var(--ink)}
+.plate{display:inline-block;direction:ltr;background:var(--plate);color:#111;border:1.5px solid #111;border-radius:5px;padding:1px 8px;font:700 14px/1.4 var(--display);letter-spacing:.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.chip{display:inline-block;border-radius:999px;padding:1px 10px;font-size:13px;font-weight:700;border:1px solid currentColor;white-space:nowrap}
+.chip.d{color:var(--s1)}.chip.b{color:var(--warn)}.chip.m{color:var(--teal)}.chip.h{color:var(--muted)}
+.bar{height:8px;border-radius:4px;background:var(--teal-soft);min-width:70px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal);border-radius:4px}
+.name{border:1px solid var(--line);background:var(--paper);padding:5px 9px;border-radius:8px;width:140px;max-width:100%}
+.name::placeholder{color:var(--muted)}
+.name:hover,.name:focus{border-color:var(--teal)}
+.name.bad{border-color:var(--crit);box-shadow:0 0 0 2px color-mix(in srgb,var(--crit) 25%,transparent)}
+td .tel{width:118px;text-align:left}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:8px 14px;font-weight:500;cursor:pointer}
+.btn.pdf{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700}
+.btn.wa{background:var(--wa);border-color:var(--wa);color:#fff;font-weight:700;text-decoration:none}
+.btn.wa:disabled{opacity:.75;cursor:default}
+td .btn{padding:4px 10px}
+.sentat{display:block;font-size:11px;color:var(--ok);font-weight:700}
+.send{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:10px 12px;background:var(--paper);border-radius:10px}
+.send label{font-weight:700;font-size:13px}
+.send .tel{background:var(--surface);text-align:left}
+.note{color:var(--muted);font-size:13px;margin:8px 0 0}
+.send .note{margin:0}
+.merged+.merged{border-top:1px solid var(--line);margin-top:14px;padding-top:14px}
+.head{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:12px}
+.head h3{font-size:17px}
+.head .tot{margin-inline-start:auto;display:flex;gap:16px;flex-wrap:wrap;color:var(--muted)}
+.head .tot b{color:var(--ink);font-family:var(--display)}
+details{margin-top:12px}
+summary{cursor:pointer;font-weight:700;color:var(--teal);padding:4px 0}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.tools input,.tools select{border:1px solid var(--line);background:var(--paper);border-radius:9px;padding:8px 12px}
+.tools input{flex:1;min-width:200px}
+.bulk{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between;background:var(--teal-soft);border-radius:12px;padding:12px 16px}
+.al{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.al:last-child{border-bottom:0}
+.sev{align-self:start;border-radius:6px;padding:2px 10px;font-size:12px;font-weight:700;color:#fff;white-space:nowrap}
+.sev.hi{background:var(--crit)}.sev.md{background:var(--warn)}.sev.lo{background:var(--muted)}
+.al h3{font-size:15px;font-family:var(--body);font-weight:700}
+.al p{margin:2px 0 0;color:var(--muted);font-size:14px;grid-column:2}
+.al ul{grid-column:2;margin:6px 0 0;padding:0;list-style:none;font-size:13px;display:flex;flex-direction:column;gap:2px}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:10px;font-weight:500;max-width:min(92vw,560px);display:none;z-index:9}
+.toast.show{display:block}
+.toast.err{background:var(--warn);color:#fff}
+.dropveil{position:fixed;inset:0;background:rgba(11,114,133,.88);color:#fff;display:none;align-items:center;justify-content:center;font:800 28px var(--display);z-index:20}
+.dropveil.on{display:flex}
+</style>
+<style>
+/* Phone layout: tables become cards (one per row, label beside value), bigger touch targets, 16px inputs so iOS does not zoom. */
+td.act{white-space:nowrap}
+@media (max-width:680px){
+.wrap{padding:0 12px}
+.cmd .wrap{gap:10px}
+.brand h1{font-size:19px}.brand img{width:40px;height:40px}
+.cmd .ctl{width:100%}
+.cmd .ctl select,.cmd .ctl .btn{flex:1 1 auto;min-height:44px;font-size:16px}
+.tab{padding:14px}
+.view{gap:14px;padding-top:14px}
+.kpis{grid-template-columns:1fr 1fr}
+.kpi{padding:12px 14px}.kpi.lead{grid-column:1/-1}
+.kpi b{font-size:21px}.kpi.lead b{font-size:30px}
+.box{padding:14px}
+.name,.tools input,.tools select{font-size:16px;padding:9px 10px}
+.name{width:150px}
+.tools input{min-width:100%}.tools select{flex:1;min-height:44px}
+.hb .lab{max-width:120px}
+.head .tot{margin-inline-start:0;width:100%;gap:12px}
+summary{padding:11px 0}
+.bulk .btn{width:100%;min-height:46px}
+.send .tel{flex:1 1 100%;width:auto}.send .btn{flex:1;min-height:44px;text-align:center}
+.cscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.chart.daily{min-width:700px}
+.chart text{font-size:14px}
+.scroll{overflow:visible}
+table{display:block;min-width:0}
+thead{display:none}
+tbody,tfoot{display:block}
+tbody tr,tfoot tr{display:block;border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:0 0 10px;background:var(--paper)}
+tfoot tr{background:var(--teal-soft);margin-bottom:0}
+td,tfoot td{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:6px 0;border:0;min-height:32px}
+td:empty{display:none}
+td::before{content:attr(data-label);color:var(--muted);font-size:13px;font-weight:700;margin-inline-end:auto}
+td:not([data-label])::before{display:none}
+td .bar{flex:0 0 50%}
+td.act{white-space:normal}
+td.act::before{width:100%}
+td.act .tel{flex:1 1 100%;width:auto}
+td.act .btn{flex:1;min-height:44px;padding:10px 12px}
+td.act .sentat{width:100%}
+table.tx tbody tr,table.tx tfoot tr{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+table.tx td{display:block;padding:4px 0;min-height:0}
+table.tx td::before{display:block;margin:0;font-size:12px}
+table.tx tfoot td:first-child{grid-column:1/-1}
+.toast{bottom:calc(14px + env(safe-area-inset-bottom,0px));width:92vw;text-align:center}
+}
+</style>
+<main class="wrap view" id="view"></main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="dropveil" id="veil">שחרר כאן את חשבונית טן</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+// Parses a TEN monthly invoice. pages = [[{x,y,s}, ...], ...] (text items with positions).
+function parseTen(pages) {
+  const PLATE = /\d{2,3}-\d{2,3}-\d{2,3}/, DATE = /^\d{2}\/\d{2}\/\d{4}$/, TIME = /^\d{1,2}:\d{2}$/;
+  const MEANS = /^(\d+)\s*-\s*(כרא|התא|כר|הת)$|^(כרא|התא|כר|הת)\s*-\s*(\d+)$/;
+  const NUM = /^-?[\d,]+(\.\d+)?$/;
+  const isMoney = s => s.includes('₪');
+  const num = s => parseFloat(String(s).replace(/[^\d.\-]/g, '')) || 0;
+  const tx = [], zero = [], summary = {}, meta = {}, drivers = {};
+  let cur = null;
+  for (const items of pages) {
+    const sorted = items.filter(i => i.s.trim()).sort((a, b) => b.y - a.y || b.x - a.x);
+    const rows = [];
+    for (const it of sorted) {
+      const last = rows[rows.length - 1];
+      if (last && Math.abs(last.y - it.y) <= 3) last.items.push(it); else rows.push({ y: it.y, items: [it] });
+    }
+    for (const r of rows) {
+      const strs = r.items.sort((a, b) => b.x - a.x).map(i => i.s.trim());
+      const line = strs.join(' ');
+      let m;
+      if (!meta.invoice && (m = line.match(/חשבונית מס\s+(\d{6,})/))) meta.invoice = m[1];
+      if (!meta.month && (m = line.match(/לחודש\s+(\d{2}\/\d{4})/))) meta.month = m[1];
+      if (line.includes("רכב מס'")) {
+        m = line.match(PLATE);
+        if (m) {
+          cur = m[0];
+          const di = strs.findIndex(s => s.includes('שם נהג'));
+          if (di >= 0) {
+            const d = (strs[di].split(':')[1] || '').trim() || strs.slice(di + 1).filter(s => !PLATE.test(s)).join(' ').trim();
+            if (d) drivers[cur] = d;
+          }
+        }
+        continue;
+      }
+      const mi = strs.findIndex(s => MEANS.test(s));
+      const date = strs.find(s => DATE.test(s));
+      if (mi >= 0 && date && cur) {
+        const mm = strs[mi].match(MEANS);
+        const before = strs.slice(0, mi).filter(s => !DATE.test(s) && !TIME.test(s));
+        const after = strs.slice(mi + 1);
+        const ref = before.length && /^\d+$/.test(before[before.length - 1]) ? before.pop() : '';
+        let odoIdx = /^\d+$/.test(after[0]) ? 0 : -1, product, liters, gross, ppl, saveAg, net;
+        if (after.length >= odoIdx + 7) {
+          // fixed column order after the product: quantity, gross, price per litre, saving, net
+          const tail = after.slice(-5);
+          product = after.slice(odoIdx + 1, -5).join(' ').trim();
+          liters = num(tail[0]); gross = num(tail[1]); ppl = num(tail[2]); saveAg = num(tail[3]); net = num(tail[4]);
+        } else {
+          const monies = after.filter(s => isMoney(s) && !s.includes('אג'));
+          const firstMoney = after.findIndex(isMoney);
+          let qi = -1;
+          for (let i = (firstMoney < 0 ? after.length : firstMoney) - 1; i >= 0; i--) if (NUM.test(after[i])) { qi = i; break; }
+          if (qi === 0) odoIdx = -1;
+          product = after.slice(odoIdx + 1, qi < 0 ? 0 : qi).join(' ').trim();
+          const sav = after.find(s => s.includes('אג'));
+          liters = qi >= 0 ? num(after[qi]) : 0; gross = monies.length ? num(monies[0]) : 0; ppl = monies.length > 2 ? num(monies[1]) : 0;
+          saveAg = sav ? num(sav) : 0; net = monies.length ? num(monies[monies.length - 1]) : 0;
+        }
+        if (product.includes('בנזין')) product = 'בנזין 95';
+        if (!liters && !net) { meta.zeroRows = (meta.zeroRows || 0) + 1; zero.push({ plate: cur, date, time: strs.find(s => TIME.test(s)) || '', station: before.join(' '), ref, meansNo: mm[1] || mm[4], meansType: mm[2] || mm[3], product: product || '', liters: 0, gross: 0, ppl: 0, saveAg: 0, net: 0, odo: 0 }); continue; }
+        tx.push({
+          plate: cur, date, time: strs.find(s => TIME.test(s)) || '', station: before.join(' '), ref,
+          meansNo: mm[1] || mm[4], meansType: mm[2] || mm[3], odo: odoIdx === 0 ? num(after[0]) : 0,
+          product: product || 'דלק', liters, gross, ppl, saveAg, net
+        });
+        continue;
+      }
+      if (/^\d{2,3}-\d{2,3}-\d{2,3}$/.test(strs[0]) && strs.some(isMoney)) {
+        const lit = strs.find(s => /^[\d,]+\.\d+$/.test(s));
+        summary[strs[0]] = { liters: lit ? num(lit) : 0, amount: num(strs.find(isMoney)) };
+        if (strs[1] && !NUM.test(strs[1]) && !isMoney(strs[1])) drivers[strs[0]] = strs[1];
+        continue;
+      }
+      if (!meta.total && line.includes('סה"כ לתשלום')) {
+        const mo = strs.filter(isMoney);
+        if (mo.length === 3) { meta.beforeVat = num(mo[0]); meta.vat = num(mo[1]); meta.total = num(mo[2]); }
+      }
+    }
+  }
+  return { meta, tx, zero, summary, drivers };
+}
+
+const $ = id => document.getElementById(id);
+const el = (tag, props, ...kids) => { const e = document.createElement(tag); if (props) for (const k in props) { if (k === 'class') e.className = props[k]; else if (k in e) e[k] = props[k]; else e.setAttribute(k, props[k]); } for (const c of kids.flat()) if (c != null) e.append(c); return e; };
+const money = n => '₪ ' + n.toLocaleString('he-IL', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const lit = n => n.toLocaleString('he-IL', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const TYPE = { 'כר': 'כרטיס', 'הת': 'התקן', 'כרא': 'כרטיס באפליקציה', 'התא': 'התקן באפליקציה' };
+const dkey = t => t.date.split('/').reverse().join('') + t.time;
+let data = null, tab = 'o', db = null, months = {}, curKey = '', sendlog = {}, names = { v: {}, c: {}, pv: {}, pc: {}, pn: {} };
+
+function group(tx, keyFn) {
+  const map = new Map();
+  for (const t of tx) { const k = keyFn(t); if (!map.has(k)) map.set(k, { key: k, tx: [], liters: 0, net: 0, gross: 0 }); const g = map.get(k); g.tx.push(t); g.liters += t.liters; g.net += t.net; g.gross += t.gross; }
+  for (const g of map.values()) g.tx.sort((a, b) => dkey(a) < dkey(b) ? -1 : 1);
+  return [...map.values()];
+}
+const meansKey = t => t.meansType + '-' + t.meansNo;
+const meansLabel = k => { const [ty, no] = k.split('-'); return (TYPE[ty] || ty) + ' ' + no; };
+const fuelChip = p => el('span', { class: 'chip ' + (p.includes('סולר') ? 'd' : p.includes('בנזין') ? 'b' : 'h') }, p);
+const meansChip = k => el('span', { class: 'chip ' + (k.startsWith('כר') ? 'm' : 'h') }, meansLabel(k));
+const plateEl = p => el('span', { class: 'plate' }, p);
+const numTd = s => el('td', { class: 'num' }, s);
+const uniq = a => [...new Set(a)];
+let nid = 0;
+const cardPh = k => k.startsWith('הת') ? 'שם להתקן' : 'שם לכרטיס';
+const nameInput = (kind, key, ph) => { const i = el('input', { class: 'name', type: 'text', id: 'n-' + kind + '-' + key + '-' + (nid++), value: names[kind][key] || '', placeholder: ph, 'aria-label': ph }); i.addEventListener('change', () => { names[kind][key] = i.value.trim(); saveNames(); render(); }); return i; };
+const phoneInput = (kind, key, fb) => { const i = el('input', { class: 'name tel', type: 'tel', dir: 'ltr', id: 'p-' + kind + '-' + (nid++), value: names[kind][key] || fb || '', placeholder: '05X-XXXXXXX', 'aria-label': 'טלפון לוואטסאפ' }); if (i.value && !waPhone(i.value)) { i.classList.add('bad'); i.title = 'מספר לא תקין. צריך 10 ספרות, למשל 052-1234567'; } i.addEventListener('change', () => { names[kind][key] = i.value.trim(); saveNames(); render(); }); return i; };
+const waPhone = p => { let d = (p || '').replace(/\D/g, ''); if (d.startsWith('00')) d = d.slice(2); if (d.startsWith('0')) d = '972' + d.slice(1); return (d.startsWith('972') ? /^9725\d{8}$/.test(d) : d.length >= 11 && d.length <= 15) ? d : ''; };
+let dlP = (async () => { try { return window.claude ? await window.claude.use('downloads') : null; } catch (e) { return null; } })();
+let logoP = null;
+const loadLogo = () => logoP || (logoP = new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = 'logo.jpg'; }));
+async function makePdf(heading, sub, groups, scale) {
+  try { await Promise.all([document.fonts.load('700 12px Heebo'), document.fonts.load('400 12px Heebo')]); } catch (e) {}
+  const logo = await loadLogo(), S = scale || 3, W = 595, H = 842, M = 24, TEAL = '#0c7f93', INK = '#11262c', MUTED = '#5d7178';
+  const cols = [['תאריך', 52, t => t.date, 'ltr'], ['שעה', 34, t => t.time, 'ltr'], ['תחנת דלק', 106, t => t.station, 'rtl'], ['רכב', 60, t => t.plate, 'ltr'], ['מוצר', 44, t => t.product, 'rtl'], ['ליטרים', 42, t => lit(t.liters), 'ltr'], ['מחיר לליטר', 50, t => money(t.ppl), 'rtl'], ['בלי מע"מ', 54, t => money(t.net / vr()), 'rtl'], ['כולל מע"מ', 64, t => money(t.net), 'rtl'], ['אסמכתא', 41, t => t.ref, 'ltr']];
+  const pages = []; let ctx, y;
+  const F = (w, s) => { ctx.font = w + ' ' + s + 'px Heebo, Arial, sans-serif'; };
+  const T = (s, x, yy, dir, align) => { ctx.direction = dir || 'rtl'; ctx.textAlign = align || 'right'; ctx.fillText(String(s), x, yy); };
+  const all = groups.flatMap(g => g.tx), tot = { n: all.length, l: all.reduce((s, t) => s + t.liters, 0), net: all.reduce((s, t) => s + t.net, 0), gross: all.reduce((s, t) => s + t.gross, 0) };
+  const tableHead = () => { ctx.fillStyle = TEAL; ctx.fillRect(M, y, W - 2 * M, 17); ctx.fillStyle = '#fff'; F(700, 7.5); let x = W - M; for (const c of cols) { T(c[0], x - 4, y + 11.5); x -= c[1]; } y += 17; };
+  const newPage = () => {
+    const c = document.createElement('canvas'); c.width = W * S; c.height = H * S; ctx = c.getContext('2d'); ctx.scale(S, S); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H); ctx.textBaseline = 'alphabetic'; pages.push(c);
+    if (pages.length === 1) {
+      if (logo) ctx.drawImage(logo, W - M - 66, 22, 66, 66);
+      const tx0 = W - M - (logo ? 78 : 0);
+      ctx.fillStyle = INK; F(700, 15); T('ש.ז האחים זוהיר פרוייקטים בע"מ', tx0, 42);
+      ctx.fillStyle = TEAL; F(700, 12.5); T(heading, tx0, 61);
+      ctx.fillStyle = MUTED; F(400, 9); T(sub, tx0, 77);
+      ctx.fillStyle = '#eef6f8'; ctx.fillRect(M, 24, 170, 62); ctx.fillStyle = MUTED; F(400, 8); T('סה"כ לתשלום כולל מע"מ', M + 162, 38);
+      ctx.fillStyle = INK; F(700, 16); T(money(tot.net), M + 162, 58); ctx.fillStyle = MUTED; F(400, 8.5); T(tot.n + ' תדלוקים  |  ' + lit(tot.l) + ' ליטר', M + 162, 76);
+      ctx.fillStyle = TEAL; ctx.fillRect(M, 98, W - 2 * M, 2); y = 112;
+    } else { ctx.fillStyle = INK; F(700, 9.5); T('ש.ז האחים זוהיר פרוייקטים בע"מ  |  ' + heading, W - M, 34); ctx.fillStyle = TEAL; ctx.fillRect(M, 42, W - 2 * M, 1.5); y = 54; }
+  };
+  const need = (h, head) => { if (y + h > H - 44) { newPage(); if (head) tableHead(); } };
+  newPage();
+  for (const g of groups) {
+    need(22 + 17 + 15 * Math.min(g.tx.length, 3));
+    ctx.fillStyle = '#dff1f4'; ctx.fillRect(M, y, W - 2 * M, 20); ctx.fillStyle = INK; F(700, 9.5); T(g.label, W - M - 6, y + 13.5);
+    F(400, 8.5); T(g.tx.length + ' תדלוקים  |  ' + lit(g.liters) + ' ליטר  |  ' + money(g.net), M + 6, y + 13.5, 'rtl', 'left'); y += 22;
+    tableHead();
+    g.tx.forEach((t, i) => {
+      need(15, true);
+      if (i % 2) { ctx.fillStyle = '#f5f8f9'; ctx.fillRect(M, y, W - 2 * M, 15); }
+      ctx.fillStyle = INK; F(400, 8); let x = W - M;
+      for (const c of cols) { let s = String(c[2](t)); if (c[0] === 'תחנת דלק') while (s.length > 3 && ctx.measureText(s).width > c[1] - 8) s = s.slice(0, -1); T(s, x - 4, y + 10.5, c[3]); x -= c[1]; }
+      y += 15;
+    });
+    need(18); ctx.fillStyle = INK; ctx.fillRect(M, y, W - 2 * M, 0.8); F(700, 8.5);
+    let x = W - M; T('סה"כ ' + g.label.split('  ')[0], x - 4, y + 12);
+    for (const c of cols) { if (c[0] === 'ליטרים') T(lit(g.liters), x - 4, y + 12, 'ltr'); if (c[0] === 'בלי מע"מ') T(money(g.net / vr()), x - 4, y + 12); if (c[0] === 'כולל מע"מ') T(money(g.net), x - 4, y + 12); x -= c[1]; }
+    y += 30;
+  }
+  if (groups.length > 1) { need(26); ctx.fillStyle = TEAL; ctx.fillRect(M, y - 6, W - 2 * M, 22); ctx.fillStyle = '#fff'; F(700, 10); T('סה"כ כללי: ' + tot.n + ' תדלוקים  |  ' + lit(tot.l) + ' ליטר  |  ' + money(tot.net / vr()) + ' בלי מע"מ  |  ' + money(tot.net) + ' כולל מע"מ', W - M - 6, y + 9); }
+  const doc = new jspdf.jsPDF({ unit: 'pt', format: 'a4', compress: true });
+  pages.forEach((c, i) => {
+    ctx = c.getContext('2d'); ctx.fillStyle = MUTED; F(400, 7.5);
+    T('עמוד ' + (i + 1) + ' מתוך ' + pages.length, M, H - 22, 'rtl', 'left');
+    T('הנתונים מתוך ' + srcTxt(data) + '  |  ח.פ 516981099  |  058-4188-666', W - M, H - 22);
+    if (i) doc.addPage(); doc.addImage(c.toDataURL('image/jpeg', 0.92), 'JPEG', 0, 0, W, H);
+  });
+  return doc.output('arraybuffer');
+}
+async function savePdf(filename, heading, sub, groups) {
+  const dl = await dlP;
+  if (!dl) return setMsg('לא ניתן להוריד קבצים בתצוגה הזאת. פתח את הדף בדפדפן במחשב.', true);
+  setMsg('מכין את הדוח…');
+  try { const buf = await makePdf(heading, sub, groups); await dl.save({ filename, data: buf }); setMsg('הדוח נשמר: ' + filename); }
+  catch (e) { setMsg(e && e.code === 'declined' ? 'ההורדה בוטלה.' : 'לא הצלחתי להכין את הדוח. נסה שוב.', !(e && e.code === 'declined')); }
+}
+let mcpNs = null;
+(async () => { try { const m = window.claude && await window.claude.use('mcp'); if (!m) return; mcpNs = m; if (data) render(); } catch (e) {} })();
+const b64 = buf => { const a = new Uint8Array(buf); let s = ''; for (let i = 0; i < a.length; i += 8192) s += String.fromCharCode.apply(null, a.subarray(i, i + 8192)); return btoa(s); };
+const sendErr = e => { const c = e && e.code;
+  if (c === 'needs_reauth') return 'החיבור ל-GREEN-API פג. התחבר אליו מחדש בהגדרות שרת הכלים ונסה שוב.';
+  if (c === 'server_not_connected' || c === 'selection_required') return 'המחבר GREEN-API לא מחובר לחשבון. הוסף אותו בהגדרות שרת הכלים.';
+  if (c === 'approval_required' || c === 'not_in_manifest' || c === 'consent_required' || c === 'not_granted') return 'צריך לאשר לדף הזה להשתמש ב-GREEN-API. לחץ שוב על שלח ואשר בחלון שנפתח.';
+  if (c === 'blocked_by_policy') return 'השליחה דרך GREEN-API חסומה בחשבון הזה.';
+  if (c === 'too_big') return 'הדוח גדול מדי לשליחה ישירה. הורד אותו ב-PDF ושלח ידנית.';
+  if (c === 'tool_error') return 'GREEN-API החזיר שגיאה: ' + ((e.message || '').slice(0, 140) || 'לא ידועה') + '. בדוק שהמספר נכון ושהוואטסאפ מחובר.';
+  if (!c) return 'תקלה בהכנת הדוח: ' + String(e && e.message || e).slice(0, 160);
+  return 'לא ברור אם הדוח נשלח (' + c + (e.message ? ': ' + String(e.message).slice(0, 120) : '') + '). בדוק בוואטסאפ לפני שאתה שולח שוב.'; };
+async function sendCore(job) {
+  let file = '';
+  for (const sc of [2.4, 1.8, 1.4, 1.1]) { file = b64(await makePdf(job.heading, job.sub, job.groups, sc)); if (file.length <= 940000) break; }
+  if (file.length > 940000) throw { code: 'too_big' };
+  await mcpNs.callTool('GREEN-API', 'whatsapp_send_file_by_upload', { chat_id: job.phone + '@c.us', filename: job.filename, caption: job.caption, file_base64: file }, { cache: false });
+  markSent(job.key);
+}
+async function sendPdf(btn, label, job) {
+  if (!job.phone) return setMsg('כדי לשלוח צריך להזין קודם את הטלפון של הנהג.', true);
+  if (btn.dataset.arm !== '1') { btn.dataset.arm = '1'; btn.textContent = 'לאשר שליחה?'; setTimeout(() => { if (btn.dataset.arm === '1') { btn.dataset.arm = ''; btn.textContent = label; } }, 5000); return; }
+  btn.dataset.arm = ''; btn.disabled = true; btn.textContent = 'שולח…';
+  try { await sendCore(job); btn.disabled = false; btn.textContent = 'נשלח ✓'; setMsg('הדוח נשלח בוואטסאפ למספר ' + job.phone + '.'); }
+  catch (e) { console.error('send failed', e && e.code, e && e.message, e); btn.disabled = false; btn.textContent = 'שלח שוב'; setMsg(sendErr(e), true); }
+}
+const pdfGroup = g => ({ label: meansLabel(g.key) + (names.c[g.key] ? ' - ' + names.c[g.key] : '') + '  |  רכב ' + uniq(g.tx.map(t => t.plate)).join(', '), tx: g.tx, liters: g.liters, net: g.net, gross: g.gross });
+const monthTxt = () => data.meta.month ? ' לחודש ' + data.meta.month + (data.meta.partial ? ' (עד ' + (data.meta.asOf || '') + ')' : '') : '';
+const monthFile = () => (data.meta.month || '').replace('/', '-');
+function waRow(kind, g, title, name, compact, fb) {
+  const phone = waPhone(names[kind][g.key] || fb);
+  const text = (name ? 'שלום ' + name + ',' : 'שלום,') + '\nמצורף דוח התדלוקים' + (kind === 'pn' ? ' המרוכז' : '') + ' שלך' + monthTxt() + '.\nסה"כ: ' + g.tx.length + ' תדלוקים | ' + lit(g.liters) + ' ליטר | ' + money(g.net) + '\n\nש.ז האחים זוהיר פרוייקטים בע"מ';
+  const href = 'https://wa.me/' + phone + '?text=' + encodeURIComponent(text);
+  const groups = (kind === 'pn' ? group(g.tx, meansKey).sort((a, b) => b.net - a.net) : [g]).map(pdfGroup);
+  const pdfBtn = el('button', { class: 'btn pdf', type: 'button' }, compact ? 'PDF' : 'הורדת דוח PDF');
+  const fname = 'דוח תדלוקים ' + (name || meansLabel(g.key)) + ' ' + monthFile() + '.pdf', heading = (kind === 'pn' ? 'דוח תדלוקים מרוכז' : 'דוח תדלוקים') + monthTxt(), sub = (name ? name + '  |  ' : '') + title;
+  pdfBtn.addEventListener('click', () => savePdf(fname, heading, sub, groups));
+  let wa, stamp = null;
+  if (mcpNs) {
+    const skey = kind + '_' + g.key, label = compact ? 'שלח' : 'שליחה בוואטסאפ', was = sentAt(skey) || (kind === 'pc' && names.c[g.key] ? sentAt('pn_' + names.c[g.key]) : undefined);
+    wa = el('button', { class: 'btn wa', type: 'button' }, was ? 'נשלח ✓' : label);
+    wa.addEventListener('click', () => sendPdf(wa, label, { key: skey, phone, filename: fname, caption: text, heading, sub, groups }));
+    if (was) stamp = el('span', { class: 'sentat' }, fmtSent(was));
+  } else wa = el('a', { class: 'btn wa', href, target: '_blank', rel: 'noopener' }, compact ? 'וואטסאפ' : 'פתיחת וואטסאפ');
+  if (compact) return [phoneInput(kind, g.key, fb), ' ', pdfBtn, ' ', wa, stamp];
+  return el('div', { class: 'send' }, el('label', { htmlFor: 'p-' + kind + '-' + nid }, 'טלפון הנהג'), phoneInput(kind, g.key, fb), pdfBtn, wa, stamp,
+    el('span', { class: 'note' }, mcpNs ? 'הדוח נשלח כקובץ PDF ישירות לוואטסאפ של הנהג, מהמספר של החברה.' : 'מורידים את הדוח, פותחים וואטסאפ ומצרפים את הקובץ להודעה.'));
+}
+const vr = () => data.meta.beforeVat && data.meta.total ? data.meta.total / data.meta.beforeVat : 1.18;
+const vName = p => names.v[p] || data.drivers[p] || '';
+function txTable(rows, cols) {
+  const H = { date: 'תאריך', time: 'שעה', plate: 'רכב', station: 'תחנה', means: 'אמצעי תדלוק', product: 'מוצר', liters: 'ליטרים', ppl: 'מחיר לליטר', net: 'לתשלום כולל מע"מ', ref: 'אסמכתא' };
+  const cell = (t, c) => c === 'plate' ? el('td', null, plateEl(t.plate)) : c === 'means' ? el('td', null, meansChip(meansKey(t)), names.c[meansKey(t)] ? ' ' + names.c[meansKey(t)] : '') : c === 'product' ? el('td', null, fuelChip(t.product)) : c === 'liters' ? numTd(lit(t.liters)) : c === 'ppl' ? numTd(money(t.ppl)) : c === 'net' ? numTd(money(t.net)) : el('td', { class: c === 'station' ? '' : 'num' }, t[c]);
+  const tot = cols.map((c, i) => c === 'liters' ? numTd(lit(rows.reduce((s, t) => s + t.liters, 0))) : c === 'net' ? numTd(money(rows.reduce((s, t) => s + t.net, 0))) : el('td', null, i === 0 ? 'סה"כ ' + rows.length + ' תדלוקים' : ''));
+  return el('div', { class: 'scroll' }, el('table', { class: 'tx' }, el('thead', null, el('tr', null, cols.map(c => el('th', null, H[c])))), el('tbody', null, rows.map(t => el('tr', null, cols.map(c => cell(t, c))))), el('tfoot', null, el('tr', null, tot))));
+}
+function overview(title, heads, groups, rowFn, total) {
+  const max = Math.max(...groups.map(g => g.net), 1);
+  return el('section', { class: 'box' }, el('h2', null, title), el('div', { class: 'scroll' }, el('table', null,
+    el('thead', null, el('tr', null, [...heads, 'תדלוקים', 'ליטרים', 'לתשלום כולל מע"מ', 'חלק מהחשבונית'].map(h => el('th', null, h)))),
+    el('tbody', null, groups.map(g => el('tr', null, ...rowFn(g), numTd(String(g.tx.length)), numTd(lit(g.liters)), numTd(money(g.net)),
+      el('td', null, el('div', { class: 'bar', title: Math.round(g.net / total * 100) + '%' }, el('i', { style: 'width:' + (g.net / max * 100).toFixed(1) + '%' })))))),
+    el('tfoot', null, el('tr', null, el('td', { colSpan: heads.length }, 'סה"כ'), numTd(String(groups.reduce((s, g) => s + g.tx.length, 0))), numTd(lit(groups.reduce((s, g) => s + g.liters, 0))), numTd(money(total)), el('td'))))));
+}
+function subTable(heads, groups, firstFn) {
+  return el('div', { class: 'scroll' }, el('table', null, el('thead', null, el('tr', null, [...heads, 'תדלוקים', 'ליטרים', 'לתשלום כולל מע"מ'].map(h => el('th', null, h)))),
+    el('tbody', null, groups.map(g => el('tr', null, ...firstFn(g), numTd(String(g.tx.length)), numTd(lit(g.liters)), numTd(money(g.net)))))));
+}
+
+// ---------- store: saved months, names, phones and send log (cloud when available, browser otherwise)
+const LS = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+const keyOf = d => { const m = String(d.meta.month || '').split('/'); return m.length === 2 ? m[1] + '-' + m[0] : 'unknown'; };
+const labelOf = k => k.split('-').reverse().join('/');
+let saveT = 0, saving = Promise.resolve();
+function cloudFail() { $('sync').textContent = 'השמירה במחשב נכשלה. הנתונים נשמרו רק בדפדפן הזה.'; }
+function saveNames() { LS.set('ten-names', names); if (!db) return; clearTimeout(saveT); saveT = setTimeout(() => { saving = saving.then(() => db.doc('settings/cards').set({ c: names.c, pc: names.pc, pn: names.pn })).catch(cloudFail); }, 700); }
+function saveSendlog() { LS.set('ten-sendlog', sendlog); if (db) saving = saving.then(() => db.doc('settings/sendlog').set(sendlog)).catch(cloudFail); }
+function saveMonth(k) { LS.set('ten-months', months); if (db) saving = saving.then(() => db.doc('invoices/' + k).set(months[k])).catch(cloudFail); }
+const sentAt = key => (sendlog[curKey] || {})[key];
+function markSent(key) { (sendlog[curKey] = sendlog[curKey] || {})[key] = new Date().toISOString(); saveSendlog(); }
+const fmtSent = iso => { const d = new Date(iso); return 'נשלח ' + d.toLocaleDateString('he-IL', { day: '2-digit', month: '2-digit' }) + ' ' + d.toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' }); };
+function selectMonth(k) { curKey = k; data = months[k] || null; filt = { q: '', prod: '', sort: 'date', dir: 1 }; render(); }
+// A month read from TEN's personal area is partial until the invoice arrives: a newer partial replaces an older one, an invoice always wins.
+const inbox = {}, isPartial = d => !!(d && d.meta && d.meta.partial);
+function applyInbox() { const ch = []; for (const k in inbox) { const a = inbox[k], b = months[k]; if (!b || (isPartial(b) && (!isPartial(a) || String(a.meta.stamp || '') > String(b.meta.stamp || '')))) { months[k] = a; ch.push(k); } } return ch; }
+const srcTxt = d => isPartial(d) ? 'האזור האישי בטן, מעודכן עד ' + (d.meta.asOf || '') : 'חשבונית טן' + (d.meta.invoice ? ' מס\' ' + d.meta.invoice : '');
+const prevData = () => { const ks = Object.keys(months).sort(); const i = ks.indexOf(curKey); return i > 0 ? months[ks[i - 1]] : null; };
+
+// ---------- analysis
+const sumBy = (tx, f) => tx.reduce((s, t) => s + t[f], 0);
+const mins = t => { const [d, m, y] = t.date.split('/').map(Number), [h, mi] = t.time.split(':').map(Number); return Date.UTC(y, m - 1, d, h, mi) / 60000; };
+const txLine = t => t.date.slice(0, 5) + ' ' + t.time + '  |  ' + t.station + '  |  ' + lit(t.liters) + " ל'  |  " + money(t.net);
+const who = k => meansLabel(k) + (names.c[k] ? ' (' + names.c[k] + ')' : '');
+function findAlerts(d, prev) {
+  const out = [], cards = group(d.tx, meansKey);
+  for (const g of cards) {
+    for (let i = 1; i < g.tx.length; i++) { const gap = mins(g.tx[i]) - mins(g.tx[i - 1]); if (gap >= 0 && gap <= 60) out.push({ sev: 'hi', title: 'שני תדלוקים באותו ' + (g.key.startsWith('הת') ? 'התקן' : 'כרטיס') + ' בתוך ' + Math.round(gap) + ' דקות', text: who(g.key) + ', רכב ' + g.tx[i].plate, tx: [g.tx[i - 1], g.tx[i]] }); }
+    const byDay = group(g.tx, t => t.date).filter(x => x.tx.length >= 3);
+    for (const x of byDay) out.push({ sev: 'md', title: x.tx.length + ' תדלוקים ביום אחד', text: who(g.key) + ' בתאריך ' + x.key, tx: x.tx });
+    if (g.tx.length >= 4) { const s = g.tx.map(t => t.liters).sort((a, b) => a - b), med = s[Math.floor(s.length / 2)]; for (const t of g.tx) if (t.liters > med * 1.5 && t.liters - med >= 15) out.push({ sev: 'md', title: 'תדלוק גדול מהרגיל', text: who(g.key) + ': ' + lit(t.liters) + ' ליטר, כשהרגיל בכרטיס הזה הוא כ-' + lit(med) + ' ליטר', tx: [t] }); }
+    const plates = uniq(g.tx.map(t => t.plate)); if (plates.length > 1) out.push({ sev: 'md', title: 'אותו אמצעי תדלוק שימש ביותר מרכב אחד', text: who(g.key) + ' ברכבים ' + plates.join(', '), tx: [] });
+    const prods = uniq(g.tx.concat((d.zero || []).filter(z => meansKey(z) === g.key)).map(t => t.product).filter(Boolean)); if (prods.length > 1) out.push({ sev: 'hi', title: 'סוגי דלק שונים באותו אמצעי תדלוק', text: who(g.key) + ': ' + prods.join(' וגם '), tx: [] });
+    if (prev) { const p = prev.tx.filter(t => meansKey(t) === g.key), pn = sumBy(p, 'net'); if (pn > 0 && g.net - pn >= 500 && g.net >= pn * 1.4) out.push({ sev: 'md', title: 'עלייה של ' + Math.round((g.net / pn - 1) * 100) + '% לעומת החודש הקודם', text: who(g.key) + ': ' + money(g.net) + ' החודש מול ' + money(pn) + ' בחודש הקודם', tx: [] }); }
+  }
+  if (prev) { const old = new Set(prev.tx.map(meansKey)); for (const g of cards) if (!old.has(g.key)) out.push({ sev: 'lo', title: 'אמצעי תדלוק חדש שלא הופיע בחודש הקודם', text: who(g.key) + ', רכב ' + uniq(g.tx.map(t => t.plate)).join(', ') + ', ' + money(g.net), tx: [] }); }
+  for (const z of d.zero || []) out.push({ sev: 'lo', title: 'ניסיון תדלוק שלא חויב', text: who(meansKey(z)) + ', רכב ' + z.plate + ', ' + z.date + ' ' + z.time + ', ' + z.station + (z.product ? ', ' + z.product : ''), tx: [] });
+  const rank = { hi: 0, md: 1, lo: 2 }; return out.sort((a, b) => rank[a.sev] - rank[b.sev]);
+}
+
+// ---------- charts
+const NS = 'http://www.w3.org/2000/svg';
+const sv = (tag, attrs, ...kids) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); for (const c of kids.flat()) if (c != null) e.append(c); return e; };
+const shortMoney = n => '₪' + (n >= 10000 ? Math.round(n / 1000) + 'K' : Math.round(n).toLocaleString('he-IL'));
+const niceMax = v => { const p = Math.pow(10, Math.floor(Math.log10(v || 1))); for (const m of [1, 2, 2.5, 5, 10]) if (v <= m * p) return m * p; return 10 * p; };
+const topRound = (x, y, w, h, r) => { r = Math.min(r, h, w / 2); return 'M' + x + ',' + (y + h) + 'V' + (y + r) + 'Q' + x + ',' + y + ' ' + (x + r) + ',' + y + 'H' + (x + w - r) + 'Q' + (x + w) + ',' + y + ' ' + (x + w) + ',' + (y + r) + 'V' + (y + h) + 'Z'; };
+function dailyChart(d) {
+  const [mm, yy] = String(d.meta.month || '').split('/').map(Number), days = mm ? new Date(yy, mm, 0).getDate() : 31;
+  const isD = t => t.product.includes('סולר'), rows = Array.from({ length: days }, (_, i) => ({ day: i + 1, a: 0, b: 0, n: 0 }));
+  for (const t of d.tx) { const r = rows[Number(t.date.slice(0, 2)) - 1]; if (!r) continue; r.n++; if (isD(t)) r.a += t.net; else r.b += t.net; }
+  const W = 1000, H = 250, L = 46, R = 8, T = 10, B = 26, max = niceMax(Math.max(...rows.map(r => r.a + r.b), 1)), band = (W - L - R) / days, bw = Math.min(22, band - 4), y = v => T + (H - T - B) * (1 - v / max);
+  const tip = el('div', { class: 'tip' }), svg = sv('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'הוצאה יומית על דלק, סולר ובנזין' });
+  for (let i = 0; i <= 4; i++) { const v = max * i / 4; svg.append(sv('line', { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: 'var(--line)', 'stroke-width': 1 }), sv('text', { x: L - 6, y: y(v) + 4, 'text-anchor': 'end' }, shortMoney(v))); }
+  rows.forEach((r, i) => {
+    const x = L + band * i + (band - bw) / 2, hA = (H - T - B) * r.a / max, hB = (H - T - B) * r.b / max, base = H - B, gap = r.a && r.b ? 2 : 0;
+    if (r.a) svg.append(sv('path', { d: r.b ? 'M' + x + ',' + base + 'V' + (base - hA) + 'H' + (x + bw) + 'V' + base + 'Z' : topRound(x, base - hA, bw, hA, 4), fill: 'var(--s1)' }));
+    if (r.b) svg.append(sv('path', { d: topRound(x, base - hA - gap - hB, bw, hB, 4), fill: 'var(--s2)' }));
+    if (r.day === 1 || r.day % 5 === 0 || r.day === days) svg.append(sv('text', { x: x + bw / 2, y: H - 8, 'text-anchor': 'middle' }, String(r.day)));
+    const hit = sv('rect', { x: L + band * i, y: T, width: band, height: H - T - B, fill: 'transparent', tabindex: 0, 'aria-label': 'יום ' + r.day + ': ' + money(r.a + r.b) });
+    const show = () => { tip.replaceChildren(el('b', null, String(r.day).padStart(2, '0') + '/' + String(mm).padStart(2, '0') + ' · ' + r.n + ' תדלוקים'), el('br'), 'סולר ' + money(r.a), el('br'), 'בנזין ' + money(r.b), el('br'), el('b', null, 'סה"כ ' + money(r.a + r.b))); tip.style.display = 'block'; tip.style.left = Math.min(92, Math.max(8, (L + band * (i + .5)) / W * 100)) + '%'; tip.style.top = Math.max(60, (y(r.a + r.b) / H) * svg.getBoundingClientRect().height - 6) + 'px'; };
+    hit.addEventListener('mouseenter', show); hit.addEventListener('click', show); hit.addEventListener('focus', show); hit.addEventListener('mouseleave', () => { tip.style.display = 'none'; }); hit.addEventListener('blur', () => { tip.style.display = 'none'; });
+    svg.append(hit);
+  });
+  svg.append(sv('line', { x1: L, x2: W - R, y1: H - B, y2: H - B, stroke: 'var(--muted)', 'stroke-width': 1 }));
+  return el('div', null, el('div', { class: 'legend' }, el('span', null, el('i', { style: 'background:var(--s1)' }), 'סולר'), el('span', null, el('i', { style: 'background:var(--s2)' }), 'בנזין')), el('div', { class: 'cscroll' }, el('div', { class: 'chart daily' }, svg, tip)));
+}
+function trendChart() {
+  const ks = Object.keys(months).sort().slice(-12), vals = ks.map(k => sumBy(months[k].tx, 'net')), W = 520, H = 210, L = 10, T = 24, B = 26, max = Math.max(...vals, 1), band = (W - 2 * L) / ks.length, bw = Math.min(24, band - 8);
+  const svg = sv('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'סך ההוצאה על דלק לפי חודש' });
+  ks.forEach((k, i) => { const h = (H - T - B) * vals[i] / max, x = L + band * i + (band - bw) / 2, yy = H - B - h; const part = isPartial(months[k]); svg.append(sv('path', Object.assign({ d: topRound(x, yy, bw, h, 4), opacity: k === curKey ? 1 : .45 }, part ? { fill: 'var(--teal-soft)', stroke: 'var(--teal)', 'stroke-width': 1.5, 'stroke-dasharray': '4 3' } : { fill: 'var(--teal)' })), sv('text', { x: x + bw / 2, y: yy - 6, 'text-anchor': 'middle', class: 'val' }, shortMoney(vals[i])), sv('text', { x: x + bw / 2, y: H - 8, 'text-anchor': 'middle' }, k.slice(5) + '/' + k.slice(2, 4))); });
+  svg.append(sv('line', { x1: L, x2: W - L, y1: H - B, y2: H - B, stroke: 'var(--muted)', 'stroke-width': 1 }));
+  return el('div', { class: 'chart' }, svg);
+}
+function hbars(items, total) { const max = Math.max(...items.map(x => x.v), 1); return el('div', { class: 'hb' }, items.flatMap(x => [el('span', { class: 'lab' }, x.lab), el('div', { class: 'track', title: Math.round(x.v / total * 100) + '% מהחודש' }, el('i', { style: 'width:' + (x.v / max * 100).toFixed(1) + '%' })), el('span', { class: 'num' }, money(x.v))])); }
+function delta(now, was, label) { if (!was || isPartial(data)) return null; const p = (now / was - 1) * 100, c = Math.abs(p) < 1 ? 'flat' : p > 0 ? 'up' : 'down'; return el('span', { class: 'delta ' + c }, (c === 'up' ? '▲ ' : c === 'down' ? '▼ ' : '') + Math.abs(p).toFixed(0) + '% ' + label); }
+
+// ---------- views
+let filt = { q: '', prod: '', sort: 'date', dir: 1 }, alerts = [];
+function viewOverview() {
+  const { tx, meta, summary } = data, prev = prevData(), total = sumBy(tx, 'net'), liters = sumBy(tx, 'liters'), pl = prev ? ' מ-' + prev.meta.month : '';
+  const veh = group(tx, t => t.plate).sort((a, b) => b.net - a.net), st = group(tx, t => t.station).sort((a, b) => b.net - a.net).slice(0, 6);
+  const dz = tx.filter(t => t.product.includes('סולר')), bz = tx.filter(t => !t.product.includes('סולר')), avg = a => a.length ? sumBy(a, 'net') / sumBy(a, 'liters') : 0;
+  const kpi = (label, val, extra, lead) => el('div', { class: 'kpi' + (lead ? ' lead' : '') }, el('small', null, label), el('b', { class: 'num' }, val), extra);
+  const bad = veh.filter(v => summary[v.key] && (Math.abs(summary[v.key].amount - v.net) > 0.05 || Math.abs(summary[v.key].liters - v.liters) > 0.05)).map(v => v.key).concat(Object.keys(summary).filter(p => !veh.some(v => v.key === p)));
+  const off = meta.total && Math.abs(meta.total - total) > 0.05;
+  const chk = isPartial(data) ? el('div', { class: 'check na' }, 'חודש שעוד לא נסגר: הנתונים מהאזור האישי בטן, מעודכנים עד ' + (meta.asOf || '') + '. החשבונית החודשית תחליף אותם כשתגיע.') : !Object.keys(summary).length && !meta.total ? el('div', { class: 'check na' }, 'לא נמצא בחשבונית סיכום להשוואה') : bad.length || off ? el('div', { class: 'check bad' }, '⚠ הדוח לא תואם לסיכום שבחשבונית' + (bad.length ? ' ברכבים: ' + bad.join(', ') : '')) : el('div', { class: 'check ok' }, '✓ כל הסכומים והליטרים תואמים לחשבונית טן' + (meta.invoice ? ' מס\' ' + meta.invoice : ''));
+  const hi = alerts.filter(a => a.sev !== 'lo');
+  return [
+    el('section', { class: 'kpis' }, kpi('סה"כ לתשלום כולל מע"מ', money(total), delta(total, prev && sumBy(prev.tx, 'net'), pl), true), kpi('בלי מע"מ', money(meta.beforeVat || total / vr())), kpi('ליטרים', lit(liters), delta(liters, prev && sumBy(prev.tx, 'liters'), pl)), kpi('תדלוקים', String(tx.length), el('span', { class: 'delta flat' }, veh.length + ' רכבים, ' + uniq(tx.map(meansKey)).length + ' כרטיסים והתקנים')), kpi('מחיר ממוצע לליטר', dz.length ? money(avg(dz)) : money(avg(bz)), el('span', { class: 'delta flat' }, dz.length && bz.length ? 'סולר. בנזין ' + money(avg(bz)) : dz.length ? 'סולר' : 'בנזין'))),
+    chk,
+    el('section', { class: 'box' }, el('h2', null, 'הוצאה יומית על דלק'), el('p', { class: 'lede' }, 'כל עמודה היא יום בחודש ' + (meta.month || '') + ', כולל מע"מ. לחיצה על עמודה מציגה את הפירוט.'), dailyChart(data)),
+    el('div', { class: 'grid2' },
+      el('section', { class: 'box' }, el('h2', null, 'לפי רכב'), el('p', { class: 'lede' }, 'מהיקר לזול'), hbars(veh.map(g => ({ lab: plateEl(g.key), v: g.net })), total)),
+      el('section', { class: 'box' }, el('h2', null, 'תחנות מובילות'), el('p', { class: 'lede' }, 'איפה מתדלקים הכי הרבה'), hbars(st.map(g => ({ lab: g.key, v: g.net })), total))),
+    el('div', { class: 'grid2' },
+      Object.keys(months).length > 1 ? el('section', { class: 'box' }, el('h2', null, 'מגמה חודשית'), el('p', { class: 'lede' }, 'סך ההוצאה כולל מע"מ בכל חודש שנשמר. עמודה מקווקוות היא חודש שעוד לא נסגר.'), trendChart()) : null,
+      el('section', { class: 'box' }, el('h2', null, 'חריגות לבדיקה'), el('p', { class: 'lede' }, hi.length ? hi.length + ' דברים שכדאי לבדוק החודש' : 'לא נמצאו חריגות החודש'), ...hi.slice(0, 4).map(alertRow), hi.length > 4 ? el('button', { class: 'btn', type: 'button', onclick: () => { tab = 'x'; render(); } }, 'לכל ' + alerts.length + ' החריגות') : null))
+  ];
+}
+function alertRow(a) { return el('div', { class: 'al' }, el('span', { class: 'sev ' + a.sev }, a.sev === 'hi' ? 'לבדוק' : a.sev === 'md' ? 'לשים לב' : 'לידיעה'), el('h3', null, a.title), el('p', null, a.text), a.tx.length ? el('ul', null, a.tx.map(t => el('li', { class: 'num' }, txLine(t)))) : null); }
+function viewAlerts() { return [el('section', { class: 'box' }, el('h2', null, 'חריגות לבדיקה'), el('p', { class: 'lede' }, 'בדיקות אוטומטיות על החשבונית. חריגה היא סיבה לשאול את הנהג, לא הוכחה לבעיה.'), alerts.length ? alerts.map(alertRow) : el('p', null, 'לא נמצאו חריגות בחודש הזה.'))]; }
+function recipients() {
+  const cards = group(data.tx, meansKey), byName = group(data.tx.filter(t => names.c[meansKey(t)]), t => names.c[meansKey(t)]).filter(g => uniq(g.tx.map(meansKey)).length > 1), inGroup = new Set(byName.flatMap(g => g.tx.map(meansKey))), list = [];
+  for (const g of byName) { const ks = uniq(g.tx.map(meansKey)), ph = waPhone(names.pn[g.key] || ks.map(k => names.pc[k]).find(Boolean)); if (ph) list.push({ kind: 'pn', g, phone: ph, name: g.key, title: ks.length + ' כרטיסים והתקנים' }); }
+  for (const g of cards) { if (inGroup.has(g.key)) continue; const ph = waPhone(names.pc[g.key]); if (ph) list.push({ kind: 'pc', g, phone: ph, name: names.c[g.key] || '', title: meansLabel(g.key) + ' (רכב ' + uniq(g.tx.map(t => t.plate)).join(', ') + ')' }); }
+  return list;
+}
+const sendJob = r => { const groups = (r.kind === 'pn' ? group(r.g.tx, meansKey).sort((a, b) => b.net - a.net) : [r.g]).map(pdfGroup); return { key: r.kind + '_' + r.g.key, phone: r.phone, filename: 'דוח תדלוקים ' + (r.name || meansLabel(r.g.key)) + ' ' + monthFile() + '.pdf', caption: (r.name ? 'שלום ' + r.name + ',' : 'שלום,') + '\nמצורף דוח התדלוקים' + (r.kind === 'pn' ? ' המרוכז' : '') + ' שלך' + monthTxt() + '.\nסה"כ: ' + r.g.tx.length + ' תדלוקים | ' + lit(r.g.liters) + ' ליטר | ' + money(r.g.net) + '\n\nש.ז האחים זוהיר פרוייקטים בע"מ', heading: (r.kind === 'pn' ? 'דוח תדלוקים מרוכז' : 'דוח תדלוקים') + monthTxt(), sub: (r.name ? r.name + '  |  ' : '') + r.title, groups }; };
+let bulkBusy = false;
+async function bulkSend(btn, list) {
+  if (bulkBusy) return;
+  if (btn.dataset.arm !== '1') { btn.dataset.arm = '1'; const label = btn.textContent; btn.textContent = 'לאשר שליחה ל-' + list.length + ' נהגים?'; setTimeout(() => { if (btn.dataset.arm === '1') { btn.dataset.arm = ''; btn.textContent = label; } }, 6000); return; }
+  btn.dataset.arm = ''; bulkBusy = true; btn.disabled = true; let ok = 0, fail = 0, lastErr = '';
+  for (let i = 0; i < list.length; i++) { btn.textContent = 'שולח ' + (i + 1) + ' מתוך ' + list.length + '…'; try { await sendCore(sendJob(list[i])); ok++; } catch (e) { fail++; lastErr = sendErr(e); if (e && (e.code === 'needs_reauth' || e.code === 'server_not_connected' || e.code === 'not_in_manifest' || e.code === 'approval_required')) break; } await new Promise(r => setTimeout(r, 1500)); }
+  bulkBusy = false; render(); setMsg(fail ? 'נשלחו ' + ok + ', נכשלו ' + fail + '. ' + lastErr : 'כל ' + ok + ' הדוחות נשלחו בוואטסאפ.', !!fail);
+}
+function viewCards() {
+  const { tx } = data, total = sumBy(tx, 'net'), cards = group(tx, meansKey).sort((a, b) => b.net - a.net), prev = prevData();
+  const byName = group(tx.filter(t => names.c[meansKey(t)]), t => names.c[meansKey(t)]).filter(g => uniq(g.tx.map(meansKey)).length > 1).sort((a, b) => b.net - a.net);
+  const rec = recipients(), todo = rec.filter(r => !sentAt(r.kind + '_' + r.g.key)), bulkBtn = el('button', { class: 'btn wa', type: 'button' }, todo.length ? 'שליחה לכל ' + todo.length + ' הנהגים שעוד לא קיבלו' : 'שליחה לכולם');
+  if (!mcpNs || !todo.length) bulkBtn.disabled = true; else bulkBtn.addEventListener('click', () => bulkSend(bulkBtn, todo));
+  const pd = g => { if (!prev) return ''; const p = sumBy(prev.tx.filter(t => meansKey(t) === g.key), 'net'); return p ? delta(g.net, p, '') : el('span', { class: 'delta flat' }, 'חדש'); };
+  return [
+    el('div', { class: 'bulk' }, el('span', null, el('b', null, rec.length + ' נהגים עם טלפון'), ' · ' + (rec.length - todo.length) + ' כבר קיבלו את דוח ' + (data.meta.month || '') + (mcpNs ? '' : ' · השליחה הישירה לא זמינה בתצוגה הזאת')), bulkBtn),
+    overview('סיכום לפי כרטיס והתקן', ['כרטיס / התקן', 'שם המחזיק', 'טלפון, דוח PDF ושליחה', 'רכב', prev ? 'מול ' + prev.meta.month : ''], cards, g => [el('td', null, meansChip(g.key)), el('td', null, nameInput('c', g.key, cardPh(g.key))), el('td', { class: 'act' }, waRow('pc', g, meansLabel(g.key) + ' (רכב ' + uniq(g.tx.map(t => t.plate)).join(', ') + ')', names.c[g.key] || '', true)), el('td', null, uniq(g.tx.map(t => t.plate)).map(plateEl)), el('td', null, pd(g))], total),
+    el('p', { class: 'note' }, 'כרטיס = כרטיס תדלוק ביד הנהג. התקן = מותקן ברכב עצמו. שמות וטלפונים נשמרים לחודשים הבאים.'),
+    el('section', { class: 'box' }, el('h2', null, 'דוח מרוכז לפי שם'),
+      ...(byName.length ? byName.map(g => { const ks = uniq(g.tx.map(meansKey)), fb = ks.map(k => names.pc[k]).find(Boolean) || ''; return el('div', { class: 'merged' },
+        el('div', { class: 'head' }, el('h3', null, g.key), ks.map(meansChip), el('div', { class: 'tot' }, el('span', null, el('b', { class: 'num' }, String(g.tx.length)), ' תדלוקים'), el('span', null, el('b', { class: 'num' }, lit(g.liters)), ' ליטר'), el('span', null, el('b', { class: 'num' }, money(g.net))))),
+        waRow('pn', g, ks.length + ' כרטיסים והתקנים', g.key, false, fb)); })
+        : [el('p', { class: 'note' }, 'כשתכתוב את אותו שם ביותר מכרטיס או התקן אחד, יופיע כאן דוח PDF אחד מרוכז שלו.')])),
+    ...cards.map(g => el('section', { class: 'box' },
+      el('div', { class: 'head' }, meansChip(g.key), el('h3', null, names.c[g.key] || ''), uniq(g.tx.map(t => t.plate)).map(plateEl), el('div', { class: 'tot' }, el('span', null, el('b', { class: 'num' }, String(g.tx.length)), ' תדלוקים'), el('span', null, el('b', { class: 'num' }, lit(g.liters)), ' ליטר'), el('span', null, el('b', { class: 'num' }, money(g.net))))),
+      el('details', null, el('summary', null, 'פירוט ' + g.tx.length + ' התדלוקים'), txTable(g.tx, ['date', 'time', 'plate', 'station', 'product', 'liters', 'ppl', 'net']))))
+  ];
+}
+function viewVehicles() {
+  const { tx } = data, total = sumBy(tx, 'net'), veh = group(tx, t => t.plate).sort((a, b) => b.net - a.net);
+  return [overview('סיכום לפי רכב', ['רכב', 'דלק'], veh, g => [el('td', null, plateEl(g.key)), el('td', null, uniq(g.tx.map(t => t.product)).map(fuelChip))], total),
+    ...veh.map(g => { const sub = group(g.tx, meansKey).sort((a, b) => b.net - a.net); return el('section', { class: 'box' },
+      el('div', { class: 'head' }, plateEl(g.key), uniq(g.tx.map(t => t.product)).map(fuelChip), el('div', { class: 'tot' }, el('span', null, el('b', { class: 'num' }, String(g.tx.length)), ' תדלוקים'), el('span', null, el('b', { class: 'num' }, lit(g.liters)), ' ליטר'), el('span', null, el('b', { class: 'num' }, money(g.net))))),
+      subTable(['כרטיס / התקן', 'שם'], sub, s => [el('td', null, meansChip(s.key)), el('td', null, nameInput('c', s.key, cardPh(s.key)))]),
+      sub.length > 1 ? el('p', { class: 'note' }, 'ברכב הזה תודלק ב-' + sub.length + ' אמצעי תדלוק שונים.') : null,
+      el('details', null, el('summary', null, 'פירוט ' + g.tx.length + ' התדלוקים'), txTable(g.tx, ['date', 'time', 'station', 'means', 'liters', 'ppl', 'net']))); })];
+}
+function viewAll() {
+  const prods = uniq(data.tx.map(t => t.product)), holder = el('div');
+  const draw = () => {
+    const q = filt.q.trim(), rows = data.tx.filter(t => (!filt.prod || t.product === filt.prod) && (!q || [t.plate, t.station, t.meansNo, t.date, names.c[meansKey(t)] || '', meansLabel(meansKey(t))].join(' ').includes(q)));
+    const f = { date: t => dkey(t), liters: t => t.liters, net: t => t.net, plate: t => t.plate, station: t => t.station }[filt.sort];
+    rows.sort((a, b) => (f(a) < f(b) ? -1 : f(a) > f(b) ? 1 : 0) * filt.dir);
+    const t = txTable(rows, ['date', 'time', 'plate', 'station', 'means', 'product', 'liters', 'ppl', 'net', 'ref']);
+    const map = { 'תאריך': 'date', 'רכב': 'plate', 'תחנה': 'station', 'ליטרים': 'liters', 'לתשלום כולל מע"מ': 'net' };
+    t.querySelectorAll('th').forEach(th => { const k = map[th.textContent]; if (!k) return; th.className = 'sort'; th.tabIndex = 0; th.setAttribute('role', 'button'); if (filt.sort === k) th.textContent += filt.dir > 0 ? ' ▲' : ' ▼'; const go = () => { filt.dir = filt.sort === k ? -filt.dir : 1; filt.sort = k; draw(); }; th.addEventListener('click', go); th.addEventListener('keydown', e => { if (e.key === 'Enter') go(); }); });
+    holder.replaceChildren(t); labelTables(holder); const sb = document.getElementById('sortby'); if (sb) sb.value = filt.sort + ':' + filt.dir;
+  };
+  const q = el('input', { type: 'search', id: 'q', placeholder: 'חיפוש לפי רכב, תחנה, כרטיס או שם', value: filt.q, 'aria-label': 'חיפוש בתדלוקים' }); q.addEventListener('input', () => { filt.q = q.value; draw(); });
+  const s = el('select', { id: 'prod', 'aria-label': 'סינון לפי סוג דלק' }, el('option', { value: '' }, 'כל סוגי הדלק'), prods.map(p => el('option', { value: p, selected: filt.prod === p }, p))); s.addEventListener('change', () => { filt.prod = s.value; draw(); });
+  const so = el('select', { id: 'sortby', 'aria-label': 'מיון' }, [['date:1', 'מיון: מהישן לחדש'], ['date:-1', 'מיון: מהחדש לישן'], ['net:-1', 'מיון: הסכום הגבוה קודם'], ['liters:-1', 'מיון: הכי הרבה ליטרים'], ['plate:1', 'מיון: לפי רכב'], ['station:1', 'מיון: לפי תחנה']].map(o => el('option', { value: o[0], selected: o[0] === filt.sort + ':' + filt.dir }, o[1]))); so.addEventListener('change', () => { const p = so.value.split(':'); filt.sort = p[0]; filt.dir = Number(p[1]); draw(); });
+  draw();
+  const z = (data.zero || []).length ? el('section', { class: 'box' }, el('h2', null, 'ניסיונות תדלוק שלא חויבו'), el('p', { class: 'lede' }, 'שורות שמופיעות בחשבונית בלי ליטרים ובלי חיוב. הן לא נספרות בסיכומים.'), el('ul', { style: 'margin:0;padding-inline-start:18px' }, data.zero.map(t => el('li', null, t.date + ' ' + t.time + ', רכב ' + t.plate + ', ' + t.station + ', ' + who(meansKey(t)) + (t.product ? ', ' + t.product : ''))))) : null;
+  return [el('section', { class: 'box' }, el('h2', null, 'כל התדלוקים'), el('p', { class: 'lede' }, 'אפשר לחפש, לסנן לפי סוג דלק ולמיין.'), el('div', { class: 'tools' }, q, s, so), holder), z];
+}
+// Gives every cell its column title, so the phone layout can show each row as a card.
+function labelTables(root) { root.querySelectorAll('table').forEach(tb => { const hs = [...tb.querySelectorAll('thead th')].map(h => h.textContent.replace(/ [▲▼]$/, '')); tb.querySelectorAll('tbody tr, tfoot tr').forEach(tr => { let i = 0; const foot = tr.parentNode.tagName === 'TFOOT'; [...tr.children].forEach((td, n) => { if (!(foot && n === 0)) td.dataset.label = hs[i] || ''; i += td.colSpan || 1; }); }); }); }
+function render() {
+  nid = 0;
+  const sel = $('month'), ks = Object.keys(months).sort().reverse();
+  sel.replaceChildren(...ks.map(k => el('option', { value: k, selected: k === curKey }, 'חודש ' + labelOf(k) + (isPartial(months[k]) ? ' (עד כה)' : '')))); sel.hidden = !ks.length;
+  for (const k of ['o', 'c', 'v', 'a', 'x']) $('t-' + k).setAttribute('aria-selected', String(tab === k));
+  if (!data) { $('xcnt').hidden = true; $('view').replaceChildren(el('div', { class: 'empty' }, el('h2', null, 'עדיין אין חשבונית'), el('p', null, 'לחץ על "העלאת חשבונית PDF" או גרור לכאן את החשבונית החודשית של טן.'))); return; }
+  alerts = findAlerts(data, prevData());
+  const n = alerts.filter(a => a.sev !== 'lo').length; $('xcnt').hidden = !n; $('xcnt').textContent = String(n);
+  $('sub').textContent = 'ש.ז האחים זוהיר פרוייקטים בע"מ, ' + (isPartial(data) ? 'נתוני האזור האישי בטן' : 'חשבונית ' + (data.meta.invoice || '')) + ' לחודש ' + (data.meta.month || '') + (isPartial(data) ? ' (עד ' + (data.meta.asOf || '') + ')' : '');
+  const v = tab === 'o' ? viewOverview() : tab === 'c' ? viewCards() : tab === 'v' ? viewVehicles() : tab === 'a' ? viewAll() : viewAlerts();
+  $('view').replaceChildren(...v.flat().filter(Boolean)); labelTables($('view'));
+}
+for (const k of ['o', 'c', 'v', 'a', 'x']) $('t-' + k).addEventListener('click', () => { tab = k; render(); window.scrollTo(0, 0); });
+$('month').addEventListener('change', e => selectMonth(e.target.value));
+
+let toastT = 0;
+function setMsg(text, err) { const t = $('toast'); t.textContent = text; t.className = 'toast show' + (err ? ' err' : ''); clearTimeout(toastT); toastT = setTimeout(() => { t.className = 'toast'; }, err ? 9000 : 5000); }
+async function loadFile(f) {
+  if (!f) return;
+  if (!/\.pdf$/i.test(f.name) && f.type !== 'application/pdf') return setMsg('הקובץ אינו PDF. צריך את חשבונית טן כפי שהגיעה במייל.', true);
+  setMsg('קורא את החשבונית…');
+  try {
+    const doc = await pdfjsLib.getDocument({ data: new Uint8Array(await f.arrayBuffer()) }).promise, pages = [];
+    for (let p = 1; p <= doc.numPages; p++) { const tc = await (await doc.getPage(p)).getTextContent(); pages.push(tc.items.map(i => ({ x: i.transform[4], y: i.transform[5], s: i.str }))); }
+    const r = parseTen(pages);
+    if (!r.tx.length) return setMsg('לא נמצאו תדלוקים בקובץ. ודא שזו החשבונית החודשית של טן עם פירוט הרכישות לרכב.', true);
+    const k = keyOf(r), had = !!months[k]; months[k] = r; saveMonth(k); tab = 'o'; selectMonth(k); setMsg((had ? 'החשבונית עודכנה: ' : 'החשבונית נשמרה: ') + 'חודש ' + (r.meta.month || '') + ', ' + r.tx.length + ' תדלוקים.');
+  } catch (e) { setMsg(e && e.name === 'PasswordException' ? 'הקובץ מוגן בסיסמה. פתח אותו, שמור עותק בלי סיסמה והעלה שוב.' : 'לא הצלחתי לקרוא את הקובץ. נסה להוריד אותו שוב מהמייל.', true); }
+}
+$('pick').addEventListener('click', () => $('file').click());
+$('file').addEventListener('change', e => { loadFile(e.target.files[0]); e.target.value = ''; });
+let dragN = 0; const veil = $('veil');
+document.addEventListener('dragenter', e => { e.preventDefault(); dragN++; veil.classList.add('on'); });
+document.addEventListener('dragover', e => e.preventDefault());
+document.addEventListener('dragleave', e => { e.preventDefault(); if (--dragN <= 0) { dragN = 0; veil.classList.remove('on'); } });
+document.addEventListener('drop', e => { e.preventDefault(); dragN = 0; veil.classList.remove('on'); loadFile(e.dataTransfer.files[0]); });
+
+function workbook() {
+  const { tx, meta } = data, wb = XLSX.utils.book_new(); wb.Workbook = { Views: [{ RTL: true }] };
+  const add = (name, rows, widths) => { const ws = XLSX.utils.aoa_to_sheet(rows); ws['!cols'] = widths.map(w => ({ wch: w })); XLSX.utils.book_append_sheet(wb, ws, name); };
+  const r2 = n => Math.round(n * 100) / 100, sum = (g, f) => r2(g.reduce((s, x) => s + x[f], 0));
+  const veh = group(tx, t => t.plate).sort((a, b) => b.net - a.net), cards = group(tx, meansKey).sort((a, b) => b.net - a.net);
+  add('סיכום רכבים', [['רכב', 'דלק', 'תדלוקים', 'ליטרים', 'לתשלום כולל מע"מ'], ...veh.map(g => [g.key, uniq(g.tx.map(t => t.product)).join(', '), g.tx.length, r2(g.liters), r2(g.net)]), ['סה"כ', '', tx.length, sum(tx, 'liters'), sum(tx, 'net')]], [14, 12, 10, 12, 20]);
+  add('סיכום כרטיסים', [['סוג', 'מספר', 'שם המחזיק', 'רכב', 'תדלוקים', 'ליטרים', 'לתשלום כולל מע"מ'], ...cards.map(g => [TYPE[g.tx[0].meansType] || g.tx[0].meansType, g.tx[0].meansNo, names.c[g.key] || '', uniq(g.tx.map(t => t.plate)).join(', '), g.tx.length, r2(g.liters), r2(g.net)]), ['סה"כ', '', '', '', tx.length, sum(tx, 'liters'), sum(tx, 'net')]], [18, 12, 18, 16, 10, 12, 20]);
+  const byName = group(tx.filter(t => names.c[meansKey(t)]), t => names.c[meansKey(t)]).sort((a, b) => b.net - a.net);
+  if (byName.length) add('מרוכז לפי שם', [['שם המחזיק', 'כרטיסים והתקנים', 'רכב', 'תדלוקים', 'ליטרים', 'לתשלום כולל מע"מ'], ...byName.map(g => [g.key, uniq(g.tx.map(meansKey)).map(meansLabel).join(', '), uniq(g.tx.map(t => t.plate)).join(', '), g.tx.length, r2(g.liters), r2(g.net)])], [18, 40, 22, 10, 12, 20]);
+  const rowsOf = list => list.map(t => [t.date, t.time, t.plate, t.station, TYPE[t.meansType] || t.meansType, t.meansNo, names.c[meansKey(t)] || '', t.product, t.liters, t.ppl, r2(t.net / vr()), t.net, t.ref]);
+  const head = ['תאריך', 'שעה', 'רכב', 'תחנה', 'אמצעי', 'מספר אמצעי', 'שם המחזיק', 'מוצר', 'ליטרים', 'מחיר לליטר', 'בלי מע"מ', 'כולל מע"מ', 'אסמכתא'], w = [12, 8, 14, 20, 12, 12, 16, 10, 10, 12, 12, 18, 12];
+  add('כל התדלוקים', [head, ...rowsOf([...tx].sort((a, b) => dkey(a) < dkey(b) ? -1 : 1))], w);
+  add('פירוט לפי רכב', [head, ...veh.flatMap(g => [...rowsOf(g.tx), ['', '', g.key, 'סה"כ', '', '', '', '', r2(g.liters), '', r2(g.net / vr()), r2(g.net), ''], []])], w);
+  add('פירוט לפי כרטיס', [head, ...cards.flatMap(g => [...rowsOf(g.tx), ['', '', '', '', 'סה"כ', g.tx[0].meansNo, '', '', r2(g.liters), '', r2(g.net / vr()), r2(g.net), ''], []])], w);
+  return { wb, name: 'דוח דלק TEN ' + (meta.month || '').replace('/', '-') + '.xlsx' };
+}
+dlP.then(dl => { if (!dl) return; $('xls').hidden = false; $('pdfAll').hidden = false; });
+$('xls').addEventListener('click', async () => {
+  if (!data) return; const dl = await dlP;
+  try { const { wb, name } = workbook(); await dl.save({ filename: name, data: XLSX.write(wb, { type: 'array', bookType: 'xlsx' }) }); setMsg('הדוח נשמר: ' + name); }
+  catch (e) { setMsg(e && e.code === 'declined' ? 'ההורדה בוטלה.' : 'לא ניתן להוריד כאן. פתח את הדף בדפדפן במחשב ונסה שוב.', e && e.code !== 'declined'); }
+});
+$('pdfAll').addEventListener('click', () => { if (data) savePdf('דוח דלק TEN ' + monthFile() + '.pdf', 'דוח תדלוקים מלא' + monthTxt(), 'כל הכרטיסים וההתקנים' + (data.meta.invoice ? '  |  חשבונית ' + data.meta.invoice : ''), group(data.tx, meansKey).sort((a, b) => b.net - a.net).map(pdfGroup)); });
+
+(async function init() {
+  names = Object.assign(names, LS.get('ten-names', {})); months = LS.get('ten-months', {}); sendlog = LS.get('ten-sendlog', {});
+  const latest = () => Object.keys(months).sort().pop() || '';
+  try { const seed = await (await fetch('seed.json')).json(); for (const k in seed) if (!months[k]) months[k] = seed[k]; } catch (e) {}
+  { const now = new Date(), keys = [0, 1, 2, 3].map(i => { const d = new Date(now.getFullYear(), now.getMonth() - i, 1); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); });
+    const get = async p => { try { const r = await fetch(p, { cache: 'no-store' }); if (r.ok) { const j = await r.json(); if (j && j.tx && j.tx.length) return j; } } catch (e) {} return null; };
+    // inbox/ holds a month read from the invoice, live/ the month so far read from TEN's personal area
+    await Promise.all(keys.map(async k => { const j = await get('inbox/' + k + '.json') || await get('live/' + k + '.json'); if (j) inbox[k] = j; })); }
+  applyInbox(false); selectMonth(latest());
+  try { db = window.claude ? await window.claude.use('db') : null; } catch (e) { db = null; }
+  if (!db) { $('sync').textContent = 'הנתונים נשמרים בדפדפן הזה בלבד.'; return; }
+  const timer = setTimeout(() => { $('sync').textContent = 'לא ניתן להגיע כרגע לנתונים השמורים. מוצג מה שנשמר בדפדפן.'; }, 10000);
+  try {
+    const [inv, cards, sl] = await Promise.all([db.collection('invoices').get(), db.doc('settings/cards').get(), db.doc('settings/sendlog').get()]);
+    clearTimeout(timer);
+    const clone = x => JSON.parse(JSON.stringify(x)), localOnly = Object.keys(months).filter(k => !inv.docs.some(d => d.id === k));
+    inv.docs.forEach(d => { months[d.id] = clone(d.data()); });
+    if (cards.exists) { const c = clone(cards.data()); names.c = Object.assign({}, names.c, c.c); names.pc = Object.assign({}, names.pc, c.pc); names.pn = Object.assign({}, names.pn, c.pn); }
+    else if (Object.keys(names.c).length || Object.keys(names.pc).length) saveNames();
+    if (sl.exists) sendlog = Object.assign({}, sendlog, clone(sl.data()));
+    const fresh = applyInbox(false);
+    LS.set('ten-months', months); LS.set('ten-names', names); LS.set('ten-sendlog', sendlog);
+    uniq(localOnly.concat(fresh)).forEach(saveMonth);
+    $('sync').textContent = 'החשבוניות, השמות והטלפונים נשמרים במחשב וזמינים מכל מכשיר.';
+    const keep = curKey && months[curKey] ? curKey : latest(); selectMonth(keep);
+  } catch (e) { clearTimeout(timer); $('sync').textContent = 'לא ניתן להגיע כרגע לנתונים השמורים. מוצג מה שנשמר בדפדפן.'; }
+})();
+
+</script>
+</body>
+</html>
