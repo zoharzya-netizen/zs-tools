@@ -48,6 +48,11 @@
     if (!API_URL) API_URL = hp.api || qp.api || '';
   }
 
+  // Register PWA Service Worker for instant offline-capable shell + CDN PDF library caching
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    navigator.serviceWorker.register('../sw.js', { scope: '../' }).catch(function () {});
+  }
+
   if (!ACCESS_KEY) {
     var st = document.createElement('style');
     st.textContent = 'html,body{margin:0!important;padding:0!important;background:#00182B!important;overflow:hidden!important}body>*:not(#zs-lock-gate){display:none!important}';
@@ -228,6 +233,10 @@
 
   function applyCloudSnapshot(r) {
     if (r.caps) cloudCaps = r.caps;
+    if (r.unchanged) {
+      setStatus('synced');
+      return;
+    }
     var changed = false;
     if (r.files && Object.keys(r.files).length) {
       var fStr = JSON.stringify(r.files);
@@ -276,7 +285,8 @@
     }
     setStatus(hasWarmCache ? 'synced' : 'syncing', hasWarmCache ? 'מסונכרן' : 'טוען נתונים…');
     try {
-      var r = await apiCall({ action: 'db_pull' });
+      var prevAt = hasWarmCache ? Number(localStorage.getItem(META_SYNC_KEY) || '0') : 0;
+      var r = await apiCall({ action: 'db_pull', since: prevAt });
       applyCloudSnapshot(r);
       initialPullDone = true;
     } catch (e) {
@@ -298,7 +308,8 @@
       return;
     }
     try {
-      var r = await apiCall({ action: 'db_pull' });
+      var prevAt2 = hasWarmCache ? Number(localStorage.getItem(META_SYNC_KEY) || '0') : 0;
+      var r = await apiCall({ action: 'db_pull', since: prevAt2 });
       applyCloudSnapshot(r);
     } catch (e) {
       setStatus('offline');
