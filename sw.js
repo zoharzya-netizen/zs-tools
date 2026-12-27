@@ -1,7 +1,7 @@
 /* ש.ז האחים זוהיר פרוייקטים – Service Worker למהירות פתיחה מיידית (Stale-While-Revalidate)
    שומר במכשיר את דפי הכלים, העיצוב, האייקונים, הגופנים וספריות ה-PDF (jsPDF/html2canvas/pdf-lib).
    אף פעם לא שומר תשובות API פרטיות (script.google.com). */
-const CACHE = 'zs-tools-shell-v2';
+const CACHE = 'zs-tools-shell-v3';
 const CDN_HOSTS = [
   'fonts.googleapis.com',
   'fonts.gstatic.com',

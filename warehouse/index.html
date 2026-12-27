@@ -166,21 +166,21 @@
   /* PDF pages (rendered off-screen) */
   #pdfStage{position:fixed;left:-10000px;top:0;width:794px}
   .pg{width:794px;height:1123px;background:#fff;color:#1b2430;padding:48px 52px;font-family:'Heebo',sans-serif;direction:rtl;position:relative}
-  .pg .co img{width:58px;height:58px;border-radius:50%}
+  .pg .co img{width:54px;height:54px;border-radius:50%;background:#fff;padding:2px}
   .pg .co .cn{display:flex;align-items:center;gap:12px}
-  .pg .co .cn b{display:block;font-size:18px;color:#00182B}
-  .pg .co .cn small{font-size:12px;color:#557079}
+  .pg .co .cn b{display:block;font-size:18px;color:#FFFFFF}
+  .pg .co .cn small{font-size:12px;color:#BDE3F0}
   .pg tbody tr:nth-child(even) td{background:#F6FAFC}
-  .pg .co{align-items:center;font-size:13px;color:#6b7684;display:flex;justify-content:space-between;border-bottom:3px solid #3EC2E6;padding-bottom:10px}
-  .pg h1{font-size:26px;margin:22px 0 4px;color:#00182B}
+  .pg .co{align-items:center;font-size:13px;color:#BDE3F0;display:flex;justify-content:space-between;background:linear-gradient(135deg,#00182B 0%,#0A3352 100%);border-bottom:4px solid #3EC2E6;border-radius:12px;padding:12px 16px;margin-bottom:6px}
+  .pg h1{font-size:24px;margin:16px 0 4px;color:#00182B}
   .pg .meta{font-size:15px;color:#3b4652;margin-bottom:18px;display:flex;gap:28px}
   .pg table{width:100%;border-collapse:collapse;font-size:14px}
   .pg th{background:#00182B;color:#fff;font-weight:700;padding:8px 9px;border:1px solid #00182B;text-align:right}
   .pg td{padding:6.5px 9px;border:1px solid #D4E1E8;text-align:right;font-variant-numeric:tabular-nums}
   .pg td.n,.pg th.n{text-align:center;direction:ltr}
   .pg tr.tot td{font-weight:800;background:#E4F2F6}
-  .pg .big{margin-top:18px;display:flex;justify-content:space-between;align-items:center;background:#E4F2F6;border:1px solid #B9DCE7;border-radius:10px;padding:14px 18px;font-size:18px;font-weight:700}
-  .pg .big b{font-size:26px;color:#00182B;direction:ltr;font-variant-numeric:tabular-nums}
+  .pg .big{margin-top:16px;display:flex;justify-content:space-between;align-items:center;background:#00182B;color:#fff;border:2px solid #3EC2E6;border-radius:12px;padding:14px 18px;font-size:18px;font-weight:700}
+  .pg .big b{font-size:26px;color:#3EC2E6;direction:ltr;font-variant-numeric:tabular-nums}
   .pg .sig{position:absolute;bottom:60px;right:52px;left:52px;display:flex;justify-content:space-between;font-size:14px;color:#3b4652}
   .pg .sig span{border-top:1px solid #8a949e;padding-top:6px;width:220px;text-align:center}
   .pg.units td{padding:4px 8px;font-size:13px}.pg.units th{padding:6px 8px}
@@ -1000,9 +1000,9 @@ async function buildPdf(){
   const {jsPDF}=window.jspdf; const pdf=new jsPDF({unit:"mm",format:"a4",compress:true});
   const pages=[...stage.querySelectorAll(".pg")];
   for(let i=0;i<pages.length;i++){
-    const c=await html2canvas(pages[i],{scale:2.3,backgroundColor:"#ffffff",useCORS:true,logging:false});
+    const c=await html2canvas(pages[i],{scale:2.0,backgroundColor:"#ffffff",useCORS:true,logging:false});
     if(i)pdf.addPage();
-    pdf.addImage(c.toDataURL("image/jpeg",0.90),"JPEG",0,0,210,297);
+    pdf.addImage(c.toDataURL("image/jpeg",0.85),"JPEG",0,0,210,297);
   }
   stage.innerHTML="";
   const [y,m]=ym.split("-");

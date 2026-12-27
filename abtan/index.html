@@ -580,7 +580,7 @@ function drawReport(){
   const HT = {h:56, r:40, sub:28, sub2:34, big:60};
   const W = 900, P = 40, HEAD = 110;
   const Hh = HEAD + L.reduce((s, x) => s + HT[x.k], 0) + 74;
-  const S = 2.5, cv = document.createElement('canvas');
+  const S = 2.0, cv = document.createElement('canvas');
   cv.width = W*S; cv.height = Hh*S;
   const g = cv.getContext('2d'); g.scale(S, S);
   const F = (w, s) => `${w} ${s}px Heebo, Arial, sans-serif`;

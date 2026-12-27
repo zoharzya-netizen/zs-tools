@@ -1258,10 +1258,10 @@ async function makePdfPages(pages, maxBytes){
   const shots = [];
   for(let i=0; i<pages.length; i++){
     const box = document.createElement("div");
-    box.style.cssText = "position:absolute;right:-10000px;top:0;width:794px;padding:36px;background:#fff;color:#111;direction:rtl;font-family:Heebo,Arial,sans-serif;line-height:1.45;font-variant-numeric:tabular-nums";
+    box.style.cssText = "position:absolute;right:-10000px;top:0;width:794px;padding:26px 30px;background:#fff;color:#0B2030;direction:rtl;font-family:Heebo,Arial,sans-serif;line-height:1.38;font-variant-numeric:tabular-nums";
     box.innerHTML = noDate(pages[i]); document.body.appendChild(box);
     let canvas;
-    try{ canvas = await html2canvas(box, {scale:2.5, backgroundColor:"#ffffff", useCORS:true}); }
+    try{ canvas = await html2canvas(box, {scale:2.0, backgroundColor:"#ffffff", useCORS:true}); }
     finally{ box.remove(); }
     shots.push(canvas);
   }
@@ -1287,18 +1287,18 @@ async function makePdf(html, opts){
   opts = opts||{};
   await libs();
   const box = document.createElement("div");
-  box.style.cssText = "position:absolute;right:-10000px;top:0;width:794px;padding:36px;background:#fff;color:#111;direction:rtl;font-family:Heebo,Arial,sans-serif;line-height:1.45;font-variant-numeric:tabular-nums";
+  box.style.cssText = "position:absolute;right:-10000px;top:0;width:794px;padding:26px 30px;background:#fff;color:#0B2030;direction:rtl;font-family:Heebo,Arial,sans-serif;line-height:1.38;font-variant-numeric:tabular-nums";
   box.innerHTML = noDate(html); document.body.appendChild(box);
   try{
     if(document.fonts && document.fonts.ready) await document.fonts.ready;
-    const canvas = await html2canvas(box, {scale:opts.onePage?2.5:2.3, backgroundColor:"#ffffff", useCORS:true});
+    const canvas = await html2canvas(box, {scale:opts.onePage?2.0:1.9, backgroundColor:"#ffffff", useCORS:true});
     const pdf = new window.jspdf.jsPDF({unit:"pt", format:"a4", compress:true});
     const pw = pdf.internal.pageSize.getWidth(), ph = pdf.internal.pageSize.getHeight();
     if(opts.onePage){
       const mg = 18, maxW = pw-2*mg, maxH = ph-2*mg;
       const r = Math.min(maxW/canvas.width, maxH/canvas.height);
       const w = canvas.width*r, hh = canvas.height*r;
-      pdf.addImage(canvas.toDataURL("image/jpeg", 0.93), "JPEG", (pw-w)/2, mg, w, hh);
+      pdf.addImage(canvas.toDataURL("image/jpeg", 0.85), "JPEG", (pw-w)/2, mg, w, hh);
       return pdf;
     }
     const sliceH = Math.floor(canvas.width * ph / pw);
@@ -1536,7 +1536,7 @@ function daysLabel(l, lc){ return lc.byInv ? `🧾 ${lc.units} ${unitWord(l)}${l
 function logoSrc(){ const i=document.querySelector("#logo img"); return i ? i.src : ""; }
 function stampHTML(){
   return `<div style="display:flex;justify-content:center"><div style="border-radius:14px;padding:3px;background:linear-gradient(135deg,#13495A,#1F7A94 55%,#5FC2DC)"><div style="display:flex;align-items:center;gap:10px;border-radius:11px;padding:7px 12px;background:linear-gradient(135deg,#13495A,#1F7A94 70%,#2E95B0);border:1.5px solid #9BDCEC;color:#fff;direction:rtl">${logoSrc()?`<div style="flex:none;border:2px solid #5FC2DC;border-radius:50%;padding:2px;background:#fff;line-height:0"><img src="${logoSrc()}" style="width:64px;height:64px;border-radius:50%;display:block"></div>`:""}<div style="text-align:center;line-height:1.25;white-space:nowrap"><div style="font-size:17px;font-weight:800;color:#fff">ש.ז האחים זוהיר</div><div style="font-size:11px;font-weight:700;color:#BFE6F0">פרוייקטים בע״מ</div><div style="display:flex;justify-content:center;margin:4px 0 3px"><div style="background:#fff;color:#00182B;border-radius:999px;padding:1px 12px;font-size:13px;font-weight:800">ח.פ 516981099</div></div><div style="font-size:8.5px;font-weight:500;color:#E4F3F8">אלפורקאן 104, רהט 8535700 · טל׳ 058-4188-666</div></div></div></div></div>`; }
-function signRow(){ return `<span style="align-self:flex-end">חתימת מנהל הסניף: ____________________</span><div style="text-align:center"><div style="margin-bottom:4px">חתימה – ש.ז האחים זוהיר:</div>${stampHTML()}</div>`; }
+function signRow(){ return `<div style="width:100%"><div style="display:flex;gap:14px;align-items:stretch"><div style="flex:1;background:#F8FBFD;border:1px solid #D4E1E8;border-radius:10px;padding:10px 14px;display:flex;flex-direction:column;justify-content:space-between"><div style="font-size:11.5px;font-weight:800;color:#00182B">אישור מנהל הסניף / הלקוח</div><div style="margin-top:14px;font-size:11px;color:#526A7B;display:flex;gap:14px"><span style="flex:1;border-bottom:1px solid #8DA6B5;padding-bottom:2px">שם:</span><span style="flex:1;border-bottom:1px solid #8DA6B5;padding-bottom:2px">חתימה וחותמת:</span></div></div><div style="flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 6px"><div style="font-size:10.5px;font-weight:700;color:#526A7B;margin-bottom:4px">אישור החברה</div>${stampHTML()}</div></div><div style="margin-top:10px;padding-top:7px;border-top:2px solid #2898B8;display:flex;justify-content:space-between;font-size:10px;color:#526A7B"><span>ש.ז האחים זוהיר פרוייקטים בע״מ · ח.פ 516981099 · אלפורקאן 104, רהט 8535700</span><span dir="ltr">058-4188-666 · zoher@zsibling.com · zsibling.com</span></div></div>`; }
 function openAtt(id){
   const line = S.lines.find(x=>x.id===id); if(!line) return;
   const ym = S.ym;
@@ -1596,29 +1596,34 @@ function openAtt(id){
 function branchHTML(line, ym){
   const lc = lineCalc(line, ym), cols = colLabels(line), k = KIND[line.kind]||KIND.direction;
   const sums = cols.map(()=>0), xsums = XCOLS.map(()=>0), ds = [], multi = false;
-  const td = 'style="padding:2px 8px;border-bottom:1px solid #e3e9ec;text-align:right;line-height:1.25"';
-  const tc = 'style="padding:2px 8px;border-bottom:1px solid #e3e9ec;border-inline-start:1px solid #e3e9ec;text-align:center;font-weight:800;color:#00182B;width:70px;line-height:1.25"';
-  const th = 'style="padding:4px 8px;background:#00182B;color:#fff;text-align:right;font-size:11.5px"';
-  let rows = "";
+  const td = 'style="padding:2.5px 8px;border-bottom:1px solid #E5EEF2;text-align:right;line-height:1.25;font-size:11px"';
+  const tc = 'style="padding:2px 6px;border-bottom:1px solid #E5EEF2;border-inline-start:1px solid #E5EEF2;text-align:center;width:74px;line-height:1.25"';
+  const th = 'style="padding:6px 8px;background:#00182B;color:#fff;text-align:right;font-size:11.5px;font-weight:700"';
+  const chk = '<span style="display:inline-block;min-width:20px;height:16px;line-height:16px;border-radius:4px;background:#E6F6FA;color:#0A5C78;font-weight:900;font-size:11px">✓</span>';
+  let rows = "", rIdx = 0;
   for(const d of dayList(ym)){
     const mk = marksOf(line, ym, d); mk.forEach((v,i)=>sums[i]+=v);
     const xm = xMarksOf(line, ym, d); xm.forEach((v,i)=>xsums[i]+=v);
-    const bg = d.hol ? "background:#fdecea;" : d.dow===6 ? "background:#eef4f6;" : "";
-    const note = d.hol ? ` <span style="font-size:10px;color:#b42318;font-weight:700">(${d.hol} – לא עובדים)</span>` : d.erev ? ` <span style="font-size:10px;color:#2898B8">(${d.erev})</span>` : "";
-    rows += `<tr style="${bg}"><td ${td}>${String(d.d).padStart(2,"0")}/${String(d.m).padStart(2,"0")}/${ym.slice(0,4)}</td><td ${td}>${DOW[d.dow]}${note}</td>${mk.map(v=>`<td ${tc}>${v?"V":""}</td>`).join("")}${xm.map(v=>`<td ${tc}>${v?"V":""}</td>`).join("")}${multi?`<td ${td}>${mk.some(Boolean)?esc(driverOn(line,ym,d.iso).name||""):""}</td>`:""}</tr>`;
+    const bg = d.hol ? "background:#FEF2F2;" : (d.dow===5||d.dow===6) ? "background:#EFF5F8;" : (rIdx++%2 ? "background:#FAFDFE;" : "background:#FFFFFF;");
+    const note = d.hol ? ` <span style="font-size:9.5px;color:#B42318;font-weight:700">(${d.hol} – לא עובדים)</span>` : d.erev ? ` <span style="font-size:9.5px;color:#2898B8;font-weight:600">(${d.erev})</span>` : "";
+    rows += `<tr style="${bg}"><td ${td}><b>${String(d.d).padStart(2,"0")}/${String(d.m).padStart(2,"0")}/${ym.slice(0,4)}</b></td><td ${td}>${DOW[d.dow]}${note}</td>${mk.map(v=>`<td ${tc}>${v?chk:""}</td>`).join("")}${xm.map(v=>`<td ${tc}>${v?chk:""}</td>`).join("")}${multi?`<td ${td}>${mk.some(Boolean)?esc(driverOn(line,ym,d.iso).name||""):""}</td>`:""}</tr>`;
   }
-  return `<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:4px solid #3EC2E6;padding-bottom:8px;margin-bottom:10px">
-      <div style="display:flex;align-items:center;gap:12px">${logoSrc()?`<img src="${logoSrc()}" style="width:62px;height:62px;border-radius:50%">`:""}
-      <div><div style="font-size:21px;font-weight:800;color:#00182B">יומן ${line.kind==="day"?"נוכחות":"הסעות"} – ${esc(line.client)} ${esc(line.name)}</div>
-      <div style="font-size:12px;color:#555">ש.ז האחים זוהיר פרוייקטים בע״מ · חודש ${monthName(ym)}</div></div></div>
-      <div style="font-size:11px;color:#777">הופק ${new Date().toLocaleDateString("he-IL")}</div></div>
-    <table style="width:100%;border-collapse:collapse;font-size:11.5px;border:1px solid #d6e5eb"><thead><tr><th ${th}>תאריך</th><th ${th}>יום</th>${cols.concat(XCOLS).map(c=>`<th ${th.replace("text-align:right","text-align:center")}>${c}</th>`).join("")}${multi?`<th ${th}>נהג</th>`:""}</tr></thead>
-    <tbody>${rows}<tr style="background:#E4F2F6;font-weight:800"><td ${td} colspan="2">סה״כ</td>${sums.concat(xsums).map(x=>`<td ${tc}>${x}</td>`).join("")}${multi?`<td ${td}></td>`:""}</tr></tbody></table>
-    ${ds.length?`<div style="margin-top:8px;font-size:12px;color:#00182B"><b>נהגים:</b> ${ds.map(x=>`${esc(x.name||"ללא שם")} – ${lc.dDays[x.id]||0} ימים`).join(" · ")}</div>`:""}
-    <div style="display:flex;gap:8px;margin-top:10px">
-      ${[["ימי עבודה",lc.days],["סה״כ "+unitWord(line),lc.units]].map(([l,v],i)=>`
-      <div style="flex:1;border:1px solid #d6e5eb;border-radius:10px;padding:7px 10px;${i===1?"background:#00182B;color:#fff":""}"><div style="font-size:11px;${i===1?"color:#BFE6F0":"color:#555"}">${l}</div><div style="font-size:18px;font-weight:800">${v}</div></div>`).join("")}</div>
-    <div style="display:flex;justify-content:space-between;margin-top:18px;font-size:12px;color:#333">
+  return `<div style="background:linear-gradient(135deg,#00182B 0%,#0A3352 100%);color:#fff;padding:13px 18px;border-radius:12px;border-bottom:4px solid #3EC2E6;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <div style="display:flex;align-items:center;gap:12px">${logoSrc()?`<img src="${logoSrc()}" style="width:54px;height:54px;border-radius:50%;background:#fff;padding:2px;box-shadow:0 0 0 2px rgba(62,194,230,.5)">`:""}
+      <div><div style="font-size:20px;font-weight:800;color:#fff">יומן ${line.kind==="day"?"נוכחות":"הסעות"} – ${esc(line.client)} ${esc(line.name)}</div>
+      <div style="font-size:11.5px;color:#BDE3F0;margin-top:2px">ש.ז האחים זוהיר פרוייקטים בע״מ · ח.פ 516981099</div></div></div>
+      <div style="background:rgba(255,255,255,.1);border:1px solid rgba(62,194,230,.45);border-radius:10px;padding:6px 12px;text-align:center">
+      <div style="font-size:10px;color:#9EC8DB">תקופת דוח</div>
+      <div style="font-size:13.5px;font-weight:800;color:#fff">${monthName(ym)}</div></div></div>
+    <div style="display:flex;gap:8px;margin-bottom:10px">
+      <div style="flex:1;background:#F4F9FB;border:1px solid #D4E1E8;border-radius:10px;padding:7px 12px"><div style="font-size:10.5px;color:#526A7B">ימי פעילות בחודש</div><div style="font-size:18px;font-weight:800;color:#00182B">${lc.days} ימים</div></div>
+      <div style="flex:1;background:#00182B;border:1.5px solid #3EC2E6;border-radius:10px;padding:7px 12px"><div style="font-size:10.5px;color:#BDE3F0">סה״כ ${unitWord(line)} לחיוב</div><div style="font-size:18px;font-weight:800;color:#fff">${lc.units} ${unitWord(line)}</div></div>
+    </div>
+    <div style="border:1px solid #C8DCE6;border-radius:10px;overflow:hidden">
+    <table style="width:100%;border-collapse:collapse;font-size:11px"><thead><tr><th ${th}>תאריך</th><th ${th}>יום</th>${cols.concat(XCOLS).map(c=>`<th ${th.replace("text-align:right","text-align:center")}>${c}</th>`).join("")}${multi?`<th ${th}>נהג</th>`:""}</tr></thead>
+    <tbody>${rows}<tr style="background:#00182B;color:#fff;font-weight:800"><td style="padding:5px 8px;font-size:11.5px" colspan="2">סה״כ חודשי</td>${sums.concat(xsums).map(x=>`<td style="padding:5px 6px;text-align:center;font-size:12px;color:#3EC2E6;border-inline-start:1px solid rgba(255,255,255,.18)">${x}</td>`).join("")}${multi?`<td></td>`:""}</tr></tbody></table></div>
+    ${ds.length?`<div style="margin-top:8px;font-size:11.5px;color:#00182B"><b>נהגים:</b> ${ds.map(x=>`${esc(x.name||"ללא שם")} – ${lc.dDays[x.id]||0} ימים`).join(" · ")}</div>`:""}
+    <div style="display:flex;justify-content:space-between;margin-top:12px;font-size:12px;color:#333">
       ${signRow()}</div>`;
 }
 /* report page of an invoice-only branch: the shuttle rows of its invoice for that month */
@@ -1725,35 +1730,50 @@ function openGroupAtt(cl){
 function groupHTML(cl, ym){
   const gl = S.lines.filter(x=>x.client===cl && x.shared);
   const lcs = gl.map(l=>lineCalc(l, ym)); const tot = lcs.reduce((a,c)=>a+c.rev,0);
+  const totUnits = lcs.reduce((a,c)=>a+c.units,0);
+  const maxDays = lcs.reduce((a,c)=>Math.max(a,c.days),0);
   const nCols = gl.reduce((a,l)=>a+colLabels(l).length,0);
-  const fs = nCols>8 ? 10.5 : 11.5;
-  const td = `style="padding:2px 6px;border-bottom:1px solid #e3e9ec;text-align:right;line-height:1.25;white-space:nowrap"`;
-  const tc = (first)=>`style="padding:2px 3px;border-bottom:1px solid #e3e9ec;border-inline-start:${first?"2px solid #9fc3cf":"1px solid #e3e9ec"};text-align:center;font-weight:800;color:#00182B;line-height:1.25"`;
-  const th = `style="padding:4px 6px;background:#00182B;color:#fff;text-align:right;font-size:${fs}px"`;
-  const thc = (first)=>`style="padding:3px 3px;background:#1F7A94;color:#fff;text-align:center;font-size:${fs-0.5}px;border-inline-start:${first?"2px solid #fff":"1px solid #5aa3b8"}"`;
+  const fs = nCols>8 ? 10 : 11;
+  const td = `style="padding:2px 6px;border-bottom:1px solid #E5EEF2;text-align:right;line-height:1.22;white-space:nowrap;font-size:${fs}px"`;
+  const tc = (first)=>`style="padding:1.5px 3px;border-bottom:1px solid #E5EEF2;border-inline-start:${first?"2px solid #9FC3D4":"1px solid #E5EEF2"};text-align:center;line-height:1.22"`;
+  const th = `style="padding:5px 6px;background:#00182B;color:#fff;text-align:right;font-size:${fs}px;font-weight:700"`;
+  const thc = (first)=>`style="padding:3.5px 3px;background:#2898B8;color:#fff;text-align:center;font-size:${fs-0.5}px;font-weight:700;border-inline-start:${first?"2px solid #fff":"1px solid rgba(255,255,255,.35)"}"`;
+  const chk = '<span style="display:inline-block;min-width:18px;height:15px;line-height:15px;border-radius:4px;background:#E6F6FA;color:#0A5C78;font-weight:900;font-size:10.5px">✓</span>';
   const sums = gl.map(l=>colLabels(l).map(()=>0));
-  let rows = "";
+  let rows = "", rIdx = 0;
   for(const d of dayList(ym)){
-    const bg = d.hol ? "background:#fdecea;" : d.dow===6 ? "background:#eef4f6;" : "";
-    const note = d.hol ? ` <span style="font-size:9.5px;color:#b42318;font-weight:700">(${d.hol})</span>` : d.erev ? ` <span style="font-size:9.5px;color:#2898B8">(${d.erev})</span>` : "";
-    rows += `<tr style="${bg}"><td ${td}>${String(d.d).padStart(2,"0")}/${String(d.m).padStart(2,"0")}</td><td ${td}>${DOW[d.dow]}${note}</td>`;
-    gl.forEach((l,li)=>{ const mk = marksOf(l, ym, d); mk.forEach((v,i)=>{ sums[li][i]+=v; rows += `<td ${tc(i===0)}>${v?"V":""}</td>`; }); });
+    const bg = d.hol ? "background:#FEF2F2;" : (d.dow===5||d.dow===6) ? "background:#EFF5F8;" : (rIdx++%2 ? "background:#FAFDFE;" : "background:#FFFFFF;");
+    const note = d.hol ? ` <span style="font-size:9px;color:#B42318;font-weight:700">(${d.hol})</span>` : d.erev ? ` <span style="font-size:9px;color:#2898B8;font-weight:600">(${d.erev})</span>` : "";
+    rows += `<tr style="${bg}"><td ${td}><b>${String(d.d).padStart(2,"0")}/${String(d.m).padStart(2,"0")}</b></td><td ${td}>${DOW[d.dow]}${note}</td>`;
+    gl.forEach((l,li)=>{ const mk = marksOf(l, ym, d); mk.forEach((v,i)=>{ sums[li][i]+=v; rows += `<td ${tc(i===0)}>${v?chk:""}</td>`; }); });
     rows += `</tr>`;
   }
-  return `<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:4px solid #3EC2E6;padding-bottom:8px;margin-bottom:10px">
-      <div style="display:flex;align-items:center;gap:12px">${logoSrc()?`<img src="${logoSrc()}" style="width:62px;height:62px;border-radius:50%">`:""}
-      <div><div style="font-size:21px;font-weight:800;color:#00182B">יומן הסעות – ${esc(cl)}</div>
-      <div style="font-size:12px;color:#555">ש.ז האחים זוהיר פרוייקטים בע״מ · חודש ${monthName(ym)} · ${gl.length} קווים</div></div></div>
-      <div style="font-size:11px;color:#777">הופק ${new Date().toLocaleDateString("he-IL")}</div></div>
-    <table style="width:100%;border-collapse:collapse;font-size:${fs}px;border:1px solid #d6e5eb"><thead>
-      <tr><th ${th} rowspan="2">תאריך</th><th ${th} rowspan="2">יום</th>${gl.map(l=>`<th colspan="${colLabels(l).length}" style="padding:4px 4px;background:#00182B;color:#fff;text-align:center;font-size:${fs}px;border-inline-start:2px solid #fff;line-height:1.2">${esc(l.name)}</th>`).join("")}</tr>
+  return `<div style="background:linear-gradient(135deg,#00182B 0%,#0A3352 100%);color:#fff;padding:12px 18px;border-radius:12px;border-bottom:4px solid #3EC2E6;display:flex;justify-content:space-between;align-items:center;margin-bottom:9px">
+      <div style="display:flex;align-items:center;gap:12px">${logoSrc()?`<img src="${logoSrc()}" style="width:52px;height:52px;border-radius:50%;background:#fff;padding:2px;box-shadow:0 0 0 2px rgba(62,194,230,.5)">`:""}
+      <div><div style="font-size:20px;font-weight:800;color:#fff">יומן הסעות מרוכז – ${esc(cl)}</div>
+      <div style="font-size:11.5px;color:#BDE3F0;margin-top:2px">ש.ז האחים זוהיר פרוייקטים בע״מ · ח.פ 516981099</div></div></div>
+      <div style="background:rgba(255,255,255,.1);border:1px solid rgba(62,194,230,.45);border-radius:10px;padding:6px 12px;text-align:center">
+      <div style="font-size:10px;color:#9EC8DB">תקופת דוח</div>
+      <div style="font-size:13.5px;font-weight:800;color:#fff">${monthName(ym)}</div></div></div>
+    <div style="display:flex;gap:8px;margin-bottom:9px">
+      <div style="flex:1;background:#F4F9FB;border:1px solid #D4E1E8;border-radius:10px;padding:6px 11px"><div style="font-size:10px;color:#526A7B">קווי הסעה</div><div style="font-size:16px;font-weight:800;color:#00182B">${gl.length} קווים</div></div>
+      <div style="flex:1;background:#F4F9FB;border:1px solid #D4E1E8;border-radius:10px;padding:6px 11px"><div style="font-size:10px;color:#526A7B">ימי פעילות</div><div style="font-size:16px;font-weight:800;color:#00182B">${maxDays} ימים</div></div>
+      <div style="flex:1.2;background:#00182B;border:1.5px solid #3EC2E6;border-radius:10px;padding:6px 11px"><div style="font-size:10px;color:#BDE3F0">סה״כ ביצוע חודשי</div><div style="font-size:16px;font-weight:800;color:#fff">${totUnits} ${gl[0]?unitWord(gl[0]):"כיוונים"}</div></div>
+    </div>
+    <div style="border:1px solid #C8DCE6;border-radius:10px;overflow:hidden">
+    <table style="width:100%;border-collapse:collapse;font-size:${fs}px"><thead>
+      <tr><th ${th} rowspan="2">תאריך</th><th ${th} rowspan="2">יום</th>${gl.map(l=>`<th colspan="${colLabels(l).length}" style="padding:5px 4px;background:#00182B;color:#fff;text-align:center;font-size:${fs}px;font-weight:800;border-inline-start:2px solid #fff;line-height:1.2">${esc(l.name)}</th>`).join("")}</tr>
       <tr>${gl.map(l=>colLabels(l).map((c,i)=>`<th ${thc(i===0)}>${c}</th>`).join("")).join("")}</tr></thead>
-    <tbody>${rows}<tr style="background:#E4F2F6;font-weight:800"><td ${td} colspan="2">סה״כ</td>${sums.map(a=>a.map((x,i)=>`<td ${tc(i===0)}>${x}</td>`).join("")).join("")}</tr></tbody></table>
-    <table style="width:100%;border-collapse:collapse;font-size:12px;margin-top:10px;border:1px solid #d6e5eb"><thead><tr>
-      ${["קו","ימי עבודה","סה״כ"].map(x=>`<th style="padding:4px 8px;background:#E4F2F6;color:#00182B;text-align:right">${x}</th>`).join("")}</tr></thead><tbody>
-      ${gl.map((l,i)=>`<tr><td style="padding:3px 8px;border-top:1px solid #e3e9ec">${esc(l.name)}</td><td style="padding:3px 8px;border-top:1px solid #e3e9ec">${lcs[i].days}</td><td style="padding:3px 8px;border-top:1px solid #e3e9ec;font-weight:800">${lcs[i].units} ${unitWord(l)}</td></tr>`).join("")}
-      </tbody></table>
-    <div style="display:flex;justify-content:space-between;margin-top:18px;font-size:12px;color:#333">
+    <tbody>${rows}<tr style="background:#00182B;color:#fff;font-weight:800"><td style="padding:4.5px 6px;font-size:${fs+0.5}px" colspan="2">סה״כ</td>${sums.map(a=>a.map((x,i)=>`<td style="padding:4.5px 3px;text-align:center;font-size:${fs+1}px;color:#3EC2E6;border-inline-start:${i===0?"2px solid rgba(255,255,255,.45)":"1px solid rgba(255,255,255,.18)"}">${x}</td>`).join("")).join("")}</tr></tbody></table></div>
+    <div style="border:1px solid #C8DCE6;border-radius:10px;overflow:hidden;margin-top:9px">
+    <table style="width:100%;border-collapse:collapse;font-size:11.5px"><thead><tr style="background:#E6F6FA;color:#00182B">
+      <th style="padding:5px 10px;text-align:right;font-weight:800">פירוט לפי קו</th>
+      <th style="padding:5px 10px;text-align:center;font-weight:800">ימי עבודה</th>
+      <th style="padding:5px 10px;text-align:left;font-weight:800">סה״כ לחיוב</th></tr></thead><tbody>
+      ${gl.map((l,i)=>`<tr style="${i%2?"background:#FAFDFE;":""}"><td style="padding:4.5px 10px;border-top:1px solid #E5EEF2;font-weight:700;color:#00182B">${esc(l.name)}</td><td style="padding:4.5px 10px;border-top:1px solid #E5EEF2;text-align:center">${lcs[i].days}</td><td style="padding:4.5px 10px;border-top:1px solid #E5EEF2;text-align:left;font-weight:800;color:#0A5C78">${lcs[i].units} ${unitWord(l)}</td></tr>`).join("")}
+      <tr style="background:#00182B;color:#fff;font-weight:800"><td style="padding:5.5px 10px">סה״כ כל הקווים</td><td style="padding:5.5px 10px;text-align:center">${maxDays} ימים</td><td style="padding:5.5px 10px;text-align:left;color:#3EC2E6">${totUnits} ${gl[0]?unitWord(gl[0]):"כיוונים"}</td></tr>
+      </tbody></table></div>
+    <div style="display:flex;justify-content:space-between;margin-top:11px;font-size:12px;color:#333">
       ${signRow()}</div>`;
 }
 function groupPdfCfg(cl, ym){
