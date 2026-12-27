@@ -1,8 +1,6 @@
 {
   "name": "יומן מחסן – ש.ז האחים זוהיר",
   "short_name": "יומן מחסן",
-  "start_url": "./",
-  "scope": "./",
   "display": "standalone",
   "background_color": "#00182B",
   "theme_color": "#00182B",

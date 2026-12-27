@@ -1,8 +1,6 @@
 {
   "name": "עבטאן – רווח והפסד – ש.ז האחים זוהיר",
   "short_name": "עבטאן",
-  "start_url": "./",
-  "scope": "./",
   "display": "standalone",
   "background_color": "#00182B",
   "theme_color": "#00182B",

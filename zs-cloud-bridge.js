@@ -37,10 +37,8 @@
   if (hp.api || qp.api) {
     try { localStorage.setItem(API_STORE, hp.api || qp.api); } catch (e) {}
   }
-  // Clean secret key from visible URL bar after storing
-  if (hp.k && history && history.replaceState) {
-    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
-  }
+  // IMPORTANT: Do NOT strip #k= from location.hash — iPhone/Android "Add to Home Screen"
+  // saves the exact current URL (including #k=) into the standalone app container!
 
   var ACCESS_KEY = '';
   var API_URL = DEFAULT_API;
@@ -75,8 +73,11 @@
       var btn = document.getElementById('zk_go');
       if (btn) btn.onclick = function () {
         var v = (document.getElementById('zk_in').value || '').trim();
+        var m = v.match(/[#?&]k=([^&#]+)/);
+        if (m) v = decodeURIComponent(m[1]);
         if (!v) return;
         try { localStorage.setItem(KEY_STORE, v); } catch (e) {}
+        location.hash = '#k=' + encodeURIComponent(v);
         location.reload();
       };
     }
