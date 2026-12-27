@@ -327,13 +327,13 @@ let logoP = null;
 const loadLogo = () => logoP || (logoP = new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = 'logo.jpg'; }));
 async function makePdf(heading, sub, groups, scale) {
   try { await Promise.all([document.fonts.load('700 12px Heebo'), document.fonts.load('400 12px Heebo')]); } catch (e) {}
-  const logo = await loadLogo(), S = scale || 3, W = 595, H = 842, M = 24, TEAL = '#0c7f93', INK = '#11262c', MUTED = '#5d7178';
+  const logo = await loadLogo(), S = scale || 3, W = 595, H = 842, M = 24, TEAL = '#00182B', INK = '#00182B', MUTED = '#5d7178';
   const cols = [['תאריך', 52, t => t.date, 'ltr'], ['שעה', 34, t => t.time, 'ltr'], ['תחנת דלק', 106, t => t.station, 'rtl'], ['רכב', 60, t => t.plate, 'ltr'], ['מוצר', 44, t => t.product, 'rtl'], ['ליטרים', 42, t => lit(t.liters), 'ltr'], ['מחיר לליטר', 50, t => money(t.ppl), 'rtl'], ['בלי מע"מ', 54, t => money(t.net / vr()), 'rtl'], ['כולל מע"מ', 64, t => money(t.net), 'rtl'], ['אסמכתא', 41, t => t.ref, 'ltr']];
   const pages = []; let ctx, y;
   const F = (w, s) => { ctx.font = w + ' ' + s + 'px Heebo, Arial, sans-serif'; };
   const T = (s, x, yy, dir, align) => { ctx.direction = dir || 'rtl'; ctx.textAlign = align || 'right'; ctx.fillText(String(s), x, yy); };
   const all = groups.flatMap(g => g.tx), tot = { n: all.length, l: all.reduce((s, t) => s + t.liters, 0), net: all.reduce((s, t) => s + t.net, 0), gross: all.reduce((s, t) => s + t.gross, 0) };
-  const tableHead = () => { ctx.fillStyle = TEAL; ctx.fillRect(M, y, W - 2 * M, 17); ctx.fillStyle = '#fff'; F(700, 7.5); let x = W - M; for (const c of cols) { T(c[0], x - 4, y + 11.5); x -= c[1]; } y += 17; };
+  const tableHead = () => { ctx.fillStyle = TEAL; ctx.fillRect(M, y, W - 2 * M, 17); ctx.fillStyle = '#fff'; F(700, 8); let x = W - M; for (const c of cols) { T(c[0], x - 4, y + 11.5); x -= c[1]; } y += 17; };
   const newPage = () => {
     const c = document.createElement('canvas'); c.width = W * S; c.height = H * S; ctx = c.getContext('2d'); ctx.scale(S, S); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H); ctx.textBaseline = 'alphabetic'; pages.push(c);
     if (pages.length === 1) {

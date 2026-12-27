@@ -552,7 +552,7 @@ function summaryText(){
 /* ---------- report image (for PDF) ---------- */
 function drawReport(){
   const {T, vatAmt, whLines, catLines, pre, pd, after, v} = report;
-  const POS='#15803d', NEG='#c62828', INK='#1d2330', MUT='#6b7280', LINE='#e5e7eb', ACC='#2f5bea';
+  const POS='#15803d', NEG='#c62828', INK='#1d2330', MUT='#6b7280', LINE='#e5e7eb', ACC='#00182B'; const TURQ='#3EC2E6';
   const L = [];
   L.push({k:'h', a:'מחסנים'});
   whLines.forEach(w => {
@@ -579,16 +579,18 @@ function drawReport(){
   }
   const HT = {h:56, r:40, sub:28, sub2:34, big:60};
   const W = 900, P = 40, HEAD = 110;
-  const Hh = HEAD + L.reduce((s, x) => s + HT[x.k], 0) + 40;
-  const S = 2, cv = document.createElement('canvas');
+  const Hh = HEAD + L.reduce((s, x) => s + HT[x.k], 0) + 74;
+  const S = 2.5, cv = document.createElement('canvas');
   cv.width = W*S; cv.height = Hh*S;
   const g = cv.getContext('2d'); g.scale(S, S);
   const F = (w, s) => `${w} ${s}px Heebo, Arial, sans-serif`;
   g.fillStyle = '#ffffff'; g.fillRect(0, 0, W, Hh);
-  g.fillStyle = ACC; g.fillRect(0, 0, W, HEAD - 20);
+  g.fillStyle = ACC; g.fillRect(0, 0, W, HEAD - 22);
+  g.fillStyle = TURQ; g.fillRect(0, HEAD - 22, W, 4);
   g.fillStyle = '#fff'; g.direction = 'rtl'; g.textAlign = 'right'; g.textBaseline = 'middle';
-  g.font = F(800, 32); g.fillText('דוח רווח והפסד', W - P, 34);
-  g.font = F(500, 20); g.fillText(monthName(month), W - P, 68);
+  g.font = F(800, 31); g.fillText('דוח רווח והפסד – עבטאן', W - P, 36);
+  g.font = F(500, 19); g.fillStyle = '#BDE3F0'; g.fillText('ש.ז האחים זוהיר פרוייקטים בע״מ  ·  ' + monthName(month), W - P, 72);
+  g.direction = 'ltr'; g.textAlign = 'left'; g.font = F(500, 14); g.fillStyle = '#9EC8DB'; g.fillText('ח.פ 516981099 · 058-4188-666', P, 72); g.direction = 'rtl'; g.textAlign = 'right';
   let y = HEAD;
   const left = (txt, color, font) => { g.direction = 'ltr'; g.textAlign = 'left'; g.fillStyle = color; g.font = font; g.fillText(txt, P, y); g.direction = 'rtl'; g.textAlign = 'right'; };
   const hl = yy => { g.strokeStyle = LINE; g.lineWidth = 1; g.beginPath(); g.moveTo(P, yy); g.lineTo(W - P, yy); g.stroke(); };
@@ -614,6 +616,9 @@ function drawReport(){
     }
     y = yy + h;
   });
+  g.strokeStyle = '#D4E1E8'; g.lineWidth = 1; g.beginPath(); g.moveTo(P, Hh - 44); g.lineTo(W - P, Hh - 44); g.stroke();
+  g.fillStyle = '#526A7B'; g.font = F(500, 14); g.direction = 'rtl'; g.textAlign = 'right'; g.fillText('ש.ז האחים זוהיר פרוייקטים בע״מ · ח.פ 516981099 · אלפורקאן 104, רהט', W - P, Hh - 22);
+  g.direction = 'ltr'; g.textAlign = 'left'; g.fillText('058-4188-666 · zsibling.com', P, Hh - 22);
   return cv;
 }
 
