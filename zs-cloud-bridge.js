@@ -1,8 +1,9 @@
 /* ש.ז האחים זוהיר פרוייקטים בע"מ – גשר ענן מאוחד לכל הכלים (DB + GREEN-API + Gmail + Blobs)
-   מחליף את claude-local.js:
-   - אפס נתונים פרטיים בקבצי האתר: הנתונים נטענים רק מהענן הפרטי של זוהיר עם המפתח האישי (#k=...)
-   - סנכרון חי בין כל המכשירים (אייפון, אנדרואיד, מחשב, טלוויזיה, ואחיו ביומן מחסן)
-   - שליחה אמיתית בוואטסאפ (GREEN-API) ובמייל (Gmail) כולל קריאת טפסי 101 וצירוף קבצים וסרטון תודה
+   גרסה מהירה (Instant-Launch):
+   - פתיחה מיידית (<50ms) ממטמון המכשיר, וסינכרון שקט ברקע מול הדרייב (Stale-While-Revalidate)
+   - לא מרנדר מחדש את המסך אם הנתונים בענן לא השתנו
+   - שומר על #k= בכתובת כדי ש"הוספה למסך הבית" באייפון ואנדרואיד תפתח ישר בלי סיסמה
+   - מוריד מראש ברקע את סרטון התודה בכלי התלושים כדי שהשליחה בוואטסאפ תהיה מיידית
 */
 (function () {
   'use strict';
@@ -12,7 +13,6 @@
   var TITLE = (scriptEl && scriptEl.getAttribute('data-title')) || document.title || TOOL;
   var DEFAULT_API = (scriptEl && scriptEl.getAttribute('data-api')) || 'https://script.google.com/macros/s/AKfycbx4nmyTxEF_csPbtWgSfrEFK44EfY1pUafxjJYDlcbNrse9xVLH9E0PPweN0RU8vtHZ/exec';
 
-  // Parse #k=<key>&api=<url> (also supports ?k= for fallback)
   function parseParams(str) {
     var out = {};
     if (!str) return out;
@@ -37,8 +37,6 @@
   if (hp.api || qp.api) {
     try { localStorage.setItem(API_STORE, hp.api || qp.api); } catch (e) {}
   }
-  // IMPORTANT: Do NOT strip #k= from location.hash — iPhone/Android "Add to Home Screen"
-  // saves the exact current URL (including #k=) into the standalone app container!
 
   var ACCESS_KEY = '';
   var API_URL = DEFAULT_API;
@@ -50,7 +48,6 @@
     if (!API_URL) API_URL = hp.api || qp.api || '';
   }
 
-  // If no access key at all, block UI cleanly so unauthorized visitors see zero company tool data
   if (!ACCESS_KEY) {
     var st = document.createElement('style');
     st.textContent = 'html,body{margin:0!important;padding:0!important;background:#00182B!important;overflow:hidden!important}body>*:not(#zs-lock-gate){display:none!important}';
@@ -94,7 +91,7 @@
   var filesCache = {};
   try { filesCache = JSON.parse(localStorage.getItem(FILES_KEY) || '{}') || {}; } catch (e) { filesCache = {}; }
   var cloudCaps = { wa: true, gmailRead: true, gmailSend: true, sample: false };
-  var syncStatus = 'init'; // init | synced | syncing | offline | need_api
+  var syncStatus = 'init';
   var statusEl = null;
 
   var clone = function (x) { return x === undefined ? undefined : JSON.parse(JSON.stringify(x)); };
@@ -120,6 +117,19 @@
     return Array.from(a, function (x) { return x.toString(16).padStart(2, '0'); }).join('');
   }
 
+  // Fast in-memory mirror of localStorage so reads never re-scan localStorage or re-parse JSON
+  var memDb = {};
+  for (var li = 0; li < localStorage.length; li++) {
+    var lk = localStorage.key(li);
+    if (lk && lk.indexOf(PRE) === 0) {
+      try {
+        var parsed = JSON.parse(localStorage.getItem(lk));
+        if (parsed && !parsed.x) memDb[lk.slice(PRE.length)] = parsed.d;
+      } catch (e) {}
+    }
+  }
+  var hasWarmCache = Object.keys(memDb).length > 0 || Object.keys(filesCache).length > 0 || !!localStorage.getItem(META_SYNC_KEY);
+
   function setStatus(st, label) {
     syncStatus = st;
     if (!statusEl) return;
@@ -141,7 +151,7 @@
   async function apiCall(payload) {
     if (!API_URL) {
       setStatus('need_api');
-      throw { code: 'server_not_connected', message: 'שרת הכלים עדיין לא חובר. פתח את הקישור הראשי אחרי הגדרת השרת.' };
+      throw { code: 'server_not_connected', message: 'שרת הכלים עדיין לא חובר.' };
     }
     var body = Object.assign({ tool: TOOL, key: ACCESS_KEY }, payload);
     var res = await realFetch(API_URL, {
@@ -161,29 +171,23 @@
     return j;
   }
 
-  // Local storage helpers
   function readLocal(p) {
-    var s = localStorage.getItem(PRE + p);
-    if (s !== null) {
-      var o = JSON.parse(s);
-      return o.x ? undefined : o.d;
-    }
-    return undefined;
+    return Object.prototype.hasOwnProperty.call(memDb, p) ? clone(memDb[p]) : undefined;
   }
   function writeLocal(p, d) {
-    localStorage.setItem(PRE + p, JSON.stringify(d === undefined ? { x: 1 } : { d: d }));
+    if (d === undefined) {
+      delete memDb[p];
+      try { localStorage.removeItem(PRE + p); } catch (e) {}
+    } else {
+      memDb[p] = clone(d);
+      try { localStorage.setItem(PRE + p, JSON.stringify({ d: d })); } catch (e) {}
+    }
     fire();
   }
   function allPaths() {
-    var s = {};
-    for (var i = 0; i < localStorage.length; i++) {
-      var k = localStorage.key(i);
-      if (k && k.indexOf(PRE) === 0) s[k.slice(PRE.length)] = 1;
-    }
-    return Object.keys(s);
+    return Object.keys(memDb);
   }
 
-  // Pending patch queue for atomic cloud sync
   var pendingSet = {}, pendingDel = {}, pushTimer = null, pushing = false;
   function queuePatch(p, d) {
     if (d === undefined) {
@@ -195,7 +199,7 @@
     }
     if (!API_URL) return;
     clearTimeout(pushTimer);
-    pushTimer = setTimeout(flushPush, 350);
+    pushTimer = setTimeout(flushPush, 500);
   }
 
   async function flushPush() {
@@ -210,7 +214,6 @@
       if (r.updatedAt) localStorage.setItem(META_SYNC_KEY, String(r.updatedAt));
       setStatus('synced');
     } catch (e) {
-      // Re-queue failed writes
       Object.keys(sets).forEach(function (k) { if (!(k in pendingSet) && !(k in pendingDel)) pendingSet[k] = sets[k]; });
       dels.forEach(function (k) { if (!(k in pendingSet)) pendingDel[k] = 1; });
       setStatus('offline');
@@ -223,40 +226,59 @@
     }
   }
 
-  var initialPullDone = false;
+  function applyCloudSnapshot(r) {
+    if (r.caps) cloudCaps = r.caps;
+    var changed = false;
+    if (r.files && Object.keys(r.files).length) {
+      var fStr = JSON.stringify(r.files);
+      if (fStr !== localStorage.getItem(FILES_KEY)) {
+        filesCache = r.files;
+        try { localStorage.setItem(FILES_KEY, fStr); } catch (e) {}
+        changed = true;
+      }
+    }
+    var prevAt = Number(localStorage.getItem(META_SYNC_KEY) || '0');
+    if (hasWarmCache && r.updatedAt && r.updatedAt === prevAt && !changed) {
+      setStatus('synced');
+      return;
+    }
+    var cloudDb = r.db || {};
+    var seen = {};
+    Object.keys(cloudDb).forEach(function (p) {
+      seen[p] = 1;
+      if (p in pendingSet || p in pendingDel) return;
+      var nv = cloudDb[p];
+      if (!Object.prototype.hasOwnProperty.call(memDb, p) || JSON.stringify(memDb[p]) !== JSON.stringify(nv)) {
+        memDb[p] = nv;
+        try { localStorage.setItem(PRE + p, JSON.stringify({ d: nv })); } catch (e) {}
+        changed = true;
+      }
+    });
+    allPaths().forEach(function (p) {
+      if (!seen[p] && !(p in pendingSet)) {
+        delete memDb[p];
+        try { localStorage.removeItem(PRE + p); } catch (e) {}
+        changed = true;
+      }
+    });
+    if (r.updatedAt) localStorage.setItem(META_SYNC_KEY, String(r.updatedAt));
+    hasWarmCache = true;
+    setStatus('synced');
+    if (changed) fire();
+  }
+
+  var initialPullDone = hasWarmCache;
   var initialPullPromise = (async function pullCloud() {
     if (!API_URL) {
       initialPullDone = true;
       setStatus('need_api');
       return;
     }
-    setStatus('syncing', 'טוען נתונים…');
+    setStatus(hasWarmCache ? 'synced' : 'syncing', hasWarmCache ? 'מסונכרן' : 'טוען נתונים…');
     try {
       var r = await apiCall({ action: 'db_pull' });
-      if (r.caps) cloudCaps = r.caps;
-      if (r.files && Object.keys(r.files).length) {
-        filesCache = r.files;
-        try { localStorage.setItem(FILES_KEY, JSON.stringify(filesCache)); } catch (e) {}
-      }
-      var cloudDb = r.db || {};
-      var cloudKeys = Object.keys(cloudDb);
-      // Merge cloud into local (respecting unsent local edits in pendingSet/pendingDel)
-      var seen = {};
-      cloudKeys.forEach(function (p) {
-        seen[p] = 1;
-        if (p in pendingSet || p in pendingDel) return;
-        localStorage.setItem(PRE + p, JSON.stringify({ d: cloudDb[p] }));
-      });
-      // Remove local keys that were deleted in cloud (unless queued locally)
-      allPaths().forEach(function (p) {
-        if (!seen[p] && !(p in pendingSet)) {
-          localStorage.removeItem(PRE + p);
-        }
-      });
-      if (r.updatedAt) localStorage.setItem(META_SYNC_KEY, String(r.updatedAt));
+      applyCloudSnapshot(r);
       initialPullDone = true;
-      setStatus('synced');
-      fire();
     } catch (e) {
       initialPullDone = true;
       if (e && e.code === 'unauthorized') {
@@ -268,7 +290,7 @@
     }
   })();
 
-  // Live background refresh every 15s when tab is active
+  // Quiet background sync every 60s (and on tab focus/online) — never blocks UI
   async function refreshCloud() {
     if (!API_URL || document.hidden || pushing) return;
     if (Object.keys(pendingSet).length || Object.keys(pendingDel).length) {
@@ -277,26 +299,12 @@
     }
     try {
       var r = await apiCall({ action: 'db_pull' });
-      var prevAt = Number(localStorage.getItem(META_SYNC_KEY) || '0');
-      if (r.updatedAt && r.updatedAt === prevAt) { setStatus('synced'); return; }
-      var cloudDb = r.db || {};
-      var seen = {};
-      Object.keys(cloudDb).forEach(function (p) {
-        seen[p] = 1;
-        if (p in pendingSet || p in pendingDel) return;
-        localStorage.setItem(PRE + p, JSON.stringify({ d: cloudDb[p] }));
-      });
-      allPaths().forEach(function (p) {
-        if (!seen[p] && !(p in pendingSet)) localStorage.removeItem(PRE + p);
-      });
-      if (r.updatedAt) localStorage.setItem(META_SYNC_KEY, String(r.updatedAt));
-      setStatus('synced');
-      fire();
+      applyCloudSnapshot(r);
     } catch (e) {
       setStatus('offline');
     }
   }
-  setInterval(refreshCloud, 15000);
+  setInterval(refreshCloud, 60000);
   window.addEventListener('focus', refreshCloud);
   window.addEventListener('online', function () { flushPush(); refreshCloud(); });
 
@@ -386,20 +394,24 @@
       if (first || k !== last) { last = k; cb(v); }
     };
     subs.push(s);
-    initialPullPromise.then(function () { s(true); });
+    if (initialPullDone) setTimeout(function () { s(true); }, 0);
+    else initialPullPromise.then(function () { s(true); });
     return function () { subs = subs.filter(function (x) { return x !== s; }); };
   }
   function fire() { setTimeout(function () { subs.slice().forEach(function (s) { s(false); }); }, 0); }
-  window.addEventListener('storage', fire);
 
-  // IndexedDB cache for binary blobs (PDFs, thank-you video, etc.)
+  // IndexedDB cache for binary blobs (PDFs, thank-you video)
+  var idbPromise = null;
   function idb() {
-    return new Promise(function (ok, no) {
-      var r = indexedDB.open('zl-files', 1);
-      r.onupgradeneeded = function () { r.result.createObjectStore('f'); };
-      r.onsuccess = function () { ok(r.result); };
-      r.onerror = function () { no(r.error); };
-    });
+    if (!idbPromise) {
+      idbPromise = new Promise(function (ok, no) {
+        var r = indexedDB.open('zl-files', 1);
+        r.onupgradeneeded = function () { r.result.createObjectStore('f'); };
+        r.onsuccess = function () { ok(r.result); };
+        r.onerror = function () { no(r.error); };
+      });
+    }
+    return idbPromise;
   }
   async function store(mode, fn) {
     var d = await idb();
@@ -410,16 +422,31 @@
     });
   }
 
+  // Prefetch thank-you video in background for payslips so WhatsApp send has 0ms video wait
+  if (TOOL === 'payslips' && API_URL) {
+    setTimeout(async function () {
+      try {
+        var vidId = '124e292b9ceea560e8e1adc6255e0970';
+        var cached = await store('readonly', function (x) { return x.get(vidId); }).catch(function () { return null; });
+        if (!cached) {
+          var r = await apiCall({ action: 'blob_get', id: vidId });
+          var blob = new Blob([b64ToBytes(r.base64)], { type: r.contentType || 'video/mp4' });
+          await store('readwrite', function (x) { return x.put(blob, vidId); });
+        }
+      } catch (e) {}
+    }, 2500);
+  }
+
   var assets = {
     upload: async function (b, o) {
       var id = rnd();
       var mime = (o && o.type) || b.type || 'application/octet-stream';
       await store('readwrite', function (s) { return s.put(b, id); });
       if (API_URL) {
-        try {
-          var b64 = await blobToB64(b);
-          await apiCall({ action: 'blob_put', id: id, contentType: mime, base64: b64 });
-        } catch (e) {}
+        // Upload in background so UI responds instantly!
+        blobToB64(b).then(function (b64) {
+          return apiCall({ action: 'blob_put', id: id, contentType: mime, base64: b64 });
+        }).catch(function () {});
       }
       return { id: id, url: '/_blob/' + id, sizeBytes: b.size, contentType: mime };
     },
@@ -428,7 +455,6 @@
     }
   };
 
-  // Intercept /_blob/<id> and static data files (data.json, seed.json, live/2026-12.json)
   window.fetch = async function (u, o) {
     var s = typeof u === 'string' ? u : (u && u.url) || String(u);
     var m = /\/_blob\/([^?#]+)/.exec(s);
@@ -450,7 +476,7 @@
     }
     var n = s.split('?')[0].replace(/^\.\//, '');
     if (!/^[a-z]+:/i.test(s) && (n === 'data.json' || n === 'seed.json' || n.indexOf('live/') === 0)) {
-      if (!initialPullDone) await initialPullPromise;
+      if (!filesCache[n] && !initialPullDone) await initialPullPromise;
       if (filesCache[n]) {
         return new Response(new Blob([b64ToBytes(filesCache[n].b)], { type: filesCache[n].t || 'application/json' }));
       }
@@ -458,7 +484,6 @@
     return realFetch(u, o);
   };
 
-  // Real MCP bridge (GREEN-API + Gmail)
   var mcp = {
     listTools: async function () {
       return {
@@ -474,7 +499,6 @@
     },
     callTool: async function (server, toolName, args) {
       var cleanArgs = Object.assign({}, args || {});
-      // Convert any {$file: {data: Blob}} attachments automatically to base64
       if (Array.isArray(cleanArgs.attachments)) {
         cleanArgs.attachments = await Promise.all(cleanArgs.attachments.map(async function (att) {
           if (att && att.content && att.content.$file && att.content.$file.data instanceof Blob) {
@@ -488,7 +512,6 @@
     }
   };
 
-  // Sample bridge (optional Gemini Vision OCR for דפי שעות)
   var sample = {
     limits: async function () {
       if (!initialPullDone) await initialPullPromise;
@@ -543,7 +566,6 @@
     }
   };
 
-  // Clean unobtrusive floating sync status & backup bar
   function mountBar() {
     var h = document.createElement('div');
     h.style.cssText = 'position:fixed;left:10px;bottom:max(10px,env(safe-area-inset-bottom));z-index:2147483000';
@@ -556,7 +578,7 @@
       '@media print{.wrap{display:none}}' +
       '</style>' +
       '<div class="wrap">' +
-      '<span id="st" class="pill" title="לחץ לסנכרון מיידי">מסנכרן…</span>' +
+      '<span id="st" class="pill" title="לחץ לסנכרון מיידי">מסונכרן</span>' +
       '<button id="bk" class="act" title="גיבוי קובץ מקומי">גיבוי</button>' +
       '</div>';
     statusEl = r.getElementById('st');
@@ -575,10 +597,7 @@
     };
     r.getElementById('bk').onclick = function () {
       var o = {};
-      for (var i = 0; i < localStorage.length; i++) {
-        var k = localStorage.key(i);
-        if (k && k.indexOf(PRE) === 0) o[k.slice(PRE.length)] = JSON.parse(localStorage.getItem(k));
-      }
+      Object.keys(memDb).forEach(function (k) { o[k] = { d: memDb[k] }; });
       caps.downloads.save({
         filename: 'גיבוי-' + TOOL + '-' + new Date().toISOString().slice(0, 10) + '.json',
         data: new Blob([JSON.stringify({ tool: TOOL, changes: o })], { type: 'application/json' })
