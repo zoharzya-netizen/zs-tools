@@ -1,7 +1,7 @@
 /* ש.ז האחים זוהיר פרוייקטים – Service Worker v4
    Network-First (עם Timeout של 3 שניות) לדפי הכלים והסקריפטים המקומיים כדי שעדכונים יגיעו מיד,
    ו-Stale-While-Revalidate עם waitUntil ל-CDN ואייקונים. לעולם לא שומר API פרטי. */
-const CACHE = 'zs-tools-shell-v4';
+const CACHE = 'zs-tools-shell-v5';
 const CDN_HOSTS = [
   'fonts.googleapis.com',
   'fonts.gstatic.com',
