@@ -1997,7 +1997,12 @@ const Hours = (() => {
     const spanOf = p => { const [y1, m1] = p.months[0].split("-").map(Number), [y2, m2] = p.months[p.months.length - 1].split("-").map(Number); return (y2 - y1) * 12 + (m2 - m1) + 1; };
     const fileName = (p, part, parts) => ("תלושי שכר - " + nameOf(p) + " - " + ymL(p.months[0]).replace("/", "-") + " עד " + ymL(p.months[p.months.length - 1]).replace("/", "-") + (parts > 1 ? " - חלק " + part : "")).replace(/[\\/:*?"<>|]/g, " ") + ".pdf";
     async function srcDoc(key) {
-      if (!A.docs.has(key)) { const f = S.files.get(key); if (!f) throw new Error("file"); A.docs.set(key, await PDFLib.PDFDocument.load(await getBytes(f))); }
+      if (!A.docs.has(key)) {
+        const f = S.files.get(key); if (!f) throw new Error("file");
+        let bytes;
+        try { bytes = await getBytes(f); } catch (e) { await sleep(1200); bytes = await getBytes(f); }
+        A.docs.set(key, await PDFLib.PDFDocument.load(bytes));
+      }
       return A.docs.get(key);
     }
     async function pdfOf(p, months) {
@@ -2005,10 +2010,10 @@ const Hours = (() => {
       for (const ym of months) { const r = (A.months.get(ym) || {})[p.tz]; if (!r) continue; (await out.copyPages(await srcDoc(r.k), r.p)).forEach(pg => out.addPage(pg)); }
       return await out.save();
     }
-    // one file when it fits in a WhatsApp upload; otherwise split by months into as few files as needed
+    // Keep each WhatsApp PDF part light (<=360KB raw / ~480KB base64) so uploads never time out on mobile or VPN
     async function partsOf(p, months) {
       const bytes = await pdfOf(p, months);
-      if (bytes.length <= 640000 || months.length < 2) return [bytes];
+      if (bytes.length <= 360000 || months.length < 2) return [bytes];
       const h = Math.ceil(months.length / 2);
       return [...await partsOf(p, months.slice(0, h)), ...await partsOf(p, months.slice(h))];
     }
@@ -2044,8 +2049,10 @@ const Hours = (() => {
     }
     function ask(p) {
       const dlg = $("dlg"), n = p.months.length, phone = phoneOf(p); if (!phone) return;
+      const isSelfNumber = phone === "972584188666";
       $("dlgTitle").textContent = "לשלוח ל" + nameOf(p) + " את כל התלושים?";
-      $("dlgText").textContent = "יישלחו עכשיו מהוואטסאפ שלך " + n + " תלושים, " + ymL(p.months[0]) + " עד " + ymL(p.months[n - 1]) + ", בקובץ אחד מסודר לפי חודשים (קובץ גדול מתחלק לכמה חלקים). אי אפשר לבטל הודעה שנשלחה.";
+      $("dlgText").textContent = (isSelfNumber ? "⚠️ שים לב: 058-4188666 הוא מספר הוואטסאפ השולח עצמו — שליחה למספר של עצמך עלולה לא להגיע בוואטסאפ (עדיף לשלוח ל-055-4600666 או ללחוץ 'הורד').\n\n" : "")
+        + "יישלחו עכשיו מהוואטסאפ שלך " + n + " תלושים, " + ymL(p.months[0]) + " עד " + ymL(p.months[n - 1]) + ", בקבצים קלים ומסודרים לפי חודשים. אי אפשר לבטל הודעה שנשלחה.";
       $("dlgList").replaceChildren(el("li", null, nameOf(p) + " · " + p.tz + " ", el("span", { text: Logic.showPhone(phone) })));
       $("dlgYes").textContent = "שלח";
       dlg.onclose = async () => { if (dlg.returnValue !== "yes") return; await sendAll(p); };
@@ -2080,8 +2087,9 @@ const Hours = (() => {
         const c = e && e.code;
         if (c === "server_unavailable" || c === "upstream_error" || c === "cancelled" || okParts) await mark(p, phone, true);
         say(msg, c === "server_unavailable" || c === "upstream_error" || c === "cancelled" ? "warn" : "crit",
-          c === "server_unavailable" || c === "upstream_error" || c === "cancelled" ? "לא ברור אם ההודעה ל" + nameOf(p) + " יצאה. בדוק בוואטסאפ לפני ששולחים שוב." + (okParts ? " " + okParts + " חלקים כבר נשלחו." : "")
+          c === "server_unavailable" || c === "upstream_error" || c === "cancelled" ? "לא ברור אם ההודעה ל" + nameOf(p) + " יצאה (בעיית רשת / Timeout" + (e && e.message ? ": " + e.message : "") + "). בדוק בוואטסאפ לפני ששולחים שוב." + (okParts ? " " + okParts + " חלקים כבר נשלחו." : "")
           : "השליחה ל" + nameOf(p) + " נכשלה: " + (WA_TEXT[c] || (e && e.message) || "שגיאה לא ידועה") + (okParts ? " " + okParts + " חלקים כבר נשלחו." : ""));
+        try { msg.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (_) {}
       }
       A.sending = false; render();
     }
