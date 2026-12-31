@@ -133,7 +133,7 @@
       } catch (e) {}
     }
   }
-  var hasWarmCache = Object.keys(memDb).length > 0 || Object.keys(filesCache).length > 0 || !!localStorage.getItem(META_SYNC_KEY);
+  var hasWarmCache = Object.keys(memDb).length > 0;
 
   function setStatus(st, label) {
     syncStatus = st;
@@ -287,7 +287,7 @@
       }
     }
     var prevAt = Number(localStorage.getItem(META_SYNC_KEY) || '0');
-    if (hasWarmCache && r.updatedAt && r.updatedAt === prevAt && !changed) {
+    if (Object.keys(memDb).length > 0 && r.updatedAt && r.updatedAt === prevAt && !changed) {
       setStatus('synced');
       return;
     }
@@ -328,7 +328,7 @@
     }
     setStatus(hasWarmCache ? 'synced' : 'syncing', hasWarmCache ? 'מסונכרן' : 'טוען נתונים…');
     try {
-      var prevAt = hasWarmCache ? Number(localStorage.getItem(META_SYNC_KEY) || '0') : 0;
+      var prevAt = Object.keys(memDb).length > 0 ? Number(localStorage.getItem(META_SYNC_KEY) || '0') : 0;
       var r = await apiCall({ action: 'db_pull', since: prevAt });
       applyCloudSnapshot(r);
       initialPullDone = true;
@@ -345,15 +345,15 @@
   })();
 
   // Quiet background sync every 60s (and on tab focus/online) — never blocks UI
-  async function refreshCloud() {
-    if (!API_URL || document.hidden || pushing || pulling) return;
+  async function refreshCloud(forceFull) {
+    if (!API_URL || (!forceFull && document.hidden) || pushing || pulling) return;
     if (Object.keys(pendingSet).length || Object.keys(pendingDel).length) {
       await flushPush();
       return;
     }
     pulling = true;
     try {
-      var prevAt2 = hasWarmCache ? Number(localStorage.getItem(META_SYNC_KEY) || '0') : 0;
+      var prevAt2 = (!forceFull && Object.keys(memDb).length > 0) ? Number(localStorage.getItem(META_SYNC_KEY) || '0') : 0;
       var r = await apiCall({ action: 'db_pull', since: prevAt2 });
       applyCloudSnapshot(r);
     } catch (e) {
@@ -655,7 +655,7 @@
         return;
       }
       setStatus('syncing', 'מרענן…');
-      flushPush().then(refreshCloud);
+      flushPush().then(function () { return refreshCloud(true); });
     };
     r.getElementById('bk').onclick = function () {
       var o = {};
