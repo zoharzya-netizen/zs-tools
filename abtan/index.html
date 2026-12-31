@@ -192,7 +192,7 @@ tr.big td{border-top:2px solid var(--ink)}
     <h2>נמשך מכלי התלושים והדלק</h2>
     <div id="pulls"></div>
     <div class="toolbar" style="margin-top:12px"><button class="primary" id="pullApply">עדכן הוצאות לפי הנתונים</button></div>
-    <p class="note">יוסף אלחגוג: ברוטו ועוד ביטוח לאומי מעסיק (עלות מעביד). עבטאן טורי ובלסם טורי: נטו בלבד. דלק = תדלוקי הכרטיס של עבטאן טורי, בלי מע״מ. הסכומים יורדים מהרווח דרך הקטגוריות ״תלושים״ ו״דלק״ למטה.</p>
+    <p class="note">התלושים והדלק נמשכים אוטומטית מכלי השכר והדלק (כולל עלויות מעסיק או נטו לפי הגדרת העובד, ודלק לפני מע״מ) ויורדים מהרווח בקטגוריות למטה.</p>
   </div>
 
   <div id="cats"></div>
@@ -847,7 +847,14 @@ $('invMail').onclick = async () => {
   const b = $('invMail'); b.disabled = true; msg('שולח…', true);
   try {
     const args = {to: [to], subject: 'חשבוניות – ' + monthName(month), body: invText()};
-    if (state.invPdf) { try { args.attachments = [{content: bytesToB64(await blobBytes(state.invPdf)), filename: 'חשבוניות ' + month + '.pdf', mimeType: 'application/pdf'}]; } catch (e) {} }
+    if (state.invPdf) {
+      try {
+        args.attachments = [{content: bytesToB64(await blobBytes(state.invPdf)), filename: 'חשבוניות ' + month + '.pdf', mimeType: 'application/pdf'}];
+      } catch (e) {
+        msg('שגיאה בטעינת קובץ ה-PDF של החשבוניות מהענן — המייל לא נשלח כדי שלא ייצא בלי קובץ מצורף.');
+        return;
+      }
+    }
     await mcpNs.callTool('Gmail', 'send_message', args, {cache: false});
     msg('✓ החשבוניות נשלחו ל-' + to, true);
   } catch (e) {
