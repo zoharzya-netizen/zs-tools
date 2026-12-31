@@ -159,12 +159,25 @@
       throw { code: 'server_not_connected', message: 'שרת הכלים עדיין לא חובר.' };
     }
     var body = Object.assign({ tool: TOOL, key: ACCESS_KEY }, payload);
-    var res = await realFetch(API_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(body),
-      redirect: 'follow'
-    });
+    var act = payload && payload.action;
+    var timeoutMs = (act === 'mcp_call' || act === 'blob_put' || act === 'blob_get') ? 55000 : 25000;
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, timeoutMs) : null;
+    var res;
+    try {
+      res = await realFetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(body),
+        redirect: 'follow',
+        signal: ctrl ? ctrl.signal : undefined
+      });
+    } catch (netErr) {
+      if (timer) clearTimeout(timer);
+      var isAbort = netErr && netErr.name === 'AbortError';
+      throw { code: 'server_unavailable', message: isAbort ? 'השרת לא הגיב בזמן (Timeout)' : 'אין חיבור לרשת או לשרת' };
+    }
+    if (timer) clearTimeout(timer);
     var txt = await res.text();
     var j;
     try { j = JSON.parse(txt); } catch (e) {
@@ -193,7 +206,24 @@
     return Object.keys(memDb);
   }
 
-  var pendingSet = {}, pendingDel = {}, pushTimer = null, pushing = false;
+  var PENDING_STORE = 'zsc:pending:' + TOOL;
+  var pendingSet = {}, pendingDel = {}, inFlightSet = {}, inFlightDel = {}, pushTimer = null, pushing = false, pulling = false, retryBackoff = 4000;
+  try {
+    var savedPending = JSON.parse(localStorage.getItem(PENDING_STORE) || 'null');
+    if (savedPending && typeof savedPending === 'object') {
+      if (savedPending.set && typeof savedPending.set === 'object') pendingSet = savedPending.set;
+      if (savedPending.del && typeof savedPending.del === 'object') pendingDel = savedPending.del;
+    }
+  } catch (e) {}
+  function savePendingStore() {
+    try {
+      if (Object.keys(pendingSet).length || Object.keys(pendingDel).length) {
+        localStorage.setItem(PENDING_STORE, JSON.stringify({ set: pendingSet, del: pendingDel }));
+      } else {
+        localStorage.removeItem(PENDING_STORE);
+      }
+    } catch (e) {}
+  }
   function queuePatch(p, d) {
     if (d === undefined) {
       delete pendingSet[p];
@@ -202,6 +232,7 @@
       delete pendingDel[p];
       pendingSet[p] = d;
     }
+    savePendingStore();
     if (!API_URL) return;
     clearTimeout(pushTimer);
     pushTimer = setTimeout(flushPush, 500);
@@ -211,22 +242,31 @@
     if (pushing || !API_URL) return;
     var sets = pendingSet, dels = Object.keys(pendingDel);
     if (!Object.keys(sets).length && !dels.length) return;
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) { setStatus('offline'); return; }
+    inFlightSet = sets;
+    inFlightDel = {};
+    dels.forEach(function (k) { inFlightDel[k] = 1; });
     pendingSet = {}; pendingDel = {};
+    savePendingStore();
     pushing = true;
     setStatus('syncing', 'שומר בענן…');
     try {
       var r = await apiCall({ action: 'db_patch', set: sets, del: dels });
-      if (r.updatedAt) localStorage.setItem(META_SYNC_KEY, String(r.updatedAt));
+      if (r.updatedAt) { try { localStorage.setItem(META_SYNC_KEY, String(r.updatedAt)); } catch (_) {} }
+      retryBackoff = 4000;
       setStatus('synced');
     } catch (e) {
       Object.keys(sets).forEach(function (k) { if (!(k in pendingSet) && !(k in pendingDel)) pendingSet[k] = sets[k]; });
       dels.forEach(function (k) { if (!(k in pendingSet)) pendingDel[k] = 1; });
+      savePendingStore();
+      retryBackoff = Math.min(60000, retryBackoff * 2);
       setStatus('offline');
     } finally {
+      inFlightSet = {}; inFlightDel = {};
       pushing = false;
-      if (Object.keys(pendingSet).length || Object.keys(pendingDel).length) {
+      if ((Object.keys(pendingSet).length || Object.keys(pendingDel).length) && (typeof navigator === 'undefined' || navigator.onLine !== false)) {
         clearTimeout(pushTimer);
-        pushTimer = setTimeout(flushPush, 4000);
+        pushTimer = setTimeout(flushPush, retryBackoff);
       }
     }
   }
@@ -255,7 +295,7 @@
     var seen = {};
     Object.keys(cloudDb).forEach(function (p) {
       seen[p] = 1;
-      if (p in pendingSet || p in pendingDel) return;
+      if (p in pendingSet || p in pendingDel || p in inFlightSet || p in inFlightDel) return;
       var nv = cloudDb[p];
       if (!Object.prototype.hasOwnProperty.call(memDb, p) || JSON.stringify(memDb[p]) !== JSON.stringify(nv)) {
         memDb[p] = nv;
@@ -264,13 +304,13 @@
       }
     });
     allPaths().forEach(function (p) {
-      if (!seen[p] && !(p in pendingSet)) {
+      if (!seen[p] && !(p in pendingSet) && !(p in inFlightSet)) {
         delete memDb[p];
         try { localStorage.removeItem(PRE + p); } catch (e) {}
         changed = true;
       }
     });
-    if (r.updatedAt) localStorage.setItem(META_SYNC_KEY, String(r.updatedAt));
+    if (r.updatedAt) { try { localStorage.setItem(META_SYNC_KEY, String(r.updatedAt)); } catch (_) {} }
     hasWarmCache = true;
     setStatus('synced');
     if (changed) fire();
@@ -283,6 +323,9 @@
       setStatus('need_api');
       return;
     }
+    if (Object.keys(pendingSet).length || Object.keys(pendingDel).length) {
+      await flushPush();
+    }
     setStatus(hasWarmCache ? 'synced' : 'syncing', hasWarmCache ? 'מסונכרן' : 'טוען נתונים…');
     try {
       var prevAt = hasWarmCache ? Number(localStorage.getItem(META_SYNC_KEY) || '0') : 0;
@@ -293,6 +336,7 @@
       initialPullDone = true;
       if (e && e.code === 'unauthorized') {
         try { localStorage.removeItem(KEY_STORE); } catch (_) {}
+        try { history.replaceState(null, '', location.pathname + location.search); } catch (_) {}
         location.reload();
         return;
       }
@@ -302,22 +346,29 @@
 
   // Quiet background sync every 60s (and on tab focus/online) — never blocks UI
   async function refreshCloud() {
-    if (!API_URL || document.hidden || pushing) return;
+    if (!API_URL || document.hidden || pushing || pulling) return;
     if (Object.keys(pendingSet).length || Object.keys(pendingDel).length) {
       await flushPush();
       return;
     }
+    pulling = true;
     try {
       var prevAt2 = hasWarmCache ? Number(localStorage.getItem(META_SYNC_KEY) || '0') : 0;
       var r = await apiCall({ action: 'db_pull', since: prevAt2 });
       applyCloudSnapshot(r);
     } catch (e) {
       setStatus('offline');
+    } finally {
+      pulling = false;
     }
   }
   setInterval(refreshCloud, 60000);
   window.addEventListener('focus', refreshCloud);
-  window.addEventListener('online', function () { flushPush(); refreshCloud(); });
+  window.addEventListener('online', function () { retryBackoff = 4000; flushPush(); refreshCloud(); });
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') flushPush();
+  });
+  window.addEventListener('pagehide', function () { flushPush(); });
 
   var META = { fromCache: false, hasPendingWrites: false };
   function snapDoc(p, d) {
