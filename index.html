@@ -277,16 +277,41 @@
         }
       }
 
-      function cardHtml(item, extraClass) {
-        return `
-          <a class="tool-card ${extraClass || ''}" href="${item.href}">
-            <div class="ic-box">${ICONS[item.icon] || ICONS.box}</div>
-            <div class="tool-info">
-              <b>${item.title}</b>
-              <span>${item.desc}</span>
-            </div>
-          </a>
-        `;
+      function safeHref(url) {
+        const s = String(url || '').trim();
+        if (s.startsWith('./') || s.startsWith('https://')) return s;
+        return '#';
+      }
+
+      function renderCards(containerId, items, extraClass) {
+        const box = document.getElementById(containerId);
+        box.textContent = '';
+        items.forEach((item) => {
+          const a = document.createElement('a');
+          a.className = 'tool-card' + (extraClass ? ' ' + extraClass : '');
+          a.href = safeHref(item.href);
+
+          const ic = document.createElement('div');
+          ic.className = 'ic-box';
+          ic.innerHTML = ICONS[item.icon] || ICONS.box;
+
+          const info = document.createElement('div');
+          info.className = 'tool-info';
+          const b = document.createElement('b');
+          b.textContent = item.title;
+          const sp = document.createElement('span');
+          sp.textContent = item.desc;
+          info.appendChild(b);
+          info.appendChild(sp);
+
+          a.appendChild(ic);
+          a.appendChild(info);
+          box.appendChild(a);
+        });
+      }
+
+      if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
       }
 
       const keys = loadKeys();
@@ -334,7 +359,7 @@
           icon: 'send'
         });
       }
-      if (keys.setupUrl) {
+      if (keys.setupUrl && String(keys.setupUrl).startsWith('https://')) {
         adminItems.push({
           title: 'הגדרות שרת וואטסאפ',
           desc: 'חיבור GREEN-API והגדרות שרת הכלים',
@@ -343,13 +368,19 @@
         });
       }
 
-      document.getElementById('gridZulizad').innerHTML = zulizadItems.map((i) => cardHtml(i, 'zulizad')).join('');
-      document.getElementById('gridZs').innerHTML = zsItems.map((i) => cardHtml(i, '')).join('');
-      document.getElementById('gridAdmin').innerHTML = adminItems.map((i) => cardHtml(i, 'admin')).join('');
+      renderCards('gridZulizad', zulizadItems, 'zulizad');
+      renderCards('gridZs', zsItems, '');
+      renderCards('gridAdmin', adminItems, 'admin');
 
       document.getElementById('btnLock').addEventListener('click', () => {
-        if (!confirm('לנעול את מרכז הכלים במכשיר זה? תוכל לפתוח שוב דרך הקישור האישי שלך.')) return;
-        localStorage.removeItem(STORAGE_KEY);
+        if (!confirm('לנעול את מרכז הכלים ולמחוק את המפתחות והמטמון המקומי מהמכשיר?')) return;
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+          Object.keys(localStorage).forEach((k) => {
+            if (k.startsWith('zsc:') || k.startsWith('zl:')) localStorage.removeItem(k);
+          });
+          if (window.indexedDB) indexedDB.deleteDatabase('zl-files');
+        } catch (e) {}
         history.replaceState(null, '', location.pathname);
         location.reload();
       });
