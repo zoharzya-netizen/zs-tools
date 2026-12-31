@@ -920,6 +920,9 @@ if (typeof module !== "undefined") module.exports = Core;
         function n(x) { var v = parseFloat(x); return x !== null && x !== undefined && x !== "" && isFinite(v) && v >= 0 && v <= 24 * 60 ? v : null; }
         var sh = { net: n(r.net_hours), brk: n(r.break_minutes), reg: n(r.h100), o125: n(r.h125), o150: n(r.h150) };
         if (sh.net != null && sh.net > 24) sh.net = null;
+        if (sh.reg != null && sh.reg > 24) sh.reg = null;
+        if (sh.o125 != null && sh.o125 > 24) sh.o125 = null;
+        if (sh.o150 != null && sh.o150 > 24) sh.o150 = null;
         var hasHours = sh.net != null || sh.reg != null || sh.o125 != null || sh.o150 != null;
         var any = hasHours || sh.brk != null;
         return { date: d ? d.toISOString().slice(0, 10) : "", in: Core.fmtTime(a), out: Core.fmtTime(b),
@@ -931,9 +934,9 @@ if (typeof module !== "undefined") module.exports = Core;
       if (!w) { w = { id: uid++, name: name, rows: [] }; state.workers.push(w); }
       rows.forEach(function (r) {
         found++;
-        /* A sheet uploaded again must never double a day: same date with the same entry or exit is the same shift. */
+        /* A sheet uploaded again must never double a day: compare non-empty times only. */
         var same = w.rows.filter(function (x) { return x.date && x.date === r.date; });
-        var dup = same.some(function (x) { return x.in === r.in || x.out === r.out; });
+        var dup = same.some(function (x) { return (r.in && x.in === r.in) || (r.out && x.out === r.out); });
         if (dup) return;
         if (same.length) r.uncertain = true;
         w.rows.push(r); days++;
