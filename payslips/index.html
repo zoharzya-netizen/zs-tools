@@ -715,13 +715,13 @@ const Logic = (() => {
   // "match" | "partial" | "differ"
   function nameCheck(a, b) {
     const A = letters(a), B = letters(b);
-    if (!A || !B) return "partial";
+    if (!A || !B) return "differ";
     const key = s => s.replace(/ /g, "").split("").sort().join("");
     if (key(A) === key(B)) return "match";
-    const ta = A.split(" "), tb = new Set(B.split(" "));
-    if (ta.some(t => t.length > 1 && tb.has(t))) return "partial";
-    const ja = A.replace(/ /g, ""), jb = B.replace(/ /g, "");
-    if (ta.some(t => t.length > 2 && jb.includes(t)) || [...tb].some(t => t.length > 2 && ja.includes(t))) return "partial";
+    const ta = A.split(" ").filter(t => t.length > 1), tb = new Set(B.split(" ").filter(t => t.length > 1));
+    const hits = ta.filter(t => tb.has(t)).length;
+    if (ta.length >= 2 && tb.size >= 2) return hits >= 2 ? "partial" : "differ";
+    if (hits >= 1) return "partial";
     return "differ";
   }
 
@@ -1509,7 +1509,7 @@ const Hours = (() => {
     $("dlgList").replaceChildren(...list.map(s => el("li", null, dispName(s) + " · " + (hrFor(s.tz).length ? "תלוש ודוח שעות" : "תלוש") + " ", el("span", { text: Logic.showPhone(statusOf(s).phone) }))),
       ...hl.map(r => el("li", null, hrName(r) + " · דוח שעות " + hrPg(r) + " ", el("span", { text: Logic.showPhone(hrStatus(r).phone) }))));
     $("dlgYes").textContent = "שלח";
-    dlg.onclose = async () => { if (dlg.returnValue !== "yes") return; if (list.length) await sendWa(list); if (hl.length) await sendHours(hl); };
+    dlg.onclose = async () => { if (dlg.returnValue !== "yes") return; let cont = true; if (list.length) cont = await sendWa(list); if (cont && hl.length) await sendHours(hl); };
     dlg.returnValue = ""; dlg.showModal();
   });
   const WA_TEXT = {
@@ -1547,14 +1547,15 @@ const Hours = (() => {
         await sleep(1500);
         await waCall("whatsapp_send_file_by_upload", { chat_id: phone + "@c.us", file_base64: THANKS.data, filename: "شكرا لكم.mp4", caption: "🤍" }, { cache: false });
         await markSent({ tz }, { vid: true, vidAt: Date.now() }); return;
-      } catch (e) { const c = e && e.code; if (c === "server_unavailable" || c === "upstream_error" || c === "cancelled") return; } // לא ברור אם יצא: לא שולחים פעמיים
+      } catch (e) { const c = e && e.code; if (!c || c === "server_unavailable" || c === "upstream_error" || c === "cancelled") return; } // לא ברור אם יצא: לא שולחים פעמיים
     }
   }
   async function sendWa(list) {
-    if (!caps.mcp) { say($("sendMsg"), "crit", WA_TEXT.not_granted); return; }
+    if (!caps.mcp) { say($("sendMsg"), "crit", WA_TEXT.not_granted); return false; }
     S.sending = true; let ok = 0, bad = 0, stop = null, lastErr = "";
     for (let i = 0; i < list.length; i++) {
       const slip = list[i], st = statusOf(slip);
+      if (!st.phone) { slip.wa = "error"; bad++; lastErr = "חסר מספר טלפון"; continue; }
       slip.wa = "sending"; renderSlips();
       try {
         const extra = hrFor(slip.tz);
@@ -1567,7 +1568,7 @@ const Hours = (() => {
         await sendThanks(slip.tz, st.phone);
       } catch (e) {
         const c = e && e.code;
-        if (c === "server_unavailable" || c === "upstream_error" || c === "cancelled") { slip.wa = "unknown"; bad++; }
+        if (!c || c === "server_unavailable" || c === "upstream_error" || c === "cancelled") { slip.wa = "unknown"; bad++; }
         else { slip.wa = "error"; bad++; lastErr = (e && e.message) || ""; if (c !== "tool_error" && c !== "too_big") { stop = e; break; } }
       }
       renderSlips();
@@ -1577,12 +1578,14 @@ const Hours = (() => {
     say($("sendMsg"), stop ? "crit" : bad ? "warn" : "good",
       stop ? "השליחה נעצרה: " + (WA_TEXT[stop.code] || ("GREEN-API החזיר שגיאה: " + (stop.message || "לא ידועה"))) + " נשלחו " + ok + " תלושים עד עכשיו."
            : "נשלחו " + ok + " תלושים בוואטסאפ" + (bad ? ", " + bad + " לא הושלמו" + (lastErr ? " (" + lastErr.slice(0, 160) + ")" : "") + ". לפני ששולחים שוב, בדוק בוואטסאפ מה כבר נשלח." : "."));
+    return !stop;
   }
 
   async function sendMails(list) {
     S.sending = true; let ok = 0, bad = 0, stop = null;
-    for (const slip of list) {
-      const st = statusOf(slip);
+    for (let i = 0; i < list.length; i++) {
+      const slip = list[i], st = statusOf(slip);
+      if (!st.email) { slip.mail = "error"; bad++; continue; }
       slip.mail = "sending"; renderSlips();
       try {
         const content = b64(await slipBytes(slip));
@@ -1595,10 +1598,11 @@ const Hours = (() => {
         await markSent(slip, { mail: true, mailAt: Date.now(), mailTo: st.email });
       } catch (e) {
         const c = e && e.code;
-        if (c === "server_unavailable" || c === "upstream_error" || c === "cancelled") { slip.mail = "unknown"; bad++; }
+        if (!c || c === "server_unavailable" || c === "upstream_error" || c === "cancelled") { slip.mail = "unknown"; bad++; }
         else { slip.mail = "error"; bad++; if (c !== "tool_error" && c !== "too_big") { stop = e; break; } }
       }
       renderSlips();
+      if (i < list.length - 1) await sleep(1200);
     }
     S.sending = false; renderSlips(); renderHours();
     say($("sendMsg"), stop ? "crit" : bad ? "warn" : "good",
@@ -2169,6 +2173,15 @@ const Hours = (() => {
     caps.ready = true;
     $("conn").replaceChildren(...[["שמירה בענן", !!(caps.db && caps.assets)], ["וואטסאפ ומייל", !!caps.mcp]].map(([t, ok]) => el("span", { class: "cchip " + (ok ? "ok" : "no"), title: ok ? "זמין" : "לא זמין בתצוגה הזו. פתח את הדף מתוך Claude." }, t + (ok ? "" : " – לא זמין"))));
     await loadRoster(); await loadFiles(); await loadCheque(); await loadBankLinks(); await loadNets();
+    if (caps.db && caps.db.collection) {
+      try {
+        caps.db.collection("sent").onSnapshot(snap => {
+          if (S.sending) return;
+          snap.docs.forEach(d => S.sent.set(d.id, d.data()));
+          renderSlips(); renderHours();
+        });
+      } catch (e) {}
+    }
     if (!caps.mcp) say($("rosterMsg"), "warn", "החיבור לג'ימייל לא זמין בתצוגה הזו. פתח את הדף מתוך Claude כדי למשוך את טופסי ה-101 ולשלוח מיילים. את הטלפונים אפשר להזין ידנית בטבלה.");
     renderSlips(); renderFiles();
     await autoLoad(["slips", "bank", "hours"]);
