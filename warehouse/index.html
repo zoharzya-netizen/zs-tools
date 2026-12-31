@@ -680,6 +680,7 @@ function renderAll(){renderCal();renderMonth();renderAdv();
 /* ---------- day panel ---------- */
 function openDay(k){
   openKey=k;
+  if($("pDelete")){$("pDelete").dataset.confirm="";$("pDelete").textContent="מחק יום";}
   const existing=days[k];
   draft=existing?JSON.parse(JSON.stringify(existing)):{cartons:"",workers:{},note:""};
   draft.workers=draft.workers||{};
