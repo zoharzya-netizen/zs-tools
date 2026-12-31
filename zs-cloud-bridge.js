@@ -160,7 +160,7 @@
     }
     var body = Object.assign({ tool: TOOL, key: ACCESS_KEY }, payload);
     var act = payload && payload.action;
-    var timeoutMs = (act === 'mcp_call' || act === 'blob_put' || act === 'blob_get') ? 55000 : 25000;
+    var timeoutMs = (act === 'mcp_call') ? 90000 : (act === 'blob_put' || act === 'blob_get') ? 60000 : 25000;
     var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
     var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, timeoutMs) : null;
     var res;
