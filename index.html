@@ -1,22 +1,359 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#00182B">
-<title>ש.ז האחים זוהיר פרוייקטים – אזור פרטי</title>
-<style>
-body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#00182B;color:#eef6fa;font-family:Heebo,Arial,sans-serif;padding:20px;box-sizing:border-box}
-.card{max-width:400px;width:100%;background:#082840;border:1px solid #1d4e6e;border-radius:18px;padding:30px;text-align:center}
-h1{margin:0 0 8px;font-size:21px;color:#3EC2E6}
-p{margin:0;font-size:14px;color:#b2cedf;line-height:1.6}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#00182B">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="הכלים שלי">
+  <title>הכלים שלי — מרכז העבודה</title>
+  <link rel="manifest" href="hub-manifest.json">
+  <link rel="icon" type="image/svg+xml" href="hub-icon.svg">
+  <link rel="apple-touch-icon" href="hub-icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Rubik:wght@600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #071826;
+      --surface: #0e2639;
+      --surface-hover: #14334c;
+      --line: #1d435f;
+      --ink: #eef6fa;
+      --muted: #9ab9cc;
+      --cyan: #3ec2e6;
+      --sand: #d4a359;
+      --ok: #34d399;
+      --display: "Rubik", "Heebo", Arial, sans-serif;
+      --body: "Heebo", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background: var(--bg);
+      color: var(--ink);
+      font: 400 15px/1.5 var(--body);
+      padding-bottom: env(safe-area-inset-bottom, 20px);
+    }
+    h1, h2 { font-family: var(--display); margin: 0; }
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+
+    /* Locked screen (for unauthorized visitors) */
+    .locked-wrap {
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .locked-card {
+      max-width: 400px;
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 32px 26px;
+      text-align: center;
+    }
+    .locked-card img { width: 54px; height: 54px; border-radius: 12px; margin-bottom: 14px; }
+    .locked-card h1 { font-size: 21px; color: var(--cyan); margin-bottom: 8px; }
+    .locked-card p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+    /* App Hub */
+    .hub-header {
+      background: #00182B;
+      border-bottom: 1px solid var(--line);
+      padding: calc(16px + env(safe-area-inset-top, 0px)) 18px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; }
+    .head-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img { width: 42px; height: 42px; border-radius: 10px; }
+    .brand h1 { font-size: 20px; font-weight: 800; line-height: 1.15; }
+    .brand p { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); }
+    .btn-lock {
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      border-radius: 9px;
+      padding: 7px 12px;
+      font: 600 13px var(--body);
+      cursor: pointer;
+    }
+    .btn-lock:hover { border-color: var(--cyan); color: var(--ink); }
+
+    .hub-main { padding: 18px 18px 48px; }
+
+    .install-tip {
+      background: rgba(62, 194, 230, 0.1);
+      border: 1px solid rgba(62, 194, 230, 0.35);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 20px;
+      font-size: 13.5px;
+      color: #d6f3fb;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .install-tip strong { color: #fff; }
+    .install-tip button {
+      background: none; border: 0; color: var(--cyan); font-weight: 700; cursor: pointer; padding: 4px;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 22px 0 12px;
+    }
+    .sec-head:first-of-type { margin-top: 4px; }
+    .sec-dot { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+    .sec-dot.zulizad { background: var(--sand); }
+    .sec-dot.zs { background: var(--cyan); }
+    .sec-dot.admin { background: var(--ok); }
+    .sec-head h2 { font-size: 16.5px; font-weight: 700; }
+    .sec-head span { font-size: 12.5px; color: var(--muted); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .tool-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 15px 14px;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .tool-card:hover { background: var(--surface-hover); border-color: var(--cyan); transform: translateY(-1px); }
+    .tool-card:active { transform: translateY(0); }
+    .tool-card.zulizad {
+      background: linear-gradient(135deg, #0d3245, #0a2534);
+      border-color: rgba(212, 163, 89, 0.55);
+    }
+    .tool-card.zulizad:hover { border-color: var(--sand); }
+
+    .ic-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(62, 194, 230, 0.14);
+      color: var(--cyan);
+      flex-shrink: 0;
+    }
+    .tool-card.zulizad .ic-box { background: rgba(212, 163, 89, 0.18); color: var(--sand); }
+    .tool-card.admin .ic-box { background: rgba(52, 211, 153, 0.14); color: var(--ok); }
+    .ic-box svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    .tool-info b { display: block; font-size: 15.5px; font-weight: 700; line-height: 1.25; margin-bottom: 3px; }
+    .tool-info span { display: block; font-size: 12.5px; color: var(--muted); line-height: 1.35; }
+
+    [hidden] { display: none !important; }
+
+    @media (max-width: 520px) {
+      .grid { grid-template-columns: 1fr; }
+      .tool-card { padding: 14px; }
+    }
+  </style>
 </head>
 <body>
-<div class="card">
-<h1>ש.ז האחים זוהיר פרוייקטים בע"מ</h1>
-<p>אזור כלים פנימי. יש להיכנס דרך הקישור האישי של כל כלי.</p>
-</div>
+  <!-- Locked View -->
+  <div id="lockedView" class="locked-wrap">
+    <div class="locked-card">
+      <img src="hub-icon.svg" alt="">
+      <h1>מרכז הכלים — אזור פרטי</h1>
+      <p>גישה מורשית בלבד. יש לפתוח את הקישור האישי שלך כדי לטעון את הכלים למכשיר זה.</p>
+    </div>
+  </div>
+
+  <!-- Unlocked Hub View -->
+  <div id="hubView" hidden>
+    <header class="hub-header">
+      <div class="wrap head-row">
+        <div class="brand">
+          <img src="hub-icon.svg" alt="">
+          <div>
+            <h1>הכלים שלי</h1>
+            <p>מרכז עבודה מהיר — זוליזאד &middot; ש.ז האחים זוהיר</p>
+          </div>
+        </div>
+        <button type="button" class="btn-lock" id="btnLock">נעל מכשיר</button>
+      </div>
+    </header>
+
+    <main class="wrap hub-main">
+      <div class="install-tip" id="installTip">
+        <div>
+          <strong>שמירה בטלפון כמו אפליקציה:</strong> באייפון לחץ על כפתור <strong>שיתוף</strong> &larr; <strong>הוספה למסך הבית</strong>. באנדרואיד לחץ תפריט (&vellip;) &larr; <strong>הוספה למסך הבית / התקנה</strong>.
+        </div>
+        <button type="button" id="btnDismissTip" aria-label="סגירה">&times;</button>
+      </div>
+
+      <div class="sec-head">
+        <span class="sec-dot zulizad"></span>
+        <h2>זוליזאד יבוא ושיווק בע"מ</h2>
+        <span>יבוא, מלאי ותמחור</span>
+      </div>
+      <div class="grid" id="gridZulizad"></div>
+
+      <div class="sec-head">
+        <span class="sec-dot zs"></span>
+        <h2>ש.ז האחים זוהיר פרוייקטים בע"מ</h2>
+        <span>כוח אדם, הסעות ולוגיסטיקה</span>
+      </div>
+      <div class="grid" id="gridZs"></div>
+
+      <div class="sec-head">
+        <span class="sec-dot admin"></span>
+        <h2>ניהול והגדרות</h2>
+        <span>טופס 101 וחיבורים</span>
+      </div>
+      <div class="grid" id="gridAdmin"></div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+      const STORAGE_KEY = 'zoher_hub_keys_v1';
+
+      const ICONS = {
+        box: '<svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/></svg>',
+        payslip: '<svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>',
+        chart: '<svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-6"/></svg>',
+        fuel: '<svg viewBox="0 0 24 24"><path d="M3 22V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M15 10h2a2 2 0 0 1 2 2v5a2 2 0 0 0 2 2"/><path d="M3 22h12M7 8h4"/></svg>',
+        truck: '<svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>',
+        check: '<svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
+        clock: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>',
+        calc: '<svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h2M14 11h2M8 15h2M14 15h2"/></svg>',
+        send: '<svg viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>',
+        settings: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>'
+      };
+
+      function decodeHashKeys() {
+        const h = location.hash || '';
+        const m = h.match(/hub=([A-Za-z0-9\-_]+)/);
+        if (!m) return null;
+        try {
+          const b64 = m[1].replace(/-/g, '+').replace(/_/g, '/');
+          const padded = b64 + '==='.slice((b64.length + 3) % 4);
+          const json = decodeURIComponent(escape(atob(padded)));
+          const data = JSON.parse(json);
+          if (data && typeof data === 'object') {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+            return data;
+          }
+        } catch (e) {
+          console.error('Invalid hub key payload');
+        }
+        return null;
+      }
+
+      function loadKeys() {
+        const fromHash = decodeHashKeys();
+        if (fromHash) return fromHash;
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          return saved ? JSON.parse(saved) : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function cardHtml(item, extraClass) {
+        return `
+          <a class="tool-card ${extraClass || ''}" href="${item.href}">
+            <div class="ic-box">${ICONS[item.icon] || ICONS.box}</div>
+            <div class="tool-info">
+              <b>${item.title}</b>
+              <span>${item.desc}</span>
+            </div>
+          </a>
+        `;
+      }
+
+      const keys = loadKeys();
+      if (!keys) return;
+
+      document.getElementById('lockedView').hidden = true;
+      document.getElementById('hubView').hidden = false;
+
+      // Hide install tip when already running as installed PWA
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      if (isStandalone || localStorage.getItem('hub_tip_dismissed') === '1') {
+        document.getElementById('installTip').hidden = true;
+      }
+      document.getElementById('btnDismissTip').addEventListener('click', () => {
+        document.getElementById('installTip').hidden = true;
+        localStorage.setItem('hub_tip_dismissed', '1');
+      });
+
+      const zulizadItems = [
+        {
+          title: 'התאמות מלאי ומחירון',
+          desc: 'ספירת מלאי, פערים, עלות נחיתה (Landed Cost) ומחירון לקוחות',
+          href: 'https://zoharzya-netizen.github.io/zulizad-tools/inventory/',
+          icon: 'box'
+        }
+      ];
+
+      const zsItems = [
+        { title: 'שליחת תלושים לעובדים', desc: 'תלושים, בנק, צ\'קים, שעות ווואטסאפ', href: `./payslips/#k=${encodeURIComponent(keys.payslips || '')}`, icon: 'payslip' },
+        { title: 'רווח והפסד – הסעות ולוגיסטיקה', desc: 'דוחות הסעות לפי סניף ואישור סכומים', href: `./profits/#k=${encodeURIComponent(keys.profits || '')}`, icon: 'chart' },
+        { title: 'דוח דלק TEN', desc: 'תדלוקים לפי רכב, כרטיס ודוח PDF לנהג', href: `./fuel/#k=${encodeURIComponent(keys.fuel || '')}`, icon: 'fuel' },
+        { title: 'נהגים – שכר, מפרעות ודלק', desc: 'מעקב נהגים ודוח חודשי בוואטסאפ', href: `./drivers/#k=${encodeURIComponent(keys.drivers || '')}`, icon: 'truck' },
+        { title: 'בודק החשבונות', desc: 'בדיקת הכנסות, הוצאות ומע"מ מול רו"ח', href: `./auditor/#k=${encodeURIComponent(keys.auditor || '')}`, icon: 'check' },
+        { title: 'דפי שעות לחיוב לקוח', desc: 'שעות רגילות, נוספות, הפסקה ואקסל חיוב', href: `./hours/#k=${encodeURIComponent(keys.hours || '')}`, icon: 'clock' },
+        { title: 'יומן מחסן', desc: 'אריזות, קרטונים ועובדים לפי יום', href: `./warehouse/#k=${encodeURIComponent(keys.warehouse || '')}`, icon: 'box' },
+        { title: 'עבטאן – רווח והפסד מחסנים', desc: 'חישוב רווח והפסד מחסנים וחשבוניות', href: `./abtan/#k=${encodeURIComponent(keys.abtan || '')}`, icon: 'calc' }
+      ];
+
+      const adminItems = [];
+      if (keys.form101) {
+        adminItems.push({
+          title: 'טופס 101 – שליחה לעובד',
+          desc: 'מסך ניהול ושליחת קישור 101 לעובד חדש',
+          href: `https://zsibling.com/send?admin=${encodeURIComponent(keys.form101)}`,
+          icon: 'send'
+        });
+      }
+      if (keys.setupUrl) {
+        adminItems.push({
+          title: 'הגדרות שרת וואטסאפ',
+          desc: 'חיבור GREEN-API והגדרות שרת הכלים',
+          href: keys.setupUrl,
+          icon: 'settings'
+        });
+      }
+
+      document.getElementById('gridZulizad').innerHTML = zulizadItems.map((i) => cardHtml(i, 'zulizad')).join('');
+      document.getElementById('gridZs').innerHTML = zsItems.map((i) => cardHtml(i, '')).join('');
+      document.getElementById('gridAdmin').innerHTML = adminItems.map((i) => cardHtml(i, 'admin')).join('');
+
+      document.getElementById('btnLock').addEventListener('click', () => {
+        if (!confirm('לנעול את מרכז הכלים במכשיר זה? תוכל לפתוח שוב דרך הקישור האישי שלך.')) return;
+        localStorage.removeItem(STORAGE_KEY);
+        history.replaceState(null, '', location.pathname);
+        location.reload();
+      });
+    })();
+  </script>
 </body>
 </html>
